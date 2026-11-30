@@ -384,6 +384,12 @@ class Lifecycle:
         if not plan or plan["status"] != "planned" or plan["scope_hash"] != binding["scope_hash"] or plan["catalog_sha256"] != binding["catalog_sha256"]:
             raise RegistryError("A current resolved task plan is required")
 
+    @staticmethod
+    def _check_configuration_route(task):
+        capability = task.get("capability", {})
+        if capability.get("effective_route") == "MANUAL_UI" or capability.get("manual_route_override"):
+            raise RegistryError(f"{task['task_id']} has an explicit manual route; use a manual handoff")
+
     def request_approval(self, payload):
         if self.store.setting("project", {}).get("scope", {}).get("review_kind") == "pc-v4-workbook-review":
             raise RegistryError("This project is for reviewing the PC V4 catalog and sequence. Resolve its source decisions before planning a target change.")
@@ -402,9 +408,8 @@ class Lifecycle:
             raise RegistryError("Select unique existing task IDs")
         for task_id in task_ids:
             task = self.registry.task(task_id)
-            if operation == "configure" and task.get("capability", {}).get("manual_route_override"):
-                raise RegistryError(f"{task_id} has an explicit manual route; API availability cannot override it")
             if operation == "configure":
+                self._check_configuration_route(task)
                 unresolved = [field.get("field_id") for record in task.get("records", []) for field in record.get("fields", []) if field.get("value_state") == "NEEDS_INPUT" and str(field.get("applicability", "")).lower().startswith("required")]
                 if unresolved:
                     raise RegistryError(f"{task_id} has unresolved selected inputs: {', '.join(unresolved)}")
@@ -501,6 +506,8 @@ class Lifecycle:
             if any(approval[key] != binding[key] for key in ("scope_hash", "catalog_sha256")) or datetime.now(timezone.utc) > parse_time(approval["expires_at"]):
                 raise RegistryError("Approved scope/inputs changed or grant expired")
             if approval["operation"] == "configure":
+                for task_id in approval["task_ids"]:
+                    self._check_configuration_route(self.registry.task(task_id))
                 verification = binding["environment"].get("verification", {})
                 if verification.get("status") != "VERIFIED" or not verification.get("checked_at") or datetime.now(timezone.utc) - parse_time(verification["checked_at"]) > timedelta(hours=1):
                     raise RegistryError("Fresh SQLcl target evidence is required before a configuration handoff")

@@ -44,9 +44,15 @@ class LifecycleTests(unittest.TestCase):
         self.script.parent.mkdir(parents=True)
         self.script.write_text("-- SYNTHETIC fixture only; never executed\nbegin null; end;\n/\n", encoding="utf-8")
 
-    def write_capability(self, manual=False):
+    def write_capability(self, effective_route="sqlcl_supported_api", manual_route_override=False):
         path = self.root / "knowledge/capabilities/pc-capabilities.json"
-        write_json(path, {"capabilities": [{"task_id": "TASK_A", "skill_path": "synthetic-not-installed/SKILL.md", "effective_route": "manual" if manual else "sqlcl_supported_api", "manual_route_override": manual, "declared_interfaces": [{"name": "FIXTURE_ONLY_API"}]}]})
+        write_json(path, {"capabilities": [{
+            "task_id": "TASK_A",
+            "skill_path": "synthetic-not-installed/SKILL.md",
+            "effective_route": effective_route,
+            "manual_route_override": manual_route_override,
+            "declared_interfaces": [{"name": "FIXTURE_ONLY_API"}],
+        }]})
 
     def readiness(self, choice="run", task_ids=None):
         self.life.plan(task_ids)
@@ -113,12 +119,24 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn("current_target_identity", result["does_not_waive"])
         self.assertNotEqual(self.registry.store.setting("environment").get("verification", {}).get("status"), "VERIFIED")
 
-    def test_canonical_manual_override_rejects_api_flag_route(self):
-        self.write_capability(manual=True)
-        self.readiness()
-        with self.assertRaises(RegistryError):
-            self.life.request_approval(self.configuration_request())
+    def test_manual_route_rejects_configuration_handoff(self):
+        for effective_route, override in (("manual", True), ("MANUAL_UI", True), ("MANUAL_UI", False)):
+            with self.subTest(effective_route=effective_route, override=override):
+                self.write_capability(effective_route, override)
+                self.readiness()
+                with self.assertRaisesRegex(RegistryError, "explicit manual route"):
+                    self.life.request_approval(self.configuration_request())
         self.assertEqual(self.life.snapshot()["approvals"], [])
+        self.assertEqual(self.life.request_approval(self.manual_request())["operation"], "manual")
+
+    def test_approved_configuration_cannot_issue_handoff_after_manual_route_change(self):
+        self.readiness()
+        self.mark_fixture_target_verified()
+        approval = self.approve(self.configuration_request())
+        self.write_capability("MANUAL_UI")
+        with self.assertRaisesRegex(RegistryError, "explicit manual route"):
+            self.life.prepare_execution({"approval_id": approval["approval_id"]})
+        self.assertEqual(self.life.snapshot()["executions"], [])
 
     def test_declared_interface_mismatch_and_required_input_gap_rejected(self):
         self.readiness()
