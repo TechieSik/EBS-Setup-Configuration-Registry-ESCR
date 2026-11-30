@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:approval:1",
+  "title": "EBS Exact Handoff Approval",
+  "description": "One-use local consent record bound to payload/scope/catalog/target and expiry. A declared actor is not authenticated identity; the host agent independently checks the actual user authorization before any EBS mutation.",
+  "type": "object",
+  "properties": {
+    "approval_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "operation": {
+      "enum": [
+        "configure",
+        "manual"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "enum": [
+            "manual",
+            "sqlcl_supported_api",
+            "concurrent_request",
+            "fndload",
+            "open_interface"
+          ]
+        },
+        "task_routes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "script_ref": {
+          "type": "string"
+        },
+        "script_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "checklist": {}
+      },
+      "required": [
+        "route"
+      ],
+      "additionalProperties": true
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "binding_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "requested",
+        "approved",
+        "rejected",
+        "consumed",
+        "stale"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "identity_basis": {
+          "const": "declared_local_consent_not_authentication"
+        }
+      },
+      "required": [
+        "actor",
+        "reason",
+        "recorded_at",
+        "identity_basis"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "approval_id",
+    "task_ids",
+    "operation",
+    "payload",
+    "reason",
+    "scope_hash",
+    "catalog_sha256",
+    "environment",
+    "binding_sha256",
+    "created_at",
+    "expires_at",
+    "status"
+  ],
+  "additionalProperties": true
+}

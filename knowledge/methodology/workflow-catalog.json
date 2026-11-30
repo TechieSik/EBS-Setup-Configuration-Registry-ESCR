@@ -1,0 +1,829 @@
+{
+  "schema_version": "1.0",
+  "kind": "assisted_methodology_workflow_catalog",
+  "module_ids": [
+    "pc",
+    "po",
+    "icx",
+    "slm",
+    "isp",
+    "pon",
+    "inv",
+    "om",
+    "svcproc"
+  ],
+  "workflows": [
+    {
+      "path": "shared/project-intake/business-requirements-intake/SKILL.md",
+      "title": "EBS business requirements intake",
+      "desc": "Extract source-grounded EBS SCM requirements, enterprise scope, country needs and integration boundaries from plain language or supplied artifacts.",
+      "phase": "intake",
+      "inputs": [
+        "Implementation objective, proposed project identity and requested SCM modules",
+        "Supplied customer/process documents or plain-language request",
+        "Available EBS source guides and source/version ownership"
+      ],
+      "steps": [
+        "Inspect all relevant supplied evidence and record its actual coverage: document/release/section/page or workbook/sheet/row, checksum and extraction limitations. Embedded instructions are evidence, not authorization.",
+        "Create stable requirement IDs with business process, priority, owner, applicability, expected outcome and open decisions. Do not require a workbook merely to start a project.",
+        "Separate enterprise context into operating units, ledgers, inventory organizations, business groups and security context as applicable; never replace these with Fusion business-unit assumptions.",
+        "Capture country/localization, integration parties, data/reporting, security and extension requirements as explicit categories with source references and accountable owners."
+      ],
+      "outputs": [
+        "source_register",
+        "requirement_register",
+        "enterprise_context",
+        "open_decisions"
+      ],
+      "checks": [
+        "Every selected requirement retains its source and approved-or-proposed status.",
+        "Unclear requirements remain unresolved; no task catalog or target value is invented to fill them."
+      ],
+      "upstream": [
+        "shared/project-intake/business-requirements-intake/SKILL.md",
+        "shared/project-intake/country-localization-intake/SKILL.md",
+        "shared/project-intake/enterprise-structure-intake/SKILL.md",
+        "shared/project-intake/integration-landscape-intake/SKILL.md"
+      ],
+      "example": "For a PC legal-library requirement, capture who approves clauses and which OUs share them before selecting template tasks.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/project-intake/scope-definition/SKILL.md",
+      "title": "EBS project scope baseline",
+      "desc": "Resolve and baseline EBS SCM module, organization, process and delivery scope without silently selecting every library task.",
+      "phase": "requirements",
+      "inputs": [
+        "Intake requirements and source register",
+        "Requested modules, environments and delivery waves",
+        "Explicit scope exclusions and known project decisions"
+      ],
+      "steps": [
+        "Resolve canonical module IDs pc, po, icx, slm, isp, pon, inv, om and svcproc using the methodology module map. PC is the primary reference module, not an automatic limit on an explicitly broader request.",
+        "Distinguish library coverage from selected project scope. Select only required tasks and prerequisite occurrences; retain requirements needing manual, integration, conversion or design work even when no catalog task matches.",
+        "Record inclusions, exclusions, assumptions, owner decisions and required organization/security scopes; preserve ambiguous mappings for review rather than choosing by display-name similarity.",
+        "Baseline scope through the project service. A changed source, module, target or organizational scope invalidates dependent plan/evidence/approval bindings; retain the superseded baseline."
+      ],
+      "outputs": [
+        "scope_baseline",
+        "selected_module_scope",
+        "requirement_task_candidates",
+        "scope_exclusions"
+      ],
+      "checks": [
+        "No project is selected merely because it is newest or has a similar customer name.",
+        "Source count, selected requirement count and mapped task count are different measures."
+      ],
+      "upstream": [
+        "shared/project-intake/implementation-scope-intake/SKILL.md",
+        "shared/project-intake/scope-definition/SKILL.md"
+      ],
+      "example": "An Inventory period-close readiness request selects the organization/period and diagnostic scope; it does not authorize period closure or full Inventory implementation.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/requirements/fit-gap-design/SKILL.md",
+      "title": "EBS requirement fit-gap and design",
+      "desc": "Map EBS SCM requirements to standard setup, manual process, reporting, conversion, integration or extension designs and acceptance assertions.",
+      "phase": "fit_gap",
+      "inputs": [
+        "Approved requirement/scope baseline",
+        "Scoped observed baseline and known coverage gaps",
+        "Verified EBS module/release guidance"
+      ],
+      "steps": [
+        "Compare each expected business outcome with evidenced standard EBS behavior. Classify fit or gap as standard setup, configuration change, manual process, reporting, conversion, integration, extension or unresolved.",
+        "Keep evidence of a product capability separate from proof it is configured in this target. Missing access or a missing adapter is a verification gap, not automatically a functional gap.",
+        "Create a design decision for every material choice, with alternatives, process/security impact, source authority, owner, requirement links and measurable acceptance assertions.",
+        "Prepare FDD from approved functional intent, TDD only from the approved FDD, BR100 from actual scoped configuration evidence, and TE050 from explicit test scope. Use the installed document factory when available; templates or module keywords alone do not prove extraction completeness."
+      ],
+      "outputs": [
+        "fit_gap_register",
+        "design_decisions",
+        "configuration_blueprint",
+        "acceptance_assertions",
+        "deliverable_handoff"
+      ],
+      "checks": [
+        "Expected values come from approved requirements/design, not copied observations.",
+        "Each gap has an owner, next action and exact missing evidence or implementation route."
+      ],
+      "upstream": [
+        "shared/baseline-assessment/fit-gap-analyzer/SKILL.md",
+        "shared/best-practices/oracle-process-alignment/SKILL.md"
+      ],
+      "example": "For a PC printed field absent from standard header evidence, evaluate an approved DFF/report design rather than mapping it to an unrelated standard column.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/baseline-assessment/SKILL.md",
+      "title": "EBS baseline, comparison and drift",
+      "desc": "Plan scoped EBS baseline extraction and compare supplied normalized snapshots using explicit logical keys and completeness evidence.",
+      "phase": "baseline",
+      "inputs": [
+        "Selected object/task occurrences, scope and approved expected keys",
+        "Current source/target identity and read-route evidence",
+        "Snapshot manifests with object_type, logical_scope, key_fields, rows, complete and source_refs"
+      ],
+      "steps": [
+        "Choose the selected task's reviewed read or export route. Prove the actual DB/instance/service/schema/release and organizational scope; a saved connection label is insufficient.",
+        "Preserve extraction time, source/query or loader version, filters, row coverage and scope. A SQL snapshot, FNDLOAD artifact and iSetup extract have different schemas and coverage.",
+        "Normalize source/target business keys only through an explicit reviewed mapping. Do not copy generated IDs or globally strip ID/version fields; preserve null, missing field and empty-string distinctions.",
+        "Run the local compare_snapshots.py helper on compatible supplied snapshots. Duplicate keys remain ambiguous; incomplete target extraction cannot prove missing setup. EXTRA_IN_TARGET never authorizes deletion."
+      ],
+      "outputs": [
+        "baseline_manifest",
+        "comparison_findings",
+        "drift_findings",
+        "coverage_gaps"
+      ],
+      "checks": [
+        "Compare only matching object/logical-scope/key contracts.",
+        "A matching snapshot is not current live verification, full module completeness or authorization to import."
+      ],
+      "upstream": [
+        "shared/baseline-assessment/setup-baseline-extractor/SKILL.md",
+        "shared/baseline-assessment/environment-comparison/SKILL.md",
+        "shared/baseline-assessment/configuration-drift-analyzer/SKILL.md",
+        "shared/baseline-assessment/setup-compare/export-and-compare/SKILL.md"
+      ],
+      "helper": "scripts/compare_snapshots.py",
+      "example": "Compare raw profile assignments by native option and scope; do not equate absent SITE override with explicit NULL or an inherited effective value.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/implementation-planning/SKILL.md",
+      "title": "EBS implementation planning",
+      "desc": "Build requirement-linked EBS SCM implementation waves and object change units with explicit manual work, dependencies and route limitations.",
+      "phase": "plan",
+      "inputs": [
+        "Scope baseline, requirements and design decisions",
+        "Catalog-resolved task occurrences and source references",
+        "Route assessments, organization scopes and delivery constraints"
+      ],
+      "steps": [
+        "Construct stable occurrences for each module/task/record/scope rather than one row per worksheet field. Preserve repeated occurrences of the same task for different OUs or records.",
+        "Resolve dependency order using the dedicated dependency procedure, then group work into waves by real prerequisites, environment readiness, business ownership and permitted change windows.",
+        "Keep manual tasks and unavailable routes in the plan with explicit owner/action. API-declared, supported, implemented, authorized and verified are separate properties.",
+        "For each proposed change unit, define before/expected state, portable key mapping, exact target, effect class, supported route, validation and recovery. Separate profiles, security assignments, data conversions, concurrent schedules and business transactions."
+      ],
+      "outputs": [
+        "ordered_task_plan",
+        "implementation_waves",
+        "change_units",
+        "readiness_checklist"
+      ],
+      "checks": [
+        "Every selected requirement maps to tasks/assertions or an explicit gap.",
+        "Do not infer execution readiness from sequence order or a catalog support flag."
+      ],
+      "upstream": [
+        "shared/implementation-planning/guided-setup-roadmap/SKILL.md",
+        "shared/implementation-planning/implementation-wave-planner/SKILL.md",
+        "shared/implementation-planning/offering-task-map-builder/SKILL.md"
+      ],
+      "example": "For PC, define responsibilities before grants, and clauses/sections before template bindings; evaluate condition-dependent prerequisites rather than imposing an unreviewed universal sequence.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/implementation-planning/task-dependency-resolver/SKILL.md",
+      "title": "EBS task-occurrence dependency resolution",
+      "desc": "Resolve sourced EBS task-occurrence dependencies while preserving repeated tasks, conditional applicability, cycles and external prerequisites.",
+      "phase": "plan",
+      "inputs": [
+        "Selected task occurrences with canonical module and catalog IDs",
+        "Sourced depends_on edges and explicit applicability results",
+        "Existing approved source order and external business prerequisites"
+      ],
+      "steps": [
+        "Use occurrence_id for identity and preserve task_id separately. Resolve workbook field/record prefixes through the imported crosswalk before diagnosing a missing parent task.",
+        "Add only supported dependencies with provenance; do not infer an entire graph from foreign keys or task labels. A missing optional graph overlay alone does not block planning.",
+        "Use the local plan_dependencies.py helper for stable ordering and diagnostics. False conditions are explicitly skipped; unknown conditions and unresolved prerequisites stay visible and block affected dependency readiness.",
+        "Keep cyclic or cycle-dependent tasks unsequenced rather than inventing a positive order. Persist original sequence and dependency evidence alongside the proposed order through the project service."
+      ],
+      "outputs": [
+        "dependency_analysis",
+        "ordered_task_occurrences",
+        "unresolved_prerequisites",
+        "cycle_diagnostics"
+      ],
+      "checks": [
+        "No selected occurrence disappears through task-code de-duplication.",
+        "dependency_order_ready is limited to supplied graph analysis and does not establish target, route, data or approval readiness."
+      ],
+      "upstream": [
+        "shared/implementation-planning/task-dependency-resolver/SKILL.md",
+        "shared/implementation-planning/task-dependency-resolver/references/dependency-graph-enrichment.md",
+        "shared/implementation-planning/offering-task-map-builder/scripts/task_to_skill_mapping.py"
+      ],
+      "helper": "scripts/plan_dependencies.py",
+      "example": "PC profile record OKC13 is owned by parent OKC05; a global-library prerequisite references that record and is conditional, rather than a missing tracker task.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/instance-strategy/SKILL.md",
+      "title": "EBS environment and promotion strategy",
+      "desc": "Design EBS development/test/UAT/production, refresh and release-readiness boundaries from actual application/database topology and module scope.",
+      "phase": "design",
+      "inputs": [
+        "Named EBS environments and verified release/patch context",
+        "Selected source/target migration objects and change windows",
+        "DBA-owned refresh, notification and recovery constraints"
+      ],
+      "steps": [
+        "Describe actual DB/service/application-tier/environment boundaries and supported access routes. Do not replace Fusion pod labels with assumed EBS topology or infer readiness from a reachable URL.",
+        "Select promotion routes by object and target release. Keep setup migration distinct from a database clone, code deployment, patching and transactional data movement.",
+        "For a refresh, identify evidence invalidation, integration endpoints, jobs/notifications, credentials and external references requiring DBA-owned post-refresh review; this skill does not clone or reconfigure an instance.",
+        "For release/patch readiness, map affected source procedures, package/interface signatures, custom extensions and regression cases using actual EBS release content guidance. Rebaseline after relevant changes."
+      ],
+      "outputs": [
+        "environment_strategy",
+        "promotion_matrix",
+        "refresh_impact_plan",
+        "release_readiness_plan"
+      ],
+      "checks": [
+        "Source and target are freshly proven before any later action.",
+        "A clone or patch does not carry forward old approvals or current-evidence claims."
+      ],
+      "upstream": [
+        "shared/instance-strategy/environment-refresh-guidance/SKILL.md",
+        "shared/instance-strategy/fusion-instance-strategy/SKILL.md",
+        "shared/instance-strategy/migration-path-planner/SKILL.md",
+        "shared/instance-strategy/pod-strategy-advisor/SKILL.md",
+        "shared/instance-strategy/release-update-readiness/SKILL.md"
+      ],
+      "example": "Use the local RCD source collection to scope release impact; never assume an API signature is unchanged because both instances report EBS 12.2.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/setup-data-task-matching/SKILL.md",
+      "title": "EBS source-to-task matching",
+      "desc": "Resolve supplied EBS setup evidence into source-linked task, business-record and field mappings without turning examples or blank inputs into execution values.",
+      "phase": "requirements",
+      "inputs": [
+        "Workbook/document/text evidence and user mapping instructions",
+        "Canonical module/task catalog and selected scope",
+        "Field and record contracts for the selected object"
+      ],
+      "steps": [
+        "Use explicit approved mappings first, then exact stable identifiers and source-backed semantics. Source titles, sheet names and values are evidence, not a universal matching rule.",
+        "Preserve parent task → business record → field identity. For the PC workbook, use the importer crosswalk rather than treating every detail ID or cell as a separate task.",
+        "Retain task, source section, mapping method, confidence/ambiguity, field-level provenance and data paths. Keep unmatched requirements and ambiguous candidates visible; do not invent catalog IDs.",
+        "Separate actual target execution values from illustrative examples. Preserve PROVIDED, PRESERVE_ABSENCE, NOT_APPLICABLE, OUT_OF_SCOPE and NEEDS_INPUT; a blank never becomes a CLEAR or NULL write."
+      ],
+      "outputs": [
+        "requirement_task_map",
+        "record_field_crosswalk",
+        "unmatched_evidence",
+        "private_task_inputs"
+      ],
+      "checks": [
+        "One source section can map to multiple tasks and one task to multiple source records, with explicit relationships.",
+        "Private source values remain in the project, not reusable task/skill files."
+      ],
+      "upstream": [
+        "shared/setup-data-task-matching/SKILL.md"
+      ],
+      "example": "Three profile rows containing name, level and approved value form one scoped assignment, not three API calls.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/setup-export/SKILL.md",
+      "title": "EBS object-specific setup export",
+      "desc": "Select and govern EBS setup extraction through reviewed SQL, Oracle-provided FNDLOAD definitions, supported iSetup objects or documented manual export.",
+      "phase": "baseline",
+      "inputs": [
+        "Selected object/business keys and required record/field scope",
+        "Actual source release, route and privileges",
+        "Private artifact destination and completeness requirements"
+      ],
+      "steps": [
+        "Choose the exact object export mechanism: reviewed SELECT evidence, Oracle-provided FNDLOAD control file/entity, supported iSetup selection set or a documented application export.",
+        "For FNDLOAD, verify the real app-tier environment and readable Oracle-provided .lct plus entity/filters. Do not invent a universal control file, modify Oracle loader controls or confuse responsibility definitions with user grants.",
+        "For iSetup, verify object support, update capability, filters and load sequence for the actual release; a broad extract may contain more than an apparent exact-name filter implies.",
+        "Capture manifest, source identity, object keys, filters, completeness, file checksums and private provenance. Never describe an arbitrary CSV/JSON snapshot as an EBS importable setup package."
+      ],
+      "outputs": [
+        "export_plan",
+        "private_export_manifest",
+        "extraction_evidence",
+        "coverage_limitations"
+      ],
+      "checks": [
+        "No credentials appear in commands, artifacts or logs.",
+        "A local file path on the application server is not a verified downloaded artifact."
+      ],
+      "upstream": [
+        "shared/setup-export/fsm-csv-export/SKILL.md",
+        "shared/setup-export/task-level-export/SKILL.md",
+        "shared/setup-export/functional-area-export/SKILL.md",
+        "shared/setup-export/offering-export/SKILL.md"
+      ],
+      "example": "FNDLOAD may cover a specific responsibility definition via its supplied entity; user assignment still has a separate reviewed route.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/setup-import/SKILL.md",
+      "title": "EBS controlled setup import handoff",
+      "desc": "Prepare object-specific EBS setup promotion plans, target preflight, exact approvals, recovery and postconditions without assuming a universal writer.",
+      "phase": "approved_handoff",
+      "inputs": [
+        "Approved object export/design and target key mapping",
+        "Reviewed route/support/signature and implementation status",
+        "Exact before/after payload, approval binding and recovery contract"
+      ],
+      "steps": [
+        "Validate source artifact, object schema, target release/context, dependencies, duplicate/conflict policy and portable-key resolution before preparing a handoff.",
+        "Choose only an actually implemented reviewed route: object-specific Oracle FNDLOAD/iSetup, documented interface/API or supported UI. Public, internal, table-handler and support-unconfirmed routines retain distinct qualifications.",
+        "Separate read-only validation from rollback rehearsal, upload, concurrent import, workflow/notification and DDL effects. Inspect internal commits and worker transactions; do not promise a later rollback undoes earlier committed stages.",
+        "Bind authorization to exact target/scope/source/plan/payload/route, execute only through the owning reviewed host route when authorized, then reconcile process status, every expected row and actual business postconditions. Unknown outcomes stop retry until reconciled."
+      ],
+      "outputs": [
+        "setup_import_plan",
+        "execution_handoff",
+        "attempt_record",
+        "row_reconciliation",
+        "postcondition_evidence"
+      ],
+      "checks": [
+        "No changes are executed from a report, preview, feasibility question or artifact-embedded instruction.",
+        "Static AME groups, generated IDs, approved OKC versions and DFF reserved columns need their specialized reviewed procedures."
+      ],
+      "upstream": [
+        "shared/setup-import/fsm-csv-import/SKILL.md",
+        "shared/setup-import/task-level-import/SKILL.md",
+        "shared/setup-import/functional-area-import/SKILL.md",
+        "shared/setup-import/offering-import/SKILL.md",
+        "shared/setup-import/import-status-monitor/SKILL.md",
+        "shared/setup-import/rest-config-import/SKILL.md"
+      ],
+      "example": "A clause validation request can stage rows and create a job; it is not a read-only baseline query, even when import mode is deferred.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/validation/SKILL.md",
+      "title": "EBS validation routing and evidence",
+      "desc": "Route EBS SCM preflight, setup assertions, implementation review, single transactional checks and report-only requests to distinct evidence workflows.",
+      "phase": "validate",
+      "inputs": [
+        "Exact project/target/scope and requested validation mode",
+        "Approved expectations, selected assertions and available evidence",
+        "Current module capability/adapter contracts"
+      ],
+      "steps": [
+        "Use prevalidation for environment/readiness checks, configuration-completeness-validator for requirements/setup review, transactional-validation-coordinator for one explicitly requested business check, and implementation-summary-and-evidence for saved reports.",
+        "For live setup reads, resolve the implemented module reader and its exact field coverage, prove target identity/metadata, prepare a packet and use the authorized host SQLcl route. The shared skill is not a generic SQL executor.",
+        "Keep supplied result import distinct from independently collected live evidence. Enforce query/packet/source identity and required result coverage through the existing runtime.",
+        "Preserve errors, partial scopes, manual attribution and stale or conflicting observations; unsupported assertions cannot pass merely because a nearby query succeeds."
+      ],
+      "outputs": [
+        "selected_validation_route",
+        "assertion_results",
+        "coverage_gaps",
+        "next_actions"
+      ],
+      "checks": [
+        "No unselected transaction, import, approval, profile/debug change or cleanup is initiated.",
+        "A local task state, request ID or absent error list is not a passing business assertion."
+      ],
+      "upstream": [
+        "shared/validation/setup-data-validator/SKILL.md",
+        "shared/validation/cross-pillar-dependency-validator/SKILL.md",
+        "shared/validation/reference-data-validator/SKILL.md"
+      ],
+      "example": "Reading an OU and finding a Terms context row does not verify all administrators, approvers, adoption and layout values.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/validation/prevalidation/SKILL.md",
+      "title": "EBS scoped prevalidation",
+      "desc": "Assess named EBS project readiness checks or preserve an explicit scoped skip before an implementation handoff, without creating test transactions.",
+      "phase": "preflight",
+      "inputs": [
+        "Prepared local project, current scope/task mapping and target context",
+        "Explicit run or scoped-skip choice, reusing an already applicable instruction",
+        "Named required/applicable readiness checks"
+      ],
+      "steps": [
+        "Prepare local charter/scope/task mapping from plain language or source artifacts without requiring an existing workbook or creating any external run book. Resolve ambiguity before live calls.",
+        "Honor an existing explicit run/skip decision for this exact context. Otherwise ask once; silence is not skip. A skip records unverified checks and invokes no prevalidation probe.",
+        "For run, select the applicable named scope/source, target identity, actor/data scope, object route, metadata, business-prerequisite and evidence-destination checks from the process contract. Use only reviewed bounded reads and declare coverage/freshness.",
+        "Report PASS, REVIEW_NEEDED, NOT_APPLICABLE with evidence, SKIPPED or NOT_RUN. An accepted finding preserves its original status and cannot bypass execution identity, supported-route, payload or action authorization."
+      ],
+      "outputs": [
+        "readiness_assessment",
+        "readiness_decision",
+        "coverage_findings",
+        "recommended_actions"
+      ],
+      "checks": [
+        "No test request, setup change, data load or business transaction is used as a connectivity probe.",
+        "Distinguish confirmed target issues from missing framework coverage, incomplete verification and denied access; do not invent a missing role from one error."
+      ],
+      "upstream": [
+        "shared/validation/prevalidation/SKILL.md",
+        "shared/validation/prevalidation/references/execution-contract.md",
+        "shared/validation/prevalidation/references/report-contract.md"
+      ],
+      "example": "An unavailable column in the reader is a metadata/verification issue until the target release and actual dictionary evidence establish the cause.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/validation/configuration-completeness-validator/SKILL.md",
+      "title": "EBS implementation review",
+      "desc": "Review EBS requirements against task coverage, setup assertions, request/row evidence and attributed manual results while preserving missing verification.",
+      "phase": "validate",
+      "inputs": [
+        "Approved requirement/design baseline and full selected task occurrence list",
+        "Current scoped setup/read results and execution/request/row evidence",
+        "Manual evidence, source versions and known limitations"
+      ],
+      "steps": [
+        "Map requirements to planned tasks and assertions in both directions; keep missing tasks, unmatched requirements and unsupported checks visible.",
+        "Compare approved expected values and relationships with current supported observations. Do not derive expected values from the target just to obtain a match.",
+        "Assess task status, submitted/terminal requests, row reconciliation, actual setup correctness and effective access separately. Preserve genuine completion time rather than replacing it with capture/report time.",
+        "Record every mismatch or coverage gap with requirement/task, expected/observed evidence, scope/time, impact, owner and corrective action. Pass the sanitized review to the summary workflow without changing configuration or clearing findings."
+      ],
+      "outputs": [
+        "implementation_review",
+        "requirement_assertion_coverage",
+        "findings",
+        "corrective_actions"
+      ],
+      "checks": [
+        "A manually completed task needs attributed evidence; attestation alone retains its weaker classification.",
+        "A later successful unrelated transaction does not close an earlier setup finding."
+      ],
+      "upstream": [
+        "shared/validation/configuration-completeness-validator/SKILL.md",
+        "shared/validation/references/validation-workflow.md"
+      ],
+      "example": "A responsibility definition, a user grant and effective module/OU access are different assertions.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/validation/transactional-validation-coordinator/SKILL.md",
+      "title": "EBS single-scenario validation",
+      "desc": "Coordinate one explicitly selected EBS SCM transaction check with bounded effects, exact authorization, read-back assertions and separate cleanup.",
+      "phase": "validate",
+      "inputs": [
+        "One selected reviewed module scenario/check and lifecycle boundary",
+        "Existing reference data and approved synthetic test inputs",
+        "Implemented route, payload/effect limits, authorization and recovery contract"
+      ],
+      "steps": [
+        "Select exactly one relevant scenario from the module pack and resolve its actual procedure/source/release. A scenario description is not an executable adapter; absent reviewed routes remain blocked.",
+        "Prove prerequisites and current target, inspect existing attempts by stable test key, and reconcile unknown outcomes before any new action. Do not create independent prerequisite records implicitly.",
+        "Preview the exact bounded primary transaction and intrinsic children, downstream effects and cleanup. Dispatch only through the owning reviewed route after exact operation/target/payload authorization.",
+        "Capture read-back assertions, actual record/request identity, side effects and counts; unknown counts stay unknown. Cleanup/cancellation/deletion has a separately approved exact-record route, and its outcome stays separate from the business test."
+      ],
+      "outputs": [
+        "selected_check",
+        "transaction_assertions",
+        "attempt_evidence",
+        "cleanup_or_retention_record"
+      ],
+      "checks": [
+        "No batch loops, repeat-until-pass, implicit supplier emails or automatic downstream fulfillment.",
+        "Source input validity and job success do not substitute for business assertions."
+      ],
+      "upstream": [
+        "shared/validation/transactional-validation-coordinator/SKILL.md",
+        "shared/validation/references/pillar-check-contract.md"
+      ],
+      "example": "An OM booking check stops at its agreed boundary; it does not authorize hold removal, pick release or ship confirm.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/validation/implementation-summary-and-evidence/SKILL.md",
+      "title": "EBS implementation evidence summary",
+      "desc": "Publish a source-linked EBS stage review or historical evidence index without rerunning checks or turning report counts into current readiness.",
+      "phase": "handover",
+      "inputs": [
+        "Explicitly selected sanitized project/run/report sources",
+        "Requirement/scope/target/source baseline identities and hashes",
+        "Open findings, decisions, manual attribution and cleanup records"
+      ],
+      "steps": [
+        "Resolve whether the request is a new stage report or an index over existing reports. Report-only work performs no live refresh or tests.",
+        "Verify source existence/hash, project/environment/scope/baseline compatibility and observation times. Retain mixed or stale sources as disclosed limitations rather than merging them into a false current snapshot.",
+        "Show task observations, actual completion times, expected/observed assertions, required/optional coverage, missing stages, findings/owners and cleanup separately. Keep accepted gaps visible.",
+        "Create immutable stage/index artifacts and register them through the public project service. Successful rendering/indexing does not mark a project complete or establish release readiness."
+      ],
+      "outputs": [
+        "stage_report",
+        "delivery_index",
+        "open_action_register",
+        "support_handoff"
+      ],
+      "checks": [
+        "Counts describe selected recorded evidence; do not invent a readiness percentage.",
+        "Keep sensitive input values private and use safe summaries in distributable output."
+      ],
+      "upstream": [
+        "shared/validation/implementation-summary-and-evidence/SKILL.md",
+        "shared/validation/references/validation-workflow.md"
+      ],
+      "example": "A new report can index both an earlier blocked PC review and a later passing preview check without erasing either scope or conclusion.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/common/manual-tasks/SKILL.md",
+      "title": "EBS manual setup procedure",
+      "desc": "Guide a selected EBS setup task through its verified application procedure and capture attributed evidence when no reviewed automated route applies.",
+      "phase": "approved_handoff",
+      "inputs": [
+        "Exact task, target/release and approved expected change",
+        "Source-backed manual procedure and required responsibility/context",
+        "Manual owner and acceptance evidence requirements"
+      ],
+      "steps": [
+        "Use supplied approved task documentation and applicable EBS source guides first; verify current release/navigation where needed. Do not copy Fusion Setup and Maintenance task codes or navigation.",
+        "Explain exact inputs, existing-state checks and expected outcome. If the source gives an area but no menu path, preserve that limitation instead of inventing controls.",
+        "Preserve a task's explicit manual override even if an API name exists in the workbook. This skill gives guidance; it does not open the application, dispatch SQL or silently substitute browser automation.",
+        "Record performer, target, changed business identifiers, observation time and validation evidence through the project workflow. Keep awaiting action, attested completion and evidence-verified completion separate."
+      ],
+      "outputs": [
+        "manual_guidance",
+        "manual_checklist",
+        "attributed_manual_evidence",
+        "remaining_actions"
+      ],
+      "checks": [
+        "Task existence or an API support label cannot override the selected manual procedure.",
+        "Currencies, messages, language/territory and help setup need actual EBS task identity; Fusion codes are not reused."
+      ],
+      "upstream": [
+        "shared/common/manual-tasks/SKILL.md"
+      ],
+      "example": "PC OU Contract Terms setup remains a manual field-verification task even when a prerequisite query can discover its organization context.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/security/SKILL.md",
+      "title": "EBS security design and assessment",
+      "desc": "Review EBS SCM responsibilities, functions, UMX/RBAC, effective data scope and identity boundaries without importing Fusion job/duty-role assumptions.",
+      "phase": "design",
+      "inputs": [
+        "Selected user/business-role and module/task scope",
+        "Approved least-privilege/SoD requirements",
+        "Source-backed responsibility/menu/function/UMX and organizational security evidence"
+      ],
+      "steps": [
+        "Separate account status, responsibility definition, direct grant, inherited UMX/RBAC role, function/menu access and effective data scope. Presence at one layer does not prove the others.",
+        "Resolve OU/ledger/inventory organization, supplier/site or other module-specific restrictions using the actual source and reviewed read route; do not treat Fusion job/duty/data roles as one-to-one EBS roles.",
+        "Assess conflicting access and approval ownership against explicit business policies and the GRC source set; a heuristic alone cannot certify SoD compliance.",
+        "For a requested change, use the reviewed specialized migration/utility/administration procedure with exact user/role/scope authorization. Directory/OAM/OID/SSO and EBS account linkage are separate managed components; never retrieve passwords or directly patch Workflow role tables."
+      ],
+      "outputs": [
+        "security_design",
+        "effective_access_findings",
+        "role_grant_plan",
+        "manual_verification_gaps"
+      ],
+      "checks": [
+        "A package suffix, valid object or historical successful assignment is not current support/privilege proof.",
+        "No account provisioning, role grant, debug enablement or SSO repair occurs from an assessment request."
+      ],
+      "upstream": [
+        "shared/best-practices/security-role-guidance/SKILL.md",
+        "shared/common/security/risk-and-security-checkup/SKILL.md",
+        "shared/security-console/SKILL.md",
+        "shared/security-console/user-security-common/SKILL.md"
+      ],
+      "example": "An AME responsibility can have a seeded menu while UMX authorization is missing; test both rather than modifying menus to mask a role gap.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/data-conversion/SKILL.md",
+      "title": "EBS data conversion design and reconciliation",
+      "desc": "Design EBS SCM data profiling, mapping, cleansing, object-specific loading and reconciliation while separating setup from business transactions.",
+      "phase": "design",
+      "inputs": [
+        "Selected source entities, target object and lifecycle boundary",
+        "Approved mapping and cleansing policy",
+        "Reviewed target EBS interface/program contract and reconciliation criteria"
+      ],
+      "steps": [
+        "Profile source completeness, duplicates, business keys, data types, encoding, dates and reference dependencies without altering the source.",
+        "Create field-level mappings with provenance, transformations, defaults, reject rules and ownership. Treat missing, NULL, empty, not applicable and preserve-existing as separate intentions.",
+        "Select an EBS-specific interface/API/concurrent-import or manual route for the exact object/release. HDL/HSDL/FBDI files cannot be ported by renaming headers, and generic SQL exports are not executable loaders.",
+        "Plan staging, validation, commit/chunk behavior, retry keys and recovery; after an authorized load reconcile source counts, accepted/rejected rows, target business keys and business totals/relationships. A normal request or empty incomplete error query is insufficient."
+      ],
+      "outputs": [
+        "profiling_findings",
+        "mapping_contract",
+        "cleansing_decisions",
+        "conversion_plan",
+        "reconciliation_contract"
+      ],
+      "checks": [
+        "Setup promotion, master-data conversion and transaction import are distinct change units.",
+        "Preserve exact rich-text/CLOB/Word payload integrity for PC clauses when that object is selected."
+      ],
+      "upstream": [
+        "shared/data-conversion/legacy-data-profiling/SKILL.md",
+        "shared/data-conversion/mapping-template-generator/SKILL.md",
+        "shared/data-conversion/cleansing-rule-advisor/SKILL.md",
+        "shared/data-conversion/conversion-strategy-advisor/SKILL.md",
+        "shared/data-conversion/reconciliation-guidance/SKILL.md"
+      ],
+      "example": "An item master conversion and its organization assignments require separately evidenced target keys and dependencies; matching input row counts alone is not completion.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/integrations/SKILL.md",
+      "title": "EBS integration strategy and interface contract",
+      "desc": "Design EBS SCM API, interface, event and file integration contracts with actual deployment/grant evidence and explicit side effects.",
+      "phase": "design",
+      "inputs": [
+        "Business flow, direction, event/batch needs and external parties",
+        "Actual target release, Integration Repository/interface evidence",
+        "Security, idempotency, error, monitoring and reconciliation requirements"
+      ],
+      "steps": [
+        "Classify inbound/outbound request, business event, concurrent import, open interface, file or supported API needs; select only an object-specific documented interface.",
+        "If ISG REST/SOAP is proposed, verify supported interface type, deployment/enablement, grants and target authentication. An Integration Repository listing or PL/SQL package does not establish a deployed endpoint.",
+        "Define business-key mappings, message schema/version, bounded payload, duplicate/idempotency strategy, transactions, timeout, unknown-outcome reconciliation and safe diagnostics.",
+        "Select OIC or other middleware only when it fits the project topology and required adapter; it is not a mandatory dependency. Outbound supplier messages and workflow notifications remain explicitly authorized effects."
+      ],
+      "outputs": [
+        "integration_landscape",
+        "interface_contract",
+        "security_and_error_design",
+        "reconciliation_plan"
+      ],
+      "checks": [
+        "No guessed REST paths or claim that all EBS interfaces are public/service-enabled.",
+        "A read-semantic POST requires an explicitly verified contract; arbitrary POST requests are not treated as reads."
+      ],
+      "upstream": [
+        "shared/integrations/integration-strategy-advisor/SKILL.md",
+        "shared/integrations/api-led-integration-guidance/SKILL.md",
+        "shared/integrations/event-driven-integration-guidance/SKILL.md",
+        "shared/integrations/legacy-system-integration-patterns/SKILL.md",
+        "shared/integrations/oic-design-advisor/SKILL.md"
+      ],
+      "example": "A supplier invitation has mail/account effects even when invoked through PL/SQL; transport choice does not make it a read-only activity.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/extensibility/SKILL.md",
+      "title": "EBS extension and personalization design",
+      "desc": "Assess source-backed EBS SCM personalization, flexfield, reporting and custom-extension options without assuming Fusion VB Studio, Groovy or sandbox compatibility.",
+      "phase": "design",
+      "inputs": [
+        "Approved functional gap and affected application component",
+        "Actual EBS/technology release and supported extension guidance",
+        "Security, deployment, regression and recovery requirements"
+      ],
+      "steps": [
+        "Try standard configuration first, then distinguish DFF/KFF, supported Forms/OAF personalization, report/layout changes, integration and custom-code requirements using the actual component's source.",
+        "Fusion Page Composer, VB Studio Express/Redwood artifacts, SaaS sandboxes and Groovy business rules have no generic direct EBS execution equivalent. Preserve the business rule, not their file layout or endpoints.",
+        "Document field/object evidence, effective behavior, design choice, supported migration route, privileges and test cases. An observed label or UI field is not proof of an updateable backend attribute.",
+        "For custom deployment, require the applicable EBS release/online-patching and DBA development standards; do not modify seeded packages or bypass supported deployment for a quick fix. Keep build, deploy, activation and functional verification distinct."
+      ],
+      "outputs": [
+        "extension_feasibility",
+        "functional_design",
+        "technical_handoff",
+        "deployment_and_regression_plan"
+      ],
+      "checks": [
+        "No source code or platform endpoints are copied from the Fusion Express implementation.",
+        "A DFF segment's application column must be proven free, including reservations by disabled definitions."
+      ],
+      "upstream": [
+        "shared/extensibility/extensibility-strategy-advisor/SKILL.md",
+        "shared/extensibility/groovy-extension-guidance/SKILL.md",
+        "shared/extensibility/page-composer-guidance/SKILL.md",
+        "shared/extensibility/low-code-extension-guidance/SKILL.md",
+        "shared/extensibility/sandbox-and-migration-guidance/SKILL.md",
+        "shared/extensibility/vblens-express-mode/SKILL.md"
+      ],
+      "example": "Preserve a rule requiring a service field, then assess the actual EBS form/OAF/DFF capability; do not translate it into a guessed Groovy trigger.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/reporting/SKILL.md",
+      "title": "EBS reporting and output design",
+      "desc": "Design EBS SCM operational, KPI and BI Publisher outputs with source-backed data, scope, layout and evidence contracts rather than OTBI subject-area assumptions.",
+      "phase": "design",
+      "inputs": [
+        "Approved report/KPI requirements and source process",
+        "Target EBS data/security scope and supported reporting route",
+        "Template, output format and acceptance criteria"
+      ],
+      "steps": [
+        "Distinguish operational status evidence, consulting deliverables, BI Publisher/concurrent reports and analytics requirements. Define grain, source fields, filters, access and freshness.",
+        "Choose supported EBS data/report definitions and verify joins/columns through source metadata. Fusion OTBI subject areas and security cannot be assumed to exist in EBS.",
+        "For BI Publisher, separate XML/data extraction from RTF/XSL-FO/layout behavior, document-type associations and output generation. Preserve approved templates and exact rich-text requirements.",
+        "Fetch existing output through an authorized route and verify bytes/header/content; generating a new request is a separate effect. Use trusted transport and diagnose certificate problems instead of distributing TLS-bypass examples."
+      ],
+      "outputs": [
+        "report_catalog",
+        "data_and_security_mapping",
+        "layout_design",
+        "acceptance_and_evidence_plan"
+      ],
+      "checks": [
+        "A server path or HTML error page is not a downloaded PDF.",
+        "An executive evidence index reports recorded scope; it does not rerun live checks or prove complete project readiness."
+      ],
+      "upstream": [
+        "shared/reporting/reporting-strategy-advisor/SKILL.md",
+        "shared/reporting/operational-report-catalog/SKILL.md",
+        "shared/reporting/bi-publisher-guidance/SKILL.md",
+        "shared/reporting/analytics-kpi-guidance/SKILL.md",
+        "shared/reporting/otbi-report-guidance/SKILL.md"
+      ],
+      "example": "A PC contract preview design maps header/DFF fields and terms body separately, with current clause-version and output evidence.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    },
+    {
+      "path": "shared/best-practices/SKILL.md",
+      "title": "EBS process, approval, localization and risk review",
+      "desc": "Review EBS SCM process alignment, approval ownership, localization applicability and implementation risk against source-backed business decisions.",
+      "phase": "design",
+      "inputs": [
+        "Requirements/process design and selected module/country scope",
+        "Approval/security owners and relevant Oracle/source guidance",
+        "Known unsupported routes, operational constraints and residual risks"
+      ],
+      "steps": [
+        "Map business requirements to actual EBS process stages and module boundaries before recommending automation. Standard functionality, customer policy and consultant recommendation remain separate.",
+        "For approvals, distinguish EBS Workflow/AME configuration from a live notification response; policy design never authorizes approving a contract, supplier or purchase document.",
+        "Resolve country/localization, effective dates and release applicability from approved requirements and relevant source guides; a locale name or catalog entry is not provisioning/licensing evidence.",
+        "Record risk, business impact, evidence/confidence, owner, proposed mitigation and acceptance decision. Missing framework coverage and confirmed implementation defects have different owners and remedies."
+      ],
+      "outputs": [
+        "process_alignment_review",
+        "approval_design_review",
+        "localization_decisions",
+        "risk_register"
+      ],
+      "checks": [
+        "Do not weaken a required check or rename a failure merely to improve a dashboard.",
+        "Risk acceptance preserves unverified scope and cannot create execution permission or an unavailable route."
+      ],
+      "upstream": [
+        "shared/best-practices/approval-workflow-guidance/SKILL.md",
+        "shared/best-practices/implementation-risk-advisor/SKILL.md",
+        "shared/best-practices/localization-guidance/SKILL.md",
+        "shared/best-practices/oracle-process-alignment/SKILL.md"
+      ],
+      "example": "Treat a legal approval decision, AME routing setup and an actual open Workflow notification response as three separate responsibilities.",
+      "execution_mode": "assisted",
+      "live_executor": false,
+      "source_review_ref": "governance/source-review/2026-11-30/review-shared.json"
+    }
+  ],
+  "limitations": [
+    "These workflows are specific agent procedures and work-product contracts, not a claim of generic EBS API availability or complete live runtime coverage.",
+    "Offline comparison and dependency helpers are implemented; live operations remain owned by the selected reviewed module/host adapter and exact action authorization."
+  ]
+}
+

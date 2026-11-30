@@ -1,0 +1,15 @@
+{
+  "objective": "Replace with the approved implementation objective",
+  "module_ids": [
+    "pc"
+  ],
+  "scope": {
+    "included": [],
+    "excluded": [],
+    "organizations": [],
+    "target_environment": "unconfigured",
+    "phase": "discovery",
+    "unresolved_questions": []
+  },
+  "source_refs": []
+}

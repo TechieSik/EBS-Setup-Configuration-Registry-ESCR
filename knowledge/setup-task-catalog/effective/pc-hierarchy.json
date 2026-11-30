@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "catalog_sha256": "e09cd7e518df614de68c3a8659ab9c890aae9c33930343c4ca7362ceee170bb6",
+  "pillars": [
+    {
+      "pillar_id": "scm",
+      "name": "Supply Chain Management",
+      "modules": [
+        {
+          "module_id": "pc",
+          "name": "Procurement Contracts",
+          "functional_areas": [
+            {
+              "area_id": "security-access",
+              "name": "Responsibilities and request access",
+              "task_ids": [
+                "OKC46",
+                "OKC32",
+                "OKC01"
+              ]
+            },
+            {
+              "area_id": "numbering-profiles",
+              "name": "Document numbering and profiles",
+              "task_ids": [
+                "OKC02",
+                "OKC03",
+                "OKC04",
+                "OKC05"
+              ]
+            },
+            {
+              "area_id": "terms-library",
+              "name": "Operating unit and Contract Terms Library",
+              "task_ids": [
+                "OKC14",
+                "OKC15",
+                "OKC16",
+                "OKC36",
+                "OKC17",
+                "OKC20",
+                "OKC38"
+              ]
+            },
+            {
+              "area_id": "repository-controls",
+              "name": "Repository definitions and CRM controls",
+              "task_ids": [
+                "OKC40",
+                "OKC41",
+                "OKC21",
+                "OKC39",
+                "OKC51"
+              ]
+            },
+            {
+              "area_id": "repository-approval",
+              "name": "Repository Approvals Management",
+              "task_ids": [
+                "OKC22",
+                "OKC23",
+                "OKC43",
+                "OKC24"
+              ]
+            },
+            {
+              "area_id": "concurrent-processing",
+              "name": "Concurrent request readiness and scheduling",
+              "task_ids": [
+                "OKC25"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

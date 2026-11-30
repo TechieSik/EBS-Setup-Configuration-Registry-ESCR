@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Original EBS console. Visual research reference: Oracle FSCR hierarchy browser,
+     Copyright (c) 2026 Oracle and/or its affiliates; UPL, Version 1.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EBS Setup and Configuration Registry</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to workspace</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1.5"/><rect x="2" y="17" width="7" height="5" rx="1.5"/><rect x="15" y="17" width="7" height="5" rx="1.5"/><path d="M12 7v5M5.5 17v-5h13v5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-9M4 7V3M12 21v-4M12 12V3M20 21v-9M20 7V3M1 7h6M9 17h6M17 7h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 .3 7M20 3v5h-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9l-7-7ZM14 2v7h7M7 13h10M7 17h7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Registry navigation">
+      <a class="brand" href="#overview" aria-label="EBS registry overview"><span class="brand-mark">E</span><span>EBS Registry<small>Setup &amp; configuration</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="navigation" id="navigation">
+        <a href="#overview" data-view="overview" aria-current="page"><svg><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a href="#environments" data-view="environments"><svg><use href="#i-server"/></svg><span>EBS environments</span></a>
+        <a href="#projects" data-view="projects"><svg><use href="#i-folder"/></svg><span>Implementation projects</span></a>
+        <a href="#workflows" data-view="workflows"><svg><use href="#i-flow"/></svg><span>Workflows</span></a>
+        <a href="#capabilities" data-view="capabilities"><svg><use href="#i-layers"/></svg><span>Capabilities</span></a>
+        <a href="#monitoring" data-view="monitoring"><svg><use href="#i-pulse"/></svg><span>Monitoring</span></a>
+        <a href="#administration" data-view="administration"><svg><use href="#i-sliders"/></svg><span>Administration</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="pilot-tag"><span class="status-dot"></span> SCM WORKSPACE</div>
+        <p>Procurement Contracts primary<br>Cross-module implementation.</p>
+        <div class="sidebar-version">LOCAL CONSOLE <span>v0.2</span></div>
+      </div>
+    </aside>
+
+    <div class="workspace-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+        <div class="product-title">EBS Setup and Configuration Registry<span class="header-divider"></span><span class="pilot-label">SCM implementation</span></div>
+        <div class="topbar-right"><label class="project-switcher"><span class="sr-only">Active implementation project</span><select id="projectSelector" aria-label="Active implementation project"><option value="pc-poc">Loading project…</option></select></label><button class="button secondary" id="createProjectButton">New project</button><span class="avatar" aria-label="Local console">EBS</span></div>
+      </header>
+
+      <main id="mainContent" tabindex="-1">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="breadcrumb">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Overview</h1><p class="page-subtitle" id="pageSubtitle">Your implementation, connected to its evidence.</p></div>
+          <div class="heading-actions"><button class="button secondary" id="refreshButton"><svg><use href="#i-refresh"/></svg>Refresh</button><button class="button primary" id="prepareAllButton" disabled><svg><use href="#i-document"/></svg>Prepare SQLcl validation</button></div>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <section id="connectionStrip" class="connection-strip" aria-label="Environment and evidence" hidden></section>
+        <div id="viewContent" aria-busy="true"><div class="loading-state"><span class="loader"></span><h2>Opening your workspace</h2><p>Loading the local project snapshot.</p></div></div>
+        <footer class="workspace-footer"><span>Project lifecycle and evidence · EBS execution uses an authorized host handoff.</span><span id="snapshotTime">Snapshot not loaded</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog" aria-labelledby="taskTitle">
+    <div class="dialog-top"><div><div class="eyebrow" id="taskKicker">SETUP TASK</div><h2 id="taskTitle">Task details</h2><div class="task-subtitle" id="taskSubtitle"></div></div><button class="icon-button" id="closeTaskButton" aria-label="Close task details"><svg><use href="#i-close"/></svg></button></div>
+    <div class="detail-tabs" id="detailTabs" role="tablist" aria-label="Task detail sections">
+      <button role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true" data-tab="summary">Summary</button>
+      <button role="tab" id="tab-records" aria-controls="panel-records" aria-selected="false" tabindex="-1" data-tab="records">Recorded inputs</button>
+      <button role="tab" id="tab-evidence" aria-controls="panel-evidence" aria-selected="false" tabindex="-1" data-tab="evidence">Live observations</button>
+      <button role="tab" id="tab-decisions" aria-controls="panel-decisions" aria-selected="false" tabindex="-1" data-tab="decisions">Decisions</button>
+      <button role="tab" id="tab-lifecycle" aria-controls="panel-lifecycle" aria-selected="false" tabindex="-1" data-tab="lifecycle">Lifecycle</button>
+    </div>
+    <div class="dialog-body" id="taskBody"></div>
+    <div class="dialog-footer"><div class="execution-note"><svg><use href="#i-lock"/></svg><span>Plans and handoff packets do not execute EBS changes. Exact authorization and postvalidation apply.</span></div><div class="dialog-actions"><button class="button secondary" id="taskPlanButton">Review configuration plan</button><button class="button primary" id="taskValidateButton">Prepare SQLcl validation</button><button class="button secondary" id="taskApprovalButton">Request execution approval</button></div></div>
+  </dialog>
+
+  <dialog id="packetDialog" class="packet-dialog" aria-labelledby="packetTitle">
+    <div class="dialog-top"><div><div class="eyebrow" id="packetKicker">REVIEW ARTIFACT</div><h2 id="packetTitle">Validation packet</h2></div><button class="icon-button" id="closePacketButton" aria-label="Close artifact"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body"><div id="packetSummary"></div><pre class="json-view" id="packetJson" tabindex="0" aria-label="Artifact JSON"></pre></div>
+    <div class="dialog-footer"><p class="muted">Displaying or downloading this artifact does not execute EBS operations.</p><button class="button primary" id="downloadPacketButton"><svg><use href="#i-download"/></svg>Download JSON</button></div>
+  </dialog>
+  <dialog id="workspaceDialog" class="workspace-dialog" aria-labelledby="workspaceDialogTitle">
+    <form id="workspaceForm">
+      <div class="dialog-top"><div><div class="eyebrow" id="workspaceDialogKicker">PROJECT WORKFLOW</div><h2 id="workspaceDialogTitle">Review action</h2></div><button class="icon-button" id="closeWorkspaceButton" type="button" aria-label="Close action"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body" id="workspaceFormBody"></div>
+      <div class="dialog-footer"><p class="muted" id="workspaceFormNote">Local project operation; no database request is dispatched here.</p><div class="dialog-actions"><button class="button secondary" id="cancelWorkspaceButton" type="button">Cancel</button><button class="button primary" id="submitWorkspaceButton" type="submit">Save</button></div></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

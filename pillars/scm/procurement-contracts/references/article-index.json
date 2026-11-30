@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.0",
+  "module_id": "pc",
+  "scope": "Procurement Contracts only, with necessary shared EBS references.",
+  "verified_on": "2026-11-30",
+  "content_policy": "URLs and original applicability annotations only; no downloaded articles/PDFs or customer content.",
+  "source_precedence": {
+    "operational": "Configuration Workbook POC V4: operational sequence, desired values and route declarations.",
+    "design": "BR100: design/source context; reconcile differences explicitly.",
+    "product": "Oracle articles: release-sensitive product behavior and documented interface scope; not execution permission."
+  },
+  "fscr_design_pattern": {
+    "upstream_commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+    "files": [
+      {
+        "path": "knowledge/product-guidance/pillars/cx/enterprise-contracts/reference.md",
+        "sha256": "ad7bdfb24ad1a8e428a1a6627437730be06d53763c64547ebea69da1a00be2b0",
+        "use": "Reference metadata and offering-first routing pattern; no Fusion product/task content copied."
+      },
+      {
+        "path": "schemas/product-guidance-reference-entry.schema.json",
+        "sha256": "b3d0bbae11bddf2ffe0e4fa3886ae79b63efcc8431ba2574e955bf827cb7a24b",
+        "use": "Reference metadata and offering-first routing pattern; no Fusion product/task content copied."
+      },
+      {
+        "path": "pillars/scm/procurement/SKILL.md",
+        "sha256": "3e713407426e1f7e354f52b1215bb9146dbf88087a016a0be684aa27e132146f",
+        "use": "Reference metadata and offering-first routing pattern; no Fusion product/task content copied."
+      }
+    ]
+  },
+  "task_family_coverage": [
+    {
+      "family": "Implementation and scope",
+      "task_ids": [],
+      "article_ids": [
+        "PC-GUIDE",
+        "PC-IMPLEMENTATION",
+        "DOC-LIBRARY"
+      ],
+      "coverage_limit": "Dependencies and planning context; V4 governs operational sequence."
+    },
+    {
+      "family": "Access, profiles and OU Contract Terms",
+      "task_ids": [
+        "OKC01",
+        "OKC05",
+        "OKC14",
+        "OKC32"
+      ],
+      "article_ids": [
+        "PC-SETUP",
+        "PC-REPOSITORY",
+        "EBS-PROFILES"
+      ],
+      "coverage_limit": "Functional context; complete responsibility/exclusion and effective-access evidence remains necessary."
+    },
+    {
+      "family": "Document numbering",
+      "task_ids": [
+        "OKC02",
+        "OKC03",
+        "OKC04"
+      ],
+      "article_ids": [
+        "EBS-SEQUENCES",
+        "PC-SETUP"
+      ],
+      "coverage_limit": "Definitions, categories and assignments; no automatic writer qualification."
+    },
+    {
+      "family": "Terms Library content, numbering and output",
+      "task_ids": [
+        "OKC15",
+        "OKC16",
+        "OKC17",
+        "OKC20",
+        "OKC36",
+        "OKC38"
+      ],
+      "article_ids": [
+        "PC-SETUP",
+        "PC-LIBRARY",
+        "PC-PROGRAMS"
+      ],
+      "coverage_limit": "Content, schemes, layouts and import guidance; approval, version and field coverage remain explicit."
+    },
+    {
+      "family": "Repository types, roles, DFF and CRM access",
+      "task_ids": [
+        "OKC21",
+        "OKC39",
+        "OKC40",
+        "OKC41",
+        "OKC51"
+      ],
+      "article_ids": [
+        "PC-REPOSITORY",
+        "API-RESOURCES"
+      ],
+      "coverage_limit": "Repository context; exact membership/roles and DFF segment fields need qualified procedures."
+    },
+    {
+      "family": "Repository AME",
+      "task_ids": [
+        "OKC22",
+        "OKC23",
+        "OKC24",
+        "OKC43"
+      ],
+      "article_ids": [
+        "PC-REPOSITORY",
+        "AME-IMPLEMENTATION",
+        "AME-ATTRIBUTES",
+        "AME-CONDITIONS",
+        "AME-GROUPS",
+        "AME-RULES"
+      ],
+      "coverage_limit": "Policy, attributes, conditions, groups, rules and tests; no blanket API certification."
+    },
+    {
+      "family": "Request access and concurrent processing",
+      "task_ids": [
+        "OKC25",
+        "OKC46"
+      ],
+      "article_ids": [
+        "PC-PROGRAMS",
+        "EBS-REQUEST-GROUPS",
+        "API-CONCURRENT"
+      ],
+      "coverage_limit": "Program identity, request access and documented interfaces; execution and business state need separate proof."
+    },
+    {
+      "family": "Runtime transactions",
+      "task_ids": [],
+      "article_ids": [
+        "PC-LIFECYCLE",
+        "PC-REPOSITORY"
+      ],
+      "coverage_limit": "Acceptance-test context; no transaction adapter or new catalog task."
+    },
+    {
+      "family": "Supported write-interface qualification",
+      "task_ids": [],
+      "article_ids": [
+        "API-CONCURRENT",
+        "API-RESOURCES",
+        "API-REPOSITORY"
+      ],
+      "coverage_limit": "Operation-level documentation differs from qualified full routes and authorized execution."
+    }
+  ],
+  "articles": [
+    {
+      "article_id": "DOC-LIBRARY",
+      "title": "EBS Release 12.2 documentation library",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E79783_03/current/html/doclist.html",
+        "type": "oracle documentation",
+        "category": "release selection",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Locate product guides and compare editions with the verified target.",
+        "do_not_use_for": "Treating the current library path as the target patch level."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [],
+      "stage": "reference",
+      "coverage_limit": "Guide discovery only.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-GUIDE",
+      "title": "Procurement Contracts Implementation and Administration Guide",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/",
+        "type": "oracle documentation",
+        "category": "Procurement Contracts",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Start PC scope and navigate implementation and library chapters.",
+        "do_not_use_for": "Fusion Enterprise Contracts or a complete executable setup specification."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [],
+      "stage": "implementation",
+      "coverage_limit": "Includes functions outside the current task catalog.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-IMPLEMENTATION",
+      "title": "Implementation Overview",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/T392333T392338.htm",
+        "type": "oracle documentation",
+        "category": "PC implementation",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Check product dependencies and implementation planning.",
+        "do_not_use_for": "Replacing the V4 operational sequence with the guide sequence."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [],
+      "stage": "implementation",
+      "coverage_limit": "Dependency reference; V4 remains operational sequence authority.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-SETUP",
+      "title": "Setting Up Oracle Procurement Contracts",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/T392333T392339.htm",
+        "type": "oracle documentation",
+        "category": "Contract Terms setup",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review organizations, Contract Terms policies, profiles, security, layouts, numbering schemes and external import.",
+        "do_not_use_for": "Assuming library approvers equal business-document approvers or certifying workbook PL/SQL calls."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC01",
+        "OKC05",
+        "OKC14",
+        "OKC20",
+        "OKC32",
+        "OKC36",
+        "OKC38"
+      ],
+      "stage": "library_setup",
+      "coverage_limit": "Functional context; full responsibility/exclusion administration needs additional qualified procedure evidence.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-LIBRARY",
+      "title": "Setting Up Contract Terms Library",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/T392333T393963.htm",
+        "type": "oracle documentation",
+        "category": "Terms Library",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Plan reusable sections, clauses, templates, imports, approval and validation.",
+        "do_not_use_for": "Treating draft content, submitted imports or previews as approved library content."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC15",
+        "OKC16",
+        "OKC17",
+        "OKC38"
+      ],
+      "stage": "library_setup",
+      "coverage_limit": "Exact API signatures and writer support are not established by functional guidance.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-REPOSITORY",
+      "title": "Setting Up Contract Repository",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48929/T256665T419222.htm",
+        "type": "oracle documentation",
+        "category": "Contract Repository",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review Repository types, contact roles, AME integration, DFF use and resource-dependent access.",
+        "do_not_use_for": "Confusing Repository contracts with library templates or CRM groups with AME groups."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC05",
+        "OKC21",
+        "OKC22",
+        "OKC23",
+        "OKC24",
+        "OKC39",
+        "OKC40",
+        "OKC41",
+        "OKC43",
+        "OKC51"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Documents employee-resource prerequisites; not every group/member API or full DFF segment procedure.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-LIFECYCLE",
+      "title": "Introduction to Oracle Procurement Contracts",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/T392333T392336.htm",
+        "type": "oracle documentation",
+        "category": "PC runtime",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Design acceptance scenarios using approved terms on purchasing or sourcing documents.",
+        "do_not_use_for": "Treating transaction authoring, signature or fulfillment as implemented registry configuration."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [],
+      "stage": "runtime_transaction",
+      "coverage_limit": "Runtime context only; adds no transaction adapter or task.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "EBS-SEQUENCES",
+      "title": "Defining Document Sequences",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22953/T174296T174308.htm",
+        "type": "oracle documentation",
+        "category": "document numbering",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Distinguish sequence definitions, categories, assignments, ownership and effective dates.",
+        "do_not_use_for": "Equating document sequences with section/clause numbering or certifying internal packages."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC02",
+        "OKC03",
+        "OKC04"
+      ],
+      "stage": "library_setup",
+      "coverage_limit": "Target identities and any programmatic route need separate qualification.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "AME-IMPLEMENTATION",
+      "title": "Implementing Oracle Approvals Management",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405160.htm",
+        "type": "oracle documentation",
+        "category": "Repository AME",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Document approval business cases and representative transaction-type tests.",
+        "do_not_use_for": "Copying another application's transaction type or approval policy into Repository."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC22",
+        "OKC23",
+        "OKC24",
+        "OKC43"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Pair generic AME methodology with Repository integration and target evidence.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "AME-ATTRIBUTES",
+      "title": "Attributes",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405161.htm",
+        "type": "oracle documentation",
+        "category": "Repository AME attributes",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review attribute names, static/dynamic usage and transaction-type applicability.",
+        "do_not_use_for": "Assuming every transaction type uses an attribute or enabling unreviewed dynamic SQL."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC43"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Functional administration guidance does not certify attribute-writing APIs.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "AME-CONDITIONS",
+      "title": "Conditions",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405162.htm",
+        "type": "oracle documentation",
+        "category": "Repository AME conditions",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review condition types, ranges, scope and transaction-type availability.",
+        "do_not_use_for": "Treating an API-available workbook flag as supported condition-writing proof."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC23"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Follow the reviewed V4 route and support qualification; no writer is enabled here.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "AME-GROUPS",
+      "title": "Approver Groups",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405164.htm",
+        "type": "oracle documentation",
+        "category": "Repository AME groups",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review approver ordering, nesting and static/dynamic membership.",
+        "do_not_use_for": "Treating AME approver groups and CRM resource groups as identical objects."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC22"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Functional behavior does not certify every group-writing interface.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "AME-RULES",
+      "title": "Rules",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405165.htm",
+        "type": "oracle documentation",
+        "category": "Repository AME routing",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Assemble approval rules after required conditions, approvals and groups exist.",
+        "do_not_use_for": "Copying rule IDs or treating rule creation as an approval test."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC24"
+      ],
+      "stage": "repository_setup",
+      "coverage_limit": "Rule use and expected approval lists need transaction-type-specific evidence.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "PC-PROGRAMS",
+      "title": "Concurrent Programs",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48929/T256665T256676.htm",
+        "type": "oracle documentation",
+        "category": "Contracts programs",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Identify Contracts import, index and Repository programs and restart behavior.",
+        "do_not_use_for": "Assuming every program applies to Buy contracts or reading authorizes submission."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC25",
+        "OKC38",
+        "OKC46"
+      ],
+      "stage": "operational_processing",
+      "coverage_limit": "Imports, maintenance, status changes and purges have different effects; review the exact request.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "EBS-REQUEST-GROUPS",
+      "title": "Concurrent Processing: request groups",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22953/T174296T575591.htm",
+        "type": "oracle documentation",
+        "category": "request access",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review programs available to the Contracts responsibility through its request group.",
+        "do_not_use_for": "Confusing request groups with request sets or membership with successful execution."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC46"
+      ],
+      "stage": "library_setup",
+      "coverage_limit": "Request authorization and actual request execution require separate evidence.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "EBS-PROFILES",
+      "title": "User Profiles",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22961/T302934T457084.htm",
+        "type": "oracle documentation",
+        "category": "profile interpretation",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Interpret profile levels and hierarchy before assessing Contracts behavior.",
+        "do_not_use_for": "Treating raw SITE assignments as effective values or certifying FND_PROFILE.SAVE."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC05"
+      ],
+      "stage": "library_setup",
+      "coverage_limit": "Check each option's supported levels and the target user/responsibility context.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "API-CONCURRENT",
+      "title": "PL/SQL APIs for Concurrent Processing",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22961/T302934T458258.htm",
+        "type": "oracle documentation",
+        "category": "documented concurrent interfaces",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Review documented FND_PROGRAM and FND_REQUEST operations for future exact adapters.",
+        "do_not_use_for": "Claiming documented APIs are implemented/authorized or request IDs prove business success."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC25",
+        "OKC46"
+      ],
+      "stage": "interface_qualification",
+      "coverage_limit": "Verify installed signatures, privileges, payload, error/commit behavior and postconditions.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "API-RESOURCES",
+      "title": "Resource Manager Public APIs",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48943/T358453T120189.htm",
+        "type": "oracle documentation",
+        "category": "documented CRM interfaces",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Compare documented CREATE_RESOURCE and CREATE_RESOURCE_GROUP with the exact requirement.",
+        "do_not_use_for": "Extending that support to every role, usage, membership or internal routine."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [
+        "OKC40",
+        "OKC41"
+      ],
+      "stage": "interface_qualification",
+      "coverage_limit": "Documents certain public APIs, not certification of the complete CRM setup route.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    },
+    {
+      "article_id": "API-REPOSITORY",
+      "title": "Oracle Integration Repository",
+      "reference": {
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e20923/T291171T329891.htm",
+        "type": "oracle documentation",
+        "category": "interface qualification",
+        "relevance": "high",
+        "authority": "product documentation",
+        "freshness": "version-sensitive",
+        "use_when": "Inspect installed public/internal/private interface scope and details before qualifying writers.",
+        "do_not_use_for": "Treating package names, eTRM listings or internal interfaces as sufficient automation support."
+      },
+      "product": "Oracle E-Business Suite",
+      "release_family": "12.2",
+      "task_ids": [],
+      "stage": "interface_qualification",
+      "coverage_limit": "Discovery differs from implemented adapters, grants, exact action approval and business validation.",
+      "verified_on": "2026-11-30",
+      "verification_method": "Authoritative Oracle page opened; title and task-relevant sections checked. No full-chapter line-by-line review claimed."
+    }
+  ],
+  "limits": [
+    "All 24 current task IDs are indexed by relevant functional context. Indexing is not complete field coverage, API certification or executable support.",
+    "No live EBS calls or configuration actions were performed for this reference review.",
+    "Verify target release/patch and installed interfaces. Verification date is an access check, not Oracle publication date.",
+    "Library approvals, Repository AME business approvals and registry action approvals are distinct."
+  ]
+}

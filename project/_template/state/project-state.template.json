@@ -1,0 +1,28 @@
+{
+  "project_id": "example-scm-project",
+  "name": "Example SCM Project",
+  "objective": "Replace with the approved implementation objective",
+  "module_ids": [
+    "pc"
+  ],
+  "module_id": "pc",
+  "scope": {},
+  "environment_id": "unconfigured",
+  "status": "draft",
+  "revision": 0,
+  "state_version": "0.2.0",
+  "authority": "registry.sqlite3",
+  "observations": {},
+  "workflow": {
+    "schema_version": "2.0",
+    "project_status": "draft",
+    "revision": 0,
+    "tasks": {},
+    "artifacts": [],
+    "prevalidation": null,
+    "plan": null,
+    "approvals": [],
+    "executions": [],
+    "next_actions": []
+  }
+}

@@ -1,0 +1,30 @@
+Third-party notices and source reuse record
+==========================================
+Upstream: Oracle Fusion Setup and Configuration Registry
+Origin: https://github.com/oracle/Fusion-Setup-Configuration-Registry.git
+Inspected commit: cab75890fcb954a553fa0e6fc3c8d3239d867c3a
+Upstream copyright: Copyright (c) 2026 Oracle and/or its affiliates.
+License: Universal Permissive License (UPL), Version 1.0; complete notice preserved in LICENSE.txt.
+
+Reuse decisions
+---------------
+LICENSE.txt is copied byte-for-byte from the inspected upstream source.
+The new EBS documentation and six agent procedures adapt the layered architecture, explainable routing, durable project evidence and separation of execution from validation.
+No upstream Fusion SKILL.md, project template, schema, runtime script, catalog, OAuth configuration or customer data was copied into this build by the documentation author.
+Templates and schemas listed below were inspected as design references only; the EBS runtime and contracts are separately implemented.
+This is a separate EBS implementation. Upstream Fusion release prerequisites, OAuth roles, profile flags, Run Book APIs and Data Loader routes do not apply to it.
+Only tracked upstream source was used. The source checkout had an untracked Python cache directory; no tracked modifications were reported at inspection.
+
+Exact inspected source file fingerprints (SHA-256 of local bytes)
+---------------------------------------------------------------
+README.md | 96a177139570ee428ad2770d7a51847c6c0610f49c968c70e110f4ea8cd68880 | design reference only; not copied
+AGENTS.md | d7584b6be37eab067247073e13e0d8878dbd5074e6cae3a42b76d926d870255c | design reference only; not copied
+LICENSE.txt | d19f1344c18edd78663eb1fcd49544f8110bfba46e6bf8a1a6b7257abbe664e6 | copied unchanged as LICENSE.txt
+router/implementation-router/SKILL.md | edabf953be23a06e03db6adf819fb7e517e3c11fc6036d3af22e580b6cefd86f | design reference only; not copied
+project/_template/state/project-state.template.json | 1d287e3d5d7c64bd9a91c1a624a0079a6614edd07e902b794f577a5e614b6416 | design reference only; not copied
+project/_template/artifacts/artifact-index.template.json | b01656a925ab79df47fe0e513040275b82244b1d3ca8780642d0863e16d846d3 | design reference only; not copied
+schemas/project-state.schema.json | e75e964cddbcfe7c9d77b5286baf4d16482ea2d8b6b08f0c45e7dbe1a7834475 | design reference only; not copied
+schemas/skill-manifest.schema.json | dc175581fe44f5477cb5f047b470c9dd2faa0f04088f56fe06700d682c386109 | design reference only; not copied
+
+No upstream support, endorsement, certification or live EBS validation is implied.
+No credentials or real EBS configuration values are included in this source reuse record.

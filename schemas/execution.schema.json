@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:execution:1",
+  "title": "EBS Host Execution Handoff",
+  "description": "Prepared means packet issued locally, not dispatched to EBS. Receipt is host-supplied evidence; successful execution alone cannot complete the task.",
+  "type": "object",
+  "properties": {
+    "execution_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "approval_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "task_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "prepared",
+        "submitted",
+        "running",
+        "succeeded",
+        "failed",
+        "unknown"
+      ]
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object"
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "payload": {
+          "type": "object"
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_binding_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "target",
+        "task_ids",
+        "payload",
+        "route",
+        "approval_binding_sha256",
+        "instructions"
+      ],
+      "additionalProperties": true
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "submitted",
+            "running",
+            "succeeded",
+            "failed",
+            "unknown"
+          ]
+        },
+        "environment_identity": {
+          "type": "object"
+        },
+        "dispatched_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "reconciliation": {},
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_basis": {
+          "const": "host_supplied_execution_evidence"
+        },
+        "request_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "status",
+        "environment_identity",
+        "dispatched_at",
+        "evidence_refs"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "submitted",
+                  "running"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "request_ids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "completed_at"
+            ]
+          }
+        }
+      ]
+    },
+    "receipt_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "execution_id",
+    "approval_id",
+    "task_ids",
+    "created_at",
+    "status",
+    "scope_hash",
+    "catalog_sha256",
+    "packet"
+  ],
+  "additionalProperties": true
+}

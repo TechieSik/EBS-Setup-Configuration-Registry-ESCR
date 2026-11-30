@@ -1,0 +1,5849 @@
+{
+  "schema_version": "1.0",
+  "module_id": "pc",
+  "module_name": "Procurement Contracts",
+  "catalog_kind": "reusable_generic",
+  "source": {
+    "sheet": "Setup Tracker"
+  },
+  "tasks": [
+    {
+      "task_id": "OKC02",
+      "title": "Define automatic document sequences",
+      "phase": "Foundation",
+      "detail_tab": "Document Sequence Definition",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 6
+      },
+      "records": [
+        {
+          "record_id": "OKC02",
+          "fields": [
+            {
+              "field_id": "OKC02.01",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC02.02",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC02.03",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC02.04",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC02.05",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC02.06",
+              "source": {
+                "sheet": "Document Sequence Definition",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "numbering-profiles",
+      "sequence": 1,
+      "tracker_order": 1,
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "First of three separate document numbering setup activities.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc02/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC02",
+          "field_ids": [
+            "OKC02.01",
+            "OKC02.02",
+            "OKC02.03",
+            "OKC02.04",
+            "OKC02.05",
+            "OKC02.06"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L6:N6",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC03",
+      "title": "Define document sequence categories",
+      "phase": "Foundation",
+      "detail_tab": "Document Sequence Categories",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 7
+      },
+      "records": [
+        {
+          "record_id": "OKC03",
+          "fields": [
+            {
+              "field_id": "OKC03.01",
+              "source": {
+                "sheet": "Document Sequence Categories",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC03.02",
+              "source": {
+                "sheet": "Document Sequence Categories",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC03.03",
+              "source": {
+                "sheet": "Document Sequence Categories",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC03.04",
+              "source": {
+                "sheet": "Document Sequence Categories",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC03.05",
+              "source": {
+                "sheet": "Document Sequence Categories",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "numbering-profiles",
+      "sequence": 2,
+      "tracker_order": 2,
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "Category definition has its own setup record and precedes assignment.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc03/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC03",
+          "field_ids": [
+            "OKC03.01",
+            "OKC03.02",
+            "OKC03.03",
+            "OKC03.04",
+            "OKC03.05"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L7:N7",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC04",
+      "title": "Assign document sequences to categories",
+      "phase": "Foundation",
+      "detail_tab": "Document Sequence Assignment",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC02",
+        "OKC03"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 8
+      },
+      "records": [
+        {
+          "record_id": "OKC04",
+          "fields": [
+            {
+              "field_id": "OKC04.01",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC04.02",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC04.03",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC04.04",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC04.05",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC04.06",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC04.07",
+              "source": {
+                "sheet": "Document Sequence Assignment",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "numbering-profiles",
+      "sequence": 3,
+      "tracker_order": 3,
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "Assignment links the sequence and category in the intended ledger context.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC02",
+          "reference": "OKC02",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F8"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F8"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc04/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC04",
+          "field_ids": [
+            "OKC04.01",
+            "OKC04.02",
+            "OKC04.03",
+            "OKC04.04",
+            "OKC04.05",
+            "OKC04.06",
+            "OKC04.07"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L8:N8",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC40",
+      "title": "Import employees as CRM resources",
+      "phase": "Setup",
+      "detail_tab": "Repository CRM Resources",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 10
+      },
+      "records": [
+        {
+          "record_id": "OKC40",
+          "fields": [
+            {
+              "field_id": "OKC40.01",
+              "source": {
+                "sheet": "Repository CRM Resources",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC40.02",
+              "source": {
+                "sheet": "Repository CRM Resources",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC40.03",
+              "source": {
+                "sheet": "Repository CRM Resources",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC40.04",
+              "source": {
+                "sheet": "Repository CRM Resources",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC40.05",
+              "source": {
+                "sheet": "Repository CRM Resources",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-controls",
+      "sequence": 4,
+      "tracker_order": 5,
+      "br100": {
+        "step_id": "PC-12",
+        "title": "Import CRM resources for contract control access",
+        "br100_order": 12,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 14,
+          "range": "A14:F14"
+        },
+        "detail_reference": "PC-12"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Resource import and role relationship precede use of that resource in V4 group membership.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc40/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC40",
+          "field_ids": [
+            "OKC40.01",
+            "OKC40.02",
+            "OKC40.03",
+            "OKC40.04",
+            "OKC40.05"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L10:N10",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC41",
+      "title": "Define Repository CRM groups and members",
+      "phase": "Setup",
+      "detail_tab": "Repository CRM Groups",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC40"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 11
+      },
+      "records": [
+        {
+          "record_id": "OKC41",
+          "fields": [
+            {
+              "field_id": "OKC41.01",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC41.02",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC41.03",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC41.04",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC41.05",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC41.06",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC42",
+          "fields": [
+            {
+              "field_id": "OKC42.01",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC42.02",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC42.03",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC42.04",
+              "source": {
+                "sheet": "Repository CRM Groups",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-controls",
+      "sequence": 5,
+      "tracker_order": 6,
+      "br100": {
+        "step_id": "PC-13",
+        "title": "Create CRM resource group for contract controls",
+        "br100_order": 13,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 15,
+          "range": "A15:F15"
+        },
+        "detail_reference": "PC-13"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Group, usage and membership are related records for managing Repository contract controls.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC40",
+          "reference": "OKC40",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F11"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc41/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC41",
+          "field_ids": [
+            "OKC41.01",
+            "OKC41.02",
+            "OKC41.03",
+            "OKC41.04",
+            "OKC41.05",
+            "OKC41.06"
+          ]
+        },
+        {
+          "group_id": "OKC42",
+          "field_ids": [
+            "OKC42.01",
+            "OKC42.02",
+            "OKC42.03",
+            "OKC42.04"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L11:N11",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC46",
+      "title": "Maintain the Contract Terms request group",
+      "phase": "Security",
+      "detail_tab": "Contract Terms Request Group",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 12
+      },
+      "records": [
+        {
+          "record_id": "OKC46",
+          "fields": [
+            {
+              "field_id": "OKC46.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC46.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC46.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC46.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC46.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC46.02.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC46.02.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC46.02.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC46.02.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC46.02.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC46.03.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC46.03.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            },
+            {
+              "field_id": "OKC46.03.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC46.03.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            },
+            {
+              "field_id": "OKC46.03.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            },
+            {
+              "field_id": "OKC46.05.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 21,
+                "value_cell": "D21"
+              }
+            },
+            {
+              "field_id": "OKC46.05.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 22,
+                "value_cell": "D22"
+              }
+            },
+            {
+              "field_id": "OKC46.05.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 23,
+                "value_cell": "D23"
+              }
+            },
+            {
+              "field_id": "OKC46.05.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 24,
+                "value_cell": "D24"
+              }
+            },
+            {
+              "field_id": "OKC46.05.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 25,
+                "value_cell": "D25"
+              }
+            },
+            {
+              "field_id": "OKC46.06.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 26,
+                "value_cell": "D26"
+              }
+            },
+            {
+              "field_id": "OKC46.06.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 27,
+                "value_cell": "D27"
+              }
+            },
+            {
+              "field_id": "OKC46.06.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 28,
+                "value_cell": "D28"
+              }
+            },
+            {
+              "field_id": "OKC46.06.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 29,
+                "value_cell": "D29"
+              }
+            },
+            {
+              "field_id": "OKC46.06.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 30,
+                "value_cell": "D30"
+              }
+            },
+            {
+              "field_id": "OKC46.07.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 31,
+                "value_cell": "D31"
+              }
+            },
+            {
+              "field_id": "OKC46.07.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 32,
+                "value_cell": "D32"
+              }
+            },
+            {
+              "field_id": "OKC46.07.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 33,
+                "value_cell": "D33"
+              }
+            },
+            {
+              "field_id": "OKC46.07.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 34,
+                "value_cell": "D34"
+              }
+            },
+            {
+              "field_id": "OKC46.07.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 35,
+                "value_cell": "D35"
+              }
+            },
+            {
+              "field_id": "OKC46.08.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 36,
+                "value_cell": "D36"
+              }
+            },
+            {
+              "field_id": "OKC46.08.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 37,
+                "value_cell": "D37"
+              }
+            },
+            {
+              "field_id": "OKC46.08.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 38,
+                "value_cell": "D38"
+              }
+            },
+            {
+              "field_id": "OKC46.08.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 39,
+                "value_cell": "D39"
+              }
+            },
+            {
+              "field_id": "OKC46.08.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 40,
+                "value_cell": "D40"
+              }
+            },
+            {
+              "field_id": "OKC46.09.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 41,
+                "value_cell": "D41"
+              }
+            },
+            {
+              "field_id": "OKC46.09.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 42,
+                "value_cell": "D42"
+              }
+            },
+            {
+              "field_id": "OKC46.09.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 43,
+                "value_cell": "D43"
+              }
+            },
+            {
+              "field_id": "OKC46.09.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 44,
+                "value_cell": "D44"
+              }
+            },
+            {
+              "field_id": "OKC46.09.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 45,
+                "value_cell": "D45"
+              }
+            },
+            {
+              "field_id": "OKC46.10.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 46,
+                "value_cell": "D46"
+              }
+            },
+            {
+              "field_id": "OKC46.10.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 47,
+                "value_cell": "D47"
+              }
+            },
+            {
+              "field_id": "OKC46.10.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 48,
+                "value_cell": "D48"
+              }
+            },
+            {
+              "field_id": "OKC46.10.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 49,
+                "value_cell": "D49"
+              }
+            },
+            {
+              "field_id": "OKC46.10.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 50,
+                "value_cell": "D50"
+              }
+            },
+            {
+              "field_id": "OKC46.11.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 51,
+                "value_cell": "D51"
+              }
+            },
+            {
+              "field_id": "OKC46.11.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 52,
+                "value_cell": "D52"
+              }
+            },
+            {
+              "field_id": "OKC46.11.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 53,
+                "value_cell": "D53"
+              }
+            },
+            {
+              "field_id": "OKC46.11.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 54,
+                "value_cell": "D54"
+              }
+            },
+            {
+              "field_id": "OKC46.11.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 55,
+                "value_cell": "D55"
+              }
+            },
+            {
+              "field_id": "OKC46.12.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 56,
+                "value_cell": "D56"
+              }
+            },
+            {
+              "field_id": "OKC46.12.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 57,
+                "value_cell": "D57"
+              }
+            },
+            {
+              "field_id": "OKC46.12.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 58,
+                "value_cell": "D58"
+              }
+            },
+            {
+              "field_id": "OKC46.12.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 59,
+                "value_cell": "D59"
+              }
+            },
+            {
+              "field_id": "OKC46.12.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 60,
+                "value_cell": "D60"
+              }
+            },
+            {
+              "field_id": "OKC46.13.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 61,
+                "value_cell": "D61"
+              }
+            },
+            {
+              "field_id": "OKC46.13.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 62,
+                "value_cell": "D62"
+              }
+            },
+            {
+              "field_id": "OKC46.13.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 63,
+                "value_cell": "D63"
+              }
+            },
+            {
+              "field_id": "OKC46.13.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 64,
+                "value_cell": "D64"
+              }
+            },
+            {
+              "field_id": "OKC46.13.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 65,
+                "value_cell": "D65"
+              }
+            },
+            {
+              "field_id": "OKC46.14.01",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 66,
+                "value_cell": "D66"
+              }
+            },
+            {
+              "field_id": "OKC46.14.02",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 67,
+                "value_cell": "D67"
+              }
+            },
+            {
+              "field_id": "OKC46.14.03",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 68,
+                "value_cell": "D68"
+              }
+            },
+            {
+              "field_id": "OKC46.14.04",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 69,
+                "value_cell": "D69"
+              }
+            },
+            {
+              "field_id": "OKC46.14.05",
+              "source": {
+                "sheet": "Contract Terms Request Group",
+                "row": 70,
+                "value_cell": "D70"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "security-access",
+      "sequence": 6,
+      "tracker_order": 7,
+      "br100": {
+        "step_id": "PC-17",
+        "title": "Add and schedule contract concurrent programs in table",
+        "br100_order": 17,
+        "br100_route": "Utility Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 19,
+          "range": "A19:F19"
+        },
+        "detail_reference": "A4:B7; A9:B21"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "Request group header and program membership are distinct from submitting or scheduling requests.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc46/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC46",
+          "field_ids": [
+            "OKC46.01",
+            "OKC46.02",
+            "OKC46.03",
+            "OKC46.04",
+            "OKC46.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.02",
+          "field_ids": [
+            "OKC46.02.01",
+            "OKC46.02.02",
+            "OKC46.02.03",
+            "OKC46.02.04",
+            "OKC46.02.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.03",
+          "field_ids": [
+            "OKC46.03.01",
+            "OKC46.03.02",
+            "OKC46.03.03",
+            "OKC46.03.04",
+            "OKC46.03.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.05",
+          "field_ids": [
+            "OKC46.05.01",
+            "OKC46.05.02",
+            "OKC46.05.03",
+            "OKC46.05.04",
+            "OKC46.05.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.06",
+          "field_ids": [
+            "OKC46.06.01",
+            "OKC46.06.02",
+            "OKC46.06.03",
+            "OKC46.06.04",
+            "OKC46.06.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.07",
+          "field_ids": [
+            "OKC46.07.01",
+            "OKC46.07.02",
+            "OKC46.07.03",
+            "OKC46.07.04",
+            "OKC46.07.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.08",
+          "field_ids": [
+            "OKC46.08.01",
+            "OKC46.08.02",
+            "OKC46.08.03",
+            "OKC46.08.04",
+            "OKC46.08.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.09",
+          "field_ids": [
+            "OKC46.09.01",
+            "OKC46.09.02",
+            "OKC46.09.03",
+            "OKC46.09.04",
+            "OKC46.09.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.10",
+          "field_ids": [
+            "OKC46.10.01",
+            "OKC46.10.02",
+            "OKC46.10.03",
+            "OKC46.10.04",
+            "OKC46.10.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.11",
+          "field_ids": [
+            "OKC46.11.01",
+            "OKC46.11.02",
+            "OKC46.11.03",
+            "OKC46.11.04",
+            "OKC46.11.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.12",
+          "field_ids": [
+            "OKC46.12.01",
+            "OKC46.12.02",
+            "OKC46.12.03",
+            "OKC46.12.04",
+            "OKC46.12.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.13",
+          "field_ids": [
+            "OKC46.13.01",
+            "OKC46.13.02",
+            "OKC46.13.03",
+            "OKC46.13.04",
+            "OKC46.13.05"
+          ]
+        },
+        {
+          "group_id": "OKC46.14",
+          "field_ids": [
+            "OKC46.14.01",
+            "OKC46.14.02",
+            "OKC46.14.03",
+            "OKC46.14.04",
+            "OKC46.14.05"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L12:N12",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance",
+        "ebs-utilities"
+      ]
+    },
+    {
+      "task_id": "OKC32",
+      "title": "Define Contracts responsibilities and exclusions",
+      "phase": "Security",
+      "detail_tab": "Contracts Responsibilities",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC46"
+      ],
+      "api_available": true,
+      "support_classification": "DECLARED_API_ROUTE_REQUIRES_REVIEW",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 13
+      },
+      "records": [
+        {
+          "record_id": "OKC32",
+          "fields": [
+            {
+              "field_id": "OKC32.01",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC32.02",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC32.03",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC32.04",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC32.05",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC32.06",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC32.07",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC32.08",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC32.09",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC32.10",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC32.11",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC32.12",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC33",
+          "fields": [
+            {
+              "field_id": "OKC33.01",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC33.02",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            },
+            {
+              "field_id": "OKC33.03",
+              "source": {
+                "sheet": "Contracts Responsibilities",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "security-access",
+      "sequence": 7,
+      "tracker_order": 8,
+      "br100": {
+        "step_id": "PC-1",
+        "title": "Responsibilities setup for Contract Terms Library / Contract Repository",
+        "br100_order": 1,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 3,
+          "range": "A3:F3"
+        },
+        "detail_reference": "B6:F8; B12:B14"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "BR100 defines responsibilities and menu exclusions.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F13"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc32/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC32",
+          "field_ids": [
+            "OKC32.01",
+            "OKC32.02",
+            "OKC32.03",
+            "OKC32.04",
+            "OKC32.05",
+            "OKC32.06",
+            "OKC32.07",
+            "OKC32.08",
+            "OKC32.09",
+            "OKC32.10",
+            "OKC32.11",
+            "OKC32.12"
+          ]
+        },
+        {
+          "group_id": "OKC33",
+          "field_ids": [
+            "OKC33.01",
+            "OKC33.02",
+            "OKC33.03"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L13:N13",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC05",
+      "title": "Set Procurement Contracts profile options",
+      "phase": "Foundation",
+      "detail_tab": "Profile Options",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC32",
+        "OKC02",
+        "OKC03",
+        "OKC04"
+      ],
+      "api_available": true,
+      "support_classification": "DECLARED_API_ROUTE_REQUIRES_REVIEW",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 9
+      },
+      "records": [
+        {
+          "record_id": "OKC08",
+          "fields": [
+            {
+              "field_id": "OKC08.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC08.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC08.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC10",
+          "fields": [
+            {
+              "field_id": "OKC10.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC10.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC10.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC11",
+          "fields": [
+            {
+              "field_id": "OKC11.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC11.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC11.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC12",
+          "fields": [
+            {
+              "field_id": "OKC12.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC12.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC12.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC13",
+          "fields": [
+            {
+              "field_id": "OKC13.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC13.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            },
+            {
+              "field_id": "OKC13.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC05",
+          "fields": [
+            {
+              "field_id": "OKC05.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 21,
+                "value_cell": "D21"
+              }
+            },
+            {
+              "field_id": "OKC05.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 22,
+                "value_cell": "D22"
+              }
+            },
+            {
+              "field_id": "OKC05.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 23,
+                "value_cell": "D23"
+              }
+            },
+            {
+              "field_id": "OKC05.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 24,
+                "value_cell": "D24"
+              }
+            },
+            {
+              "field_id": "OKC05.99.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 52,
+                "value_cell": "D52"
+              }
+            },
+            {
+              "field_id": "OKC05.99.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 53,
+                "value_cell": "D53"
+              }
+            },
+            {
+              "field_id": "OKC05.99.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 54,
+                "value_cell": "D54"
+              }
+            },
+            {
+              "field_id": "OKC05.99.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 55,
+                "value_cell": "D55"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC06",
+          "fields": [
+            {
+              "field_id": "OKC06.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 25,
+                "value_cell": "D25"
+              }
+            },
+            {
+              "field_id": "OKC06.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 26,
+                "value_cell": "D26"
+              }
+            },
+            {
+              "field_id": "OKC06.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 27,
+                "value_cell": "D27"
+              }
+            },
+            {
+              "field_id": "OKC06.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 28,
+                "value_cell": "D28"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC07",
+          "fields": [
+            {
+              "field_id": "OKC07.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 29,
+                "value_cell": "D29"
+              }
+            },
+            {
+              "field_id": "OKC07.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 30,
+                "value_cell": "D30"
+              }
+            },
+            {
+              "field_id": "OKC07.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 31,
+                "value_cell": "D31"
+              }
+            },
+            {
+              "field_id": "OKC07.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 32,
+                "value_cell": "D32"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC09",
+          "fields": [
+            {
+              "field_id": "OKC09.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 33,
+                "value_cell": "D33"
+              }
+            },
+            {
+              "field_id": "OKC09.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 34,
+                "value_cell": "D34"
+              }
+            },
+            {
+              "field_id": "OKC09.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 35,
+                "value_cell": "D35"
+              }
+            },
+            {
+              "field_id": "OKC09.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 36,
+                "value_cell": "D36"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC34",
+          "fields": [
+            {
+              "field_id": "OKC34.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 37,
+                "value_cell": "D37"
+              }
+            },
+            {
+              "field_id": "OKC34.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 38,
+                "value_cell": "D38"
+              }
+            },
+            {
+              "field_id": "OKC34.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 39,
+                "value_cell": "D39"
+              }
+            },
+            {
+              "field_id": "OKC34.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 40,
+                "value_cell": "D40"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC35",
+          "fields": [
+            {
+              "field_id": "OKC35.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 41,
+                "value_cell": "D41"
+              }
+            },
+            {
+              "field_id": "OKC35.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 42,
+                "value_cell": "D42"
+              }
+            },
+            {
+              "field_id": "OKC35.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 43,
+                "value_cell": "D43"
+              }
+            },
+            {
+              "field_id": "OKC35.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 44,
+                "value_cell": "D44"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC18",
+          "fields": [
+            {
+              "field_id": "OKC18.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 45,
+                "value_cell": "D45"
+              }
+            },
+            {
+              "field_id": "OKC18.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 46,
+                "value_cell": "D46"
+              }
+            },
+            {
+              "field_id": "OKC18.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 47,
+                "value_cell": "D47"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC37",
+          "fields": [
+            {
+              "field_id": "OKC37.01",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 48,
+                "value_cell": "D48"
+              }
+            },
+            {
+              "field_id": "OKC37.02",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 49,
+                "value_cell": "D49"
+              }
+            },
+            {
+              "field_id": "OKC37.03",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 50,
+                "value_cell": "D50"
+              }
+            },
+            {
+              "field_id": "OKC37.04",
+              "source": {
+                "sheet": "Profile Options",
+                "row": 51,
+                "value_cell": "D51"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "numbering-profiles",
+      "sequence": 8,
+      "tracker_order": 4,
+      "br100": {
+        "step_id": "PC-3",
+        "title": "Setup OKC profile options",
+        "br100_order": 3,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 5,
+          "range": "A5:F5"
+        },
+        "detail_reference": "PC-3"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "V4 separates proposed responsibility assignments from existing SITE prerequisites. Preserve each record's scope.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC32",
+          "reference": "OKC32",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC02",
+          "reference": "OKC02",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC04",
+          "reference": "OKC04",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc05/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC05"
+          ],
+          "kind": "scope_difference",
+          "br100_cell": "PC-3",
+          "configuration_cell": "Profile Options!D6:J51",
+          "note": "Keep V4 responsibility assignments distinct from SITE prerequisites and the legacy SITE-only reader."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC08",
+          "field_ids": [
+            "OKC08.01",
+            "OKC08.02",
+            "OKC08.03"
+          ]
+        },
+        {
+          "group_id": "OKC10",
+          "field_ids": [
+            "OKC10.01",
+            "OKC10.02",
+            "OKC10.03"
+          ]
+        },
+        {
+          "group_id": "OKC11",
+          "field_ids": [
+            "OKC11.01",
+            "OKC11.02",
+            "OKC11.03"
+          ]
+        },
+        {
+          "group_id": "OKC12",
+          "field_ids": [
+            "OKC12.01",
+            "OKC12.02",
+            "OKC12.03"
+          ]
+        },
+        {
+          "group_id": "OKC13",
+          "field_ids": [
+            "OKC13.01",
+            "OKC13.02",
+            "OKC13.03"
+          ]
+        },
+        {
+          "group_id": "OKC05",
+          "field_ids": [
+            "OKC05.01",
+            "OKC05.02",
+            "OKC05.03",
+            "OKC05.04"
+          ]
+        },
+        {
+          "group_id": "OKC05.99",
+          "field_ids": [
+            "OKC05.99.01",
+            "OKC05.99.02",
+            "OKC05.99.03",
+            "OKC05.99.04"
+          ]
+        },
+        {
+          "group_id": "OKC06",
+          "field_ids": [
+            "OKC06.01",
+            "OKC06.02",
+            "OKC06.03",
+            "OKC06.04"
+          ]
+        },
+        {
+          "group_id": "OKC07",
+          "field_ids": [
+            "OKC07.01",
+            "OKC07.02",
+            "OKC07.03",
+            "OKC07.04"
+          ]
+        },
+        {
+          "group_id": "OKC09",
+          "field_ids": [
+            "OKC09.01",
+            "OKC09.02",
+            "OKC09.03",
+            "OKC09.04"
+          ]
+        },
+        {
+          "group_id": "OKC34",
+          "field_ids": [
+            "OKC34.01",
+            "OKC34.02",
+            "OKC34.03",
+            "OKC34.04"
+          ]
+        },
+        {
+          "group_id": "OKC35",
+          "field_ids": [
+            "OKC35.01",
+            "OKC35.02",
+            "OKC35.03",
+            "OKC35.04"
+          ]
+        },
+        {
+          "group_id": "OKC18",
+          "field_ids": [
+            "OKC18.01",
+            "OKC18.02",
+            "OKC18.03"
+          ]
+        },
+        {
+          "group_id": "OKC37",
+          "field_ids": [
+            "OKC37.01",
+            "OKC37.02",
+            "OKC37.03",
+            "OKC37.04"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L9:N9",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC01",
+      "title": "Assign approved Procurement Contracts responsibilities",
+      "phase": "Security",
+      "detail_tab": "Contract Responsibility Grants",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC32"
+      ],
+      "api_available": true,
+      "support_classification": "DECLARED_API_ROUTE_REQUIRES_REVIEW",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 14
+      },
+      "records": [
+        {
+          "record_id": "OKC01",
+          "fields": [
+            {
+              "field_id": "OKC01.01",
+              "source": {
+                "sheet": "Contract Responsibility Grants",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC01.02",
+              "source": {
+                "sheet": "Contract Responsibility Grants",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC01.03",
+              "source": {
+                "sheet": "Contract Responsibility Grants",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC01.04",
+              "source": {
+                "sheet": "Contract Responsibility Grants",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC01.05",
+              "source": {
+                "sheet": "Contract Responsibility Grants",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "security-access",
+      "sequence": 9,
+      "tracker_order": 9,
+      "br100": {
+        "step_id": "PC-1",
+        "title": "Responsibilities setup for Contract Terms Library / Contract Repository",
+        "br100_order": 1,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 3,
+          "range": "A3:F3"
+        },
+        "detail_reference": "B6:F8"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "supplementary",
+      "mapping_basis": "V4 adds the user grant for the responsibility defined by PC-1. The BR100 detail does not define that grant.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC32",
+          "reference": "OKC32",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F14"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc01/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC01",
+          "field_ids": [
+            "OKC01.01",
+            "OKC01.02",
+            "OKC01.03",
+            "OKC01.04",
+            "OKC01.05"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L14:N14",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC14",
+      "title": "Configure operating-unit Contract Terms",
+      "phase": "Setup",
+      "detail_tab": "OU Contract Terms Setup",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC01",
+        "OKC05",
+        "OKC03"
+      ],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 15
+      },
+      "records": [
+        {
+          "record_id": "OKC14",
+          "fields": [
+            {
+              "field_id": "OKC14.01",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC14.02",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC14.03",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC14.04",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC14.05",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC14.06",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC14.07",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC14.08",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC14.09",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC14.10",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC14.11",
+              "source": {
+                "sheet": "OU Contract Terms Setup",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 10,
+      "tracker_order": 10,
+      "br100": {
+        "step_id": "PC-4",
+        "title": "Contract terms setup at operating unit level",
+        "br100_order": 4,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 6,
+          "range": "A6:F6"
+        },
+        "detail_reference": "PC-4"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Contract Terms fields belong to the implementing operating unit.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC01",
+          "reference": "OKC01",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC05",
+          "reference": "OKC05",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc14/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC14",
+          "field_ids": [
+            "OKC14.01",
+            "OKC14.02",
+            "OKC14.03",
+            "OKC14.04",
+            "OKC14.05",
+            "OKC14.06",
+            "OKC14.07",
+            "OKC14.08",
+            "OKC14.09",
+            "OKC14.10",
+            "OKC14.11"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L15:N15",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC15",
+      "title": "Create reusable Terms Library sections",
+      "phase": "Setup",
+      "detail_tab": "Reusable Library Sections",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 16
+      },
+      "records": [
+        {
+          "record_id": "OKC15",
+          "fields": [
+            {
+              "field_id": "OKC15.01",
+              "source": {
+                "sheet": "Reusable Library Sections",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC15.02",
+              "source": {
+                "sheet": "Reusable Library Sections",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC15.03",
+              "source": {
+                "sheet": "Reusable Library Sections",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC15.04",
+              "source": {
+                "sheet": "Reusable Library Sections",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC15.05",
+              "source": {
+                "sheet": "Reusable Library Sections",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 11,
+      "tracker_order": 11,
+      "br100": {
+        "step_id": "PC-6",
+        "title": "Contract sections setup",
+        "br100_order": 6,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 8,
+          "range": "A8:F8"
+        },
+        "detail_reference": "PC-6"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Reusable library section definitions are distinct from sections placed on a template.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc15/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC15",
+          "field_ids": [
+            "OKC15.01",
+            "OKC15.02",
+            "OKC15.03",
+            "OKC15.04",
+            "OKC15.05"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L16:N16",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC16",
+      "title": "Create standard Buy clauses",
+      "phase": "Setup",
+      "detail_tab": "Standard Buy Clauses",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC14",
+        "OKC15"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 17
+      },
+      "records": [
+        {
+          "record_id": "OKC16",
+          "fields": [
+            {
+              "field_id": "OKC16.01",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC16.02",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC16.03",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC16.04",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC16.05",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC16.06",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC16.07",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC16.08",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC16.09",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC16.10",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC16.11",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC16.12",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            },
+            {
+              "field_id": "OKC16.13",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC16.14",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            },
+            {
+              "field_id": "OKC16.15",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            },
+            {
+              "field_id": "OKC16.16",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 21,
+                "value_cell": "D21"
+              }
+            },
+            {
+              "field_id": "OKC16.17",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 22,
+                "value_cell": "D22"
+              }
+            },
+            {
+              "field_id": "OKC16.18",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 23,
+                "value_cell": "D23"
+              }
+            },
+            {
+              "field_id": "OKC16.19",
+              "source": {
+                "sheet": "Standard Buy Clauses",
+                "row": 24,
+                "value_cell": "D24"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 12,
+      "tracker_order": 12,
+      "br100": {
+        "step_id": "PC-7",
+        "title": "Contract clauses setup",
+        "br100_order": 7,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 9,
+          "range": "A9:F9"
+        },
+        "detail_reference": "A4:B18"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Standard Buy clause definition and version; the V4 clause content is a separate target input.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F17"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F17"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc16/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC16",
+          "field_ids": [
+            "OKC16.01",
+            "OKC16.02",
+            "OKC16.03",
+            "OKC16.04",
+            "OKC16.05",
+            "OKC16.06",
+            "OKC16.07",
+            "OKC16.08",
+            "OKC16.09",
+            "OKC16.10",
+            "OKC16.11",
+            "OKC16.12",
+            "OKC16.13",
+            "OKC16.14",
+            "OKC16.15",
+            "OKC16.16",
+            "OKC16.17",
+            "OKC16.18",
+            "OKC16.19"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L17:N17",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator",
+        "ebs-utilities"
+      ]
+    },
+    {
+      "task_id": "OKC21",
+      "title": "Define Buy Repository contract types",
+      "phase": "Setup",
+      "detail_tab": "Repository Contract Types",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 18
+      },
+      "records": [
+        {
+          "record_id": "OKC21",
+          "fields": [
+            {
+              "field_id": "OKC21.01",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC21.02",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC21.03",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC21.04",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC21.05",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC21.06",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC21.07",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC21.08",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC21.09",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC21.10",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC21.11",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC21.12",
+              "source": {
+                "sheet": "Repository Contract Types",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-controls",
+      "sequence": 13,
+      "tracker_order": 13,
+      "br100": {
+        "step_id": "PC-10",
+        "title": "Contract types setup",
+        "br100_order": 10,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 12,
+          "range": "A12:F12"
+        },
+        "detail_reference": "PC-10"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Repository contract type setup. V4 retains the manual screen route.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc21/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC21"
+          ],
+          "kind": "route_difference",
+          "br100_cell": "Contract Setups!F12",
+          "configuration_cell": "Setup Tracker!L18:N18",
+          "note": "Use the V4 manual route for Repository contract type setup."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC21",
+          "field_ids": [
+            "OKC21.01",
+            "OKC21.02",
+            "OKC21.03",
+            "OKC21.04",
+            "OKC21.05",
+            "OKC21.06",
+            "OKC21.07",
+            "OKC21.08",
+            "OKC21.09",
+            "OKC21.10",
+            "OKC21.11",
+            "OKC21.12"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L18:N18",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC22",
+      "title": "Define Repository AME approver groups",
+      "phase": "Setup",
+      "detail_tab": "Repository Approver Groups",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 19
+      },
+      "records": [
+        {
+          "record_id": "OKC22",
+          "fields": [
+            {
+              "field_id": "OKC22.01",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC22.02",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC22.03",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC22.04",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC22.05",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC22.06",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC22.07",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC22.08",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC22.09",
+              "source": {
+                "sheet": "Repository Approver Groups",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-approval",
+      "sequence": 14,
+      "tracker_order": 14,
+      "br100": {
+        "step_id": "PC-14",
+        "title": "Contract approval AME - approval groups",
+        "br100_order": 14,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 16,
+          "range": "A16:F16"
+        },
+        "detail_reference": "A12:E17; A19:D20"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "Approver group definition, membership and configuration are separate from transaction attributes.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc22/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC22",
+          "field_ids": [
+            "OKC22.01",
+            "OKC22.02",
+            "OKC22.03",
+            "OKC22.04",
+            "OKC22.05",
+            "OKC22.06",
+            "OKC22.07",
+            "OKC22.08",
+            "OKC22.09"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L19:N19",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC23",
+      "title": "Define Repository AME conditions",
+      "phase": "Setup",
+      "detail_tab": "Repository AME Conditions",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC21"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 20
+      },
+      "records": [
+        {
+          "record_id": "OKC23",
+          "fields": [
+            {
+              "field_id": "OKC23.01",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC23.02",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC23.03",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC23.04",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC23.05",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC23.06",
+              "source": {
+                "sheet": "Repository AME Conditions",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-approval",
+      "sequence": 15,
+      "tracker_order": 15,
+      "br100": {
+        "step_id": "PC-15",
+        "title": "Contract approval AME - conditions",
+        "br100_order": 15,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 17,
+          "range": "A17:F17"
+        },
+        "detail_reference": "A5:C6"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "BR100 records no active conditions. V4 proposes a new contract-type condition and keeps the manual route.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F20"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc23/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": true,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC23",
+            "OKC24"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+          "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+          "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC23",
+          "field_ids": [
+            "OKC23.01",
+            "OKC23.02",
+            "OKC23.03",
+            "OKC23.04",
+            "OKC23.05",
+            "OKC23.06"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L20:N20",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert",
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC25",
+      "title": "Run and schedule Contracts concurrent programs",
+      "phase": "Readiness",
+      "detail_tab": "Run and Schedule Requests",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC14",
+        "OKC46",
+        "OKC21"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 21
+      },
+      "records": [
+        {
+          "record_id": "OKC25",
+          "fields": [
+            {
+              "field_id": "OKC25.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC25.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC25.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC25.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC26",
+          "fields": [
+            {
+              "field_id": "OKC26.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC26.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC26.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC26.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC27",
+          "fields": [
+            {
+              "field_id": "OKC27.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC27.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC27.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC27.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            },
+            {
+              "field_id": "OKC27.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC27.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC28",
+          "fields": [
+            {
+              "field_id": "OKC28.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            },
+            {
+              "field_id": "OKC28.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 21,
+                "value_cell": "D21"
+              }
+            },
+            {
+              "field_id": "OKC28.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 22,
+                "value_cell": "D22"
+              }
+            },
+            {
+              "field_id": "OKC28.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 23,
+                "value_cell": "D23"
+              }
+            },
+            {
+              "field_id": "OKC28.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 24,
+                "value_cell": "D24"
+              }
+            },
+            {
+              "field_id": "OKC28.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 25,
+                "value_cell": "D25"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC29",
+          "fields": [
+            {
+              "field_id": "OKC29.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 26,
+                "value_cell": "D26"
+              }
+            },
+            {
+              "field_id": "OKC29.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 27,
+                "value_cell": "D27"
+              }
+            },
+            {
+              "field_id": "OKC29.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 28,
+                "value_cell": "D28"
+              }
+            },
+            {
+              "field_id": "OKC29.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 29,
+                "value_cell": "D29"
+              }
+            },
+            {
+              "field_id": "OKC29.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 30,
+                "value_cell": "D30"
+              }
+            },
+            {
+              "field_id": "OKC29.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 31,
+                "value_cell": "D31"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC30",
+          "fields": [
+            {
+              "field_id": "OKC30.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 32,
+                "value_cell": "D32"
+              }
+            },
+            {
+              "field_id": "OKC30.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 33,
+                "value_cell": "D33"
+              }
+            },
+            {
+              "field_id": "OKC30.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 34,
+                "value_cell": "D34"
+              }
+            },
+            {
+              "field_id": "OKC30.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 35,
+                "value_cell": "D35"
+              }
+            },
+            {
+              "field_id": "OKC30.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 36,
+                "value_cell": "D36"
+              }
+            },
+            {
+              "field_id": "OKC30.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 37,
+                "value_cell": "D37"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC31",
+          "fields": [
+            {
+              "field_id": "OKC31.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 38,
+                "value_cell": "D38"
+              }
+            },
+            {
+              "field_id": "OKC31.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 39,
+                "value_cell": "D39"
+              }
+            },
+            {
+              "field_id": "OKC31.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 40,
+                "value_cell": "D40"
+              }
+            },
+            {
+              "field_id": "OKC31.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 41,
+                "value_cell": "D41"
+              }
+            },
+            {
+              "field_id": "OKC31.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 42,
+                "value_cell": "D42"
+              }
+            },
+            {
+              "field_id": "OKC31.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 43,
+                "value_cell": "D43"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC47",
+          "fields": [
+            {
+              "field_id": "OKC47.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 44,
+                "value_cell": "D44"
+              }
+            },
+            {
+              "field_id": "OKC47.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 45,
+                "value_cell": "D45"
+              }
+            },
+            {
+              "field_id": "OKC47.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 46,
+                "value_cell": "D46"
+              }
+            },
+            {
+              "field_id": "OKC47.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 47,
+                "value_cell": "D47"
+              }
+            },
+            {
+              "field_id": "OKC47.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 48,
+                "value_cell": "D48"
+              }
+            },
+            {
+              "field_id": "OKC47.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 49,
+                "value_cell": "D49"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC48",
+          "fields": [
+            {
+              "field_id": "OKC48.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 50,
+                "value_cell": "D50"
+              }
+            },
+            {
+              "field_id": "OKC48.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 51,
+                "value_cell": "D51"
+              }
+            },
+            {
+              "field_id": "OKC48.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 52,
+                "value_cell": "D52"
+              }
+            },
+            {
+              "field_id": "OKC48.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 53,
+                "value_cell": "D53"
+              }
+            },
+            {
+              "field_id": "OKC48.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 54,
+                "value_cell": "D54"
+              }
+            },
+            {
+              "field_id": "OKC48.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 55,
+                "value_cell": "D55"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC49",
+          "fields": [
+            {
+              "field_id": "OKC49.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 56,
+                "value_cell": "D56"
+              }
+            },
+            {
+              "field_id": "OKC49.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 57,
+                "value_cell": "D57"
+              }
+            },
+            {
+              "field_id": "OKC49.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 58,
+                "value_cell": "D58"
+              }
+            },
+            {
+              "field_id": "OKC49.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 59,
+                "value_cell": "D59"
+              }
+            },
+            {
+              "field_id": "OKC49.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 60,
+                "value_cell": "D60"
+              }
+            },
+            {
+              "field_id": "OKC49.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 61,
+                "value_cell": "D61"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC50",
+          "fields": [
+            {
+              "field_id": "OKC50.01",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 62,
+                "value_cell": "D62"
+              }
+            },
+            {
+              "field_id": "OKC50.02",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 63,
+                "value_cell": "D63"
+              }
+            },
+            {
+              "field_id": "OKC50.03",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 64,
+                "value_cell": "D64"
+              }
+            },
+            {
+              "field_id": "OKC50.04",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 65,
+                "value_cell": "D65"
+              }
+            },
+            {
+              "field_id": "OKC50.05",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 66,
+                "value_cell": "D66"
+              }
+            },
+            {
+              "field_id": "OKC50.06",
+              "source": {
+                "sheet": "Run and Schedule Requests",
+                "row": 67,
+                "value_cell": "D67"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "concurrent-processing",
+      "sequence": 16,
+      "tracker_order": 16,
+      "br100": {
+        "step_id": "PC-17",
+        "title": "Add and schedule contract concurrent programs in table",
+        "br100_order": 17,
+        "br100_route": "Utility Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 19,
+          "range": "A19:F19"
+        },
+        "detail_reference": "A9:D21"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "Submission and scheduling work follows request access and the target readiness checks.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc25/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC25"
+          ],
+          "kind": "schedule_decision",
+          "br100_cell": "PC-17!C11:D17",
+          "configuration_cell": "Run and Schedule Requests!D28; D34; D64",
+          "note": "BR100 notes mark three optimize programs run once despite historical daily schedules. V4 proposes periodic optimize runs. Resolve the policy per program before scheduling."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC25",
+          "field_ids": [
+            "OKC25.01",
+            "OKC25.02",
+            "OKC25.03",
+            "OKC25.04"
+          ]
+        },
+        {
+          "group_id": "OKC26",
+          "field_ids": [
+            "OKC26.01",
+            "OKC26.02",
+            "OKC26.03",
+            "OKC26.04"
+          ]
+        },
+        {
+          "group_id": "OKC27",
+          "field_ids": [
+            "OKC27.01",
+            "OKC27.02",
+            "OKC27.03",
+            "OKC27.04",
+            "OKC27.05",
+            "OKC27.06"
+          ]
+        },
+        {
+          "group_id": "OKC28",
+          "field_ids": [
+            "OKC28.01",
+            "OKC28.02",
+            "OKC28.03",
+            "OKC28.04",
+            "OKC28.05",
+            "OKC28.06"
+          ]
+        },
+        {
+          "group_id": "OKC29",
+          "field_ids": [
+            "OKC29.01",
+            "OKC29.02",
+            "OKC29.03",
+            "OKC29.04",
+            "OKC29.05",
+            "OKC29.06"
+          ]
+        },
+        {
+          "group_id": "OKC30",
+          "field_ids": [
+            "OKC30.01",
+            "OKC30.02",
+            "OKC30.03",
+            "OKC30.04",
+            "OKC30.05",
+            "OKC30.06"
+          ]
+        },
+        {
+          "group_id": "OKC31",
+          "field_ids": [
+            "OKC31.01",
+            "OKC31.02",
+            "OKC31.03",
+            "OKC31.04",
+            "OKC31.05",
+            "OKC31.06"
+          ]
+        },
+        {
+          "group_id": "OKC47",
+          "field_ids": [
+            "OKC47.01",
+            "OKC47.02",
+            "OKC47.03",
+            "OKC47.04",
+            "OKC47.05",
+            "OKC47.06"
+          ]
+        },
+        {
+          "group_id": "OKC48",
+          "field_ids": [
+            "OKC48.01",
+            "OKC48.02",
+            "OKC48.03",
+            "OKC48.04",
+            "OKC48.05",
+            "OKC48.06"
+          ]
+        },
+        {
+          "group_id": "OKC49",
+          "field_ids": [
+            "OKC49.01",
+            "OKC49.02",
+            "OKC49.03",
+            "OKC49.04",
+            "OKC49.05",
+            "OKC49.06"
+          ]
+        },
+        {
+          "group_id": "OKC50",
+          "field_ids": [
+            "OKC50.01",
+            "OKC50.02",
+            "OKC50.03",
+            "OKC50.04",
+            "OKC50.05",
+            "OKC50.06"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L21:N21",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-utilities",
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC36",
+      "title": "Define section and clause numbering schemes",
+      "phase": "Setup",
+      "detail_tab": "Terms Numbering Schemes",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 22
+      },
+      "records": [
+        {
+          "record_id": "OKC36",
+          "fields": [
+            {
+              "field_id": "OKC36.01",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC36.02",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC36.03",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC36.04",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC36.05",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC36.06",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC36.07",
+              "source": {
+                "sheet": "Terms Numbering Schemes",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 17,
+      "tracker_order": 17,
+      "br100": {
+        "step_id": "PC-8",
+        "title": "Numbering scheme setup for clause / section numbering",
+        "br100_order": 8,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 10,
+          "range": "A10:F10"
+        },
+        "detail_reference": "PC-8"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Manual clause and section numbering scheme setup.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc36/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC36",
+          "field_ids": [
+            "OKC36.01",
+            "OKC36.02",
+            "OKC36.03",
+            "OKC36.04",
+            "OKC36.05",
+            "OKC36.06",
+            "OKC36.07"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L22:N22",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC17",
+      "title": "Create Buy contract terms templates",
+      "phase": "Setup",
+      "detail_tab": "Buy Terms Templates",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC14",
+        "OKC15",
+        "OKC16",
+        "OKC36",
+        "OKC21"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 23
+      },
+      "records": [
+        {
+          "record_id": "OKC17",
+          "fields": [
+            {
+              "field_id": "OKC17.01",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC17.02",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC17.03",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC17.04",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC17.05",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC17.06",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC17.07",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC17.08",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC17.09",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC17.10",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC17.11",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC17.12",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            },
+            {
+              "field_id": "OKC17.13",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC17.14",
+              "source": {
+                "sheet": "Buy Terms Templates",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 18,
+      "tracker_order": 18,
+      "br100": {
+        "step_id": "PC-9",
+        "title": "Contract templates setup",
+        "br100_order": 9,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 11,
+          "range": "A11:F11"
+        },
+        "detail_reference": "PC-9"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "Template definition, section/approved-clause relationships, numbering and document usage.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC16",
+          "reference": "OKC16",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC36",
+          "reference": "OKC36",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc17/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC17",
+          "field_ids": [
+            "OKC17.01",
+            "OKC17.02",
+            "OKC17.03",
+            "OKC17.04",
+            "OKC17.05",
+            "OKC17.06",
+            "OKC17.07",
+            "OKC17.08",
+            "OKC17.09",
+            "OKC17.10",
+            "OKC17.11",
+            "OKC17.12",
+            "OKC17.13",
+            "OKC17.14"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L23:N23",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator"
+      ]
+    },
+    {
+      "task_id": "OKC20",
+      "title": "Assign seeded PDF layouts to document types",
+      "phase": "Setup",
+      "detail_tab": "Seeded Document Layouts",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 24
+      },
+      "records": [
+        {
+          "record_id": "OKC20",
+          "fields": [
+            {
+              "field_id": "OKC20.01",
+              "source": {
+                "sheet": "Seeded Document Layouts",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC20.02",
+              "source": {
+                "sheet": "Seeded Document Layouts",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC20.03",
+              "source": {
+                "sheet": "Seeded Document Layouts",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC20.04",
+              "source": {
+                "sheet": "Seeded Document Layouts",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 19,
+      "tracker_order": 19,
+      "br100": null,
+      "review_anchor": "PC-9",
+      "mapping_relationship": "tracker_only",
+      "mapping_basis": "V4 adds seeded layout assignment to a Purchasing document type. PC-9 is a related template discussion, not a binding BR100 mapping.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc20/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC20",
+          "field_ids": [
+            "OKC20.01",
+            "OKC20.02",
+            "OKC20.03",
+            "OKC20.04"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L24:N24",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC38",
+      "title": "Import approved clauses from an XML file",
+      "phase": "Setup",
+      "detail_tab": "Import Clause XML File",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC14",
+        "OKC15",
+        "OKC05",
+        "OKC46"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 25
+      },
+      "records": [
+        {
+          "record_id": "OKC38",
+          "fields": [
+            {
+              "field_id": "OKC38.01",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC38.02",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC38.03",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC38.04",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC38.05",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC38.06",
+              "source": {
+                "sheet": "Import Clause XML File",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "terms-library",
+      "sequence": 20,
+      "tracker_order": 20,
+      "br100": {
+        "step_id": "PC-7",
+        "title": "Contract clauses setup",
+        "br100_order": 7,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 9,
+          "range": "A9:F9"
+        },
+        "detail_reference": "A4:B18"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "supplementary",
+      "mapping_basis": "V4 adds a separate XML clause-import activity related to PC-7. The BR100 clause definition does not specify that import.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC05",
+          "reference": "OKC05",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc38/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC38"
+          ],
+          "kind": "validation_boundary",
+          "br100_cell": "PC-7!A4:B18",
+          "configuration_cell": "Import Clause XML File!D6:J9",
+          "note": "A local XML schema check leaves server staging, OU eligibility and Oracle validate-only processing to verify."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC38",
+          "field_ids": [
+            "OKC38.01",
+            "OKC38.02",
+            "OKC38.03",
+            "OKC38.04",
+            "OKC38.05",
+            "OKC38.06"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L25:N25",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator",
+        "ebs-utilities"
+      ]
+    },
+    {
+      "task_id": "OKC39",
+      "title": "Define Repository contact roles",
+      "phase": "Setup",
+      "detail_tab": "Repository Contact Roles",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 26
+      },
+      "records": [
+        {
+          "record_id": "OKC39",
+          "fields": [
+            {
+              "field_id": "OKC39.01",
+              "source": {
+                "sheet": "Repository Contact Roles",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC39.02",
+              "source": {
+                "sheet": "Repository Contact Roles",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC39.03",
+              "source": {
+                "sheet": "Repository Contact Roles",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC39.04",
+              "source": {
+                "sheet": "Repository Contact Roles",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-controls",
+      "sequence": 21,
+      "tracker_order": 21,
+      "br100": {
+        "step_id": "PC-11",
+        "title": "Create contact role in Contracts Workbench Administrator",
+        "br100_order": 11,
+        "br100_route": "NA",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 13,
+          "range": "A13:F13"
+        },
+        "detail_reference": "PC-11"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "direct",
+      "mapping_basis": "The BR100 lists the setup activity with route NA. V4 explicitly includes the manual contact-role task.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc39/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC39"
+          ],
+          "kind": "route_difference",
+          "br100_cell": "Contract Setups!F13",
+          "configuration_cell": "Setup Tracker!L26:N26",
+          "note": "BR100 labels the skill NA. V4 retains a manual contact-role task."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC39",
+          "field_ids": [
+            "OKC39.01",
+            "OKC39.02",
+            "OKC39.03",
+            "OKC39.04"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L26:N26",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC43",
+      "title": "Set Repository AME attribute policies",
+      "phase": "Setup",
+      "detail_tab": "Repository AME Attributes",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC21"
+      ],
+      "api_available": false,
+      "support_classification": "MANUAL_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 27
+      },
+      "records": [
+        {
+          "record_id": "OKC43",
+          "fields": [
+            {
+              "field_id": "OKC43.01",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC43.02",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC43.03",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC43.04",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC44",
+          "fields": [
+            {
+              "field_id": "OKC44.01",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC44.02",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC44.03",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC44.04",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            }
+          ]
+        },
+        {
+          "record_id": "OKC45",
+          "fields": [
+            {
+              "field_id": "OKC45.01",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC45.02",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC45.03",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC45.04",
+              "source": {
+                "sheet": "Repository AME Attributes",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-approval",
+      "sequence": 22,
+      "tracker_order": 22,
+      "br100": {
+        "step_id": "PC-14",
+        "title": "Contract approval AME - approval groups",
+        "br100_order": 14,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 16,
+          "range": "A16:F16"
+        },
+        "detail_reference": "A5:B7"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "split",
+      "mapping_basis": "BR100 lists three attribute policies. V4 calls for verification of existing seeded references.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F27"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc43/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC43"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-14!B5",
+          "configuration_cell": "Repository AME Attributes!D9",
+          "note": "The empty approval group setting differs. Confirm the intended target behavior before accepting the route."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC43",
+          "field_ids": [
+            "OKC43.01",
+            "OKC43.02",
+            "OKC43.03",
+            "OKC43.04"
+          ]
+        },
+        {
+          "group_id": "OKC44",
+          "field_ids": [
+            "OKC44.01",
+            "OKC44.02",
+            "OKC44.03",
+            "OKC44.04"
+          ]
+        },
+        {
+          "group_id": "OKC45",
+          "field_ids": [
+            "OKC45.01",
+            "OKC45.02",
+            "OKC45.03",
+            "OKC45.04"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L27:N27",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert"
+      ]
+    },
+    {
+      "task_id": "OKC24",
+      "title": "Define Repository AME routing rules",
+      "phase": "Setup",
+      "detail_tab": "Repository AME Rules",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [
+        "OKC22",
+        "OKC23"
+      ],
+      "api_available": true,
+      "support_classification": "INTERNAL_OR_RESTRICTED_ROUTE",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 28
+      },
+      "records": [
+        {
+          "record_id": "OKC24",
+          "fields": [
+            {
+              "field_id": "OKC24.01",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC24.02",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC24.03",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC24.04",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC24.05",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC24.06",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC24.07",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC24.08",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC24.09",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC24.10",
+              "source": {
+                "sheet": "Repository AME Rules",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-approval",
+      "sequence": 23,
+      "tracker_order": 23,
+      "br100": {
+        "step_id": "PC-16",
+        "title": "Contract approval AME - rules",
+        "br100_order": 16,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 18,
+          "range": "A18:F18"
+        },
+        "detail_reference": "A5:F7"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "BR100 records Auto Approval. V4 proposes a group-based rule with a contract-type condition. Keep manual routing.",
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC22",
+          "reference": "OKC22",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F28"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC23",
+          "reference": "OKC23",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F28"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc24/SKILL.md",
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": true,
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC23",
+            "OKC24"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+          "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+          "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+        }
+      ],
+      "field_groups": [
+        {
+          "group_id": "OKC24",
+          "field_ids": [
+            "OKC24.01",
+            "OKC24.02",
+            "OKC24.03",
+            "OKC24.04",
+            "OKC24.05",
+            "OKC24.06",
+            "OKC24.07",
+            "OKC24.08",
+            "OKC24.09",
+            "OKC24.10"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L28:N28",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "ebs-expert",
+        "oracle-ebs-migration-assistance"
+      ]
+    },
+    {
+      "task_id": "OKC51",
+      "title": "Define a Repository Contract DFF segment",
+      "phase": "Foundation",
+      "detail_tab": "Repository Contract DFF",
+      "applicability": "Review applicability for the target project.",
+      "dependencies": [],
+      "api_available": true,
+      "support_classification": "DECLARED_API_ROUTE_REQUIRES_REVIEW",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 29
+      },
+      "records": [
+        {
+          "record_id": "OKC51",
+          "fields": [
+            {
+              "field_id": "OKC51.01",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 6,
+                "value_cell": "D6"
+              }
+            },
+            {
+              "field_id": "OKC51.02",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 7,
+                "value_cell": "D7"
+              }
+            },
+            {
+              "field_id": "OKC51.03",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 8,
+                "value_cell": "D8"
+              }
+            },
+            {
+              "field_id": "OKC51.04",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 9,
+                "value_cell": "D9"
+              }
+            },
+            {
+              "field_id": "OKC51.05",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 10,
+                "value_cell": "D10"
+              }
+            },
+            {
+              "field_id": "OKC51.06",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 11,
+                "value_cell": "D11"
+              }
+            },
+            {
+              "field_id": "OKC51.07",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 12,
+                "value_cell": "D12"
+              }
+            },
+            {
+              "field_id": "OKC51.08",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 13,
+                "value_cell": "D13"
+              }
+            },
+            {
+              "field_id": "OKC51.09",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 14,
+                "value_cell": "D14"
+              }
+            },
+            {
+              "field_id": "OKC51.10",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 15,
+                "value_cell": "D15"
+              }
+            },
+            {
+              "field_id": "OKC51.11",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 16,
+                "value_cell": "D16"
+              }
+            },
+            {
+              "field_id": "OKC51.12",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 17,
+                "value_cell": "D17"
+              }
+            },
+            {
+              "field_id": "OKC51.13",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 18,
+                "value_cell": "D18"
+              }
+            },
+            {
+              "field_id": "OKC51.14",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 19,
+                "value_cell": "D19"
+              }
+            },
+            {
+              "field_id": "OKC51.15",
+              "source": {
+                "sheet": "Repository Contract DFF",
+                "row": 20,
+                "value_cell": "D20"
+              }
+            }
+          ]
+        }
+      ],
+      "functional_area": "repository-controls",
+      "sequence": 24,
+      "tracker_order": 24,
+      "br100": {
+        "step_id": "PC-5",
+        "title": "DFF configuration for repository contracts additional information",
+        "br100_order": 5,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 7,
+          "range": "A7:F7"
+        },
+        "detail_reference": "PC-5"
+      },
+      "review_anchor": null,
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "V4 selects one DFF segment. The BR100 design does not authorize migrating the entire flexfield.",
+      "prerequisite_sources": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc51/SKILL.md",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "review_notes": [],
+      "field_groups": [
+        {
+          "group_id": "OKC51",
+          "field_ids": [
+            "OKC51.01",
+            "OKC51.02",
+            "OKC51.03",
+            "OKC51.04",
+            "OKC51.05",
+            "OKC51.06",
+            "OKC51.07",
+            "OKC51.08",
+            "OKC51.09",
+            "OKC51.10",
+            "OKC51.11",
+            "OKC51.12",
+            "OKC51.13",
+            "OKC51.14",
+            "OKC51.15"
+          ]
+        }
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L29:N29",
+        "input_column": "D"
+      },
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ]
+    }
+  ],
+  "task_record_index": {
+    "OKC02": [
+      "OKC02"
+    ],
+    "OKC03": [
+      "OKC03"
+    ],
+    "OKC04": [
+      "OKC04"
+    ],
+    "OKC05": [
+      "OKC08",
+      "OKC10",
+      "OKC11",
+      "OKC12",
+      "OKC13",
+      "OKC05",
+      "OKC06",
+      "OKC07",
+      "OKC09",
+      "OKC34",
+      "OKC35",
+      "OKC18",
+      "OKC37"
+    ],
+    "OKC40": [
+      "OKC40"
+    ],
+    "OKC41": [
+      "OKC41",
+      "OKC42"
+    ],
+    "OKC46": [
+      "OKC46"
+    ],
+    "OKC32": [
+      "OKC32",
+      "OKC33"
+    ],
+    "OKC01": [
+      "OKC01"
+    ],
+    "OKC14": [
+      "OKC14"
+    ],
+    "OKC15": [
+      "OKC15"
+    ],
+    "OKC16": [
+      "OKC16"
+    ],
+    "OKC21": [
+      "OKC21"
+    ],
+    "OKC22": [
+      "OKC22"
+    ],
+    "OKC23": [
+      "OKC23"
+    ],
+    "OKC25": [
+      "OKC25",
+      "OKC26",
+      "OKC27",
+      "OKC28",
+      "OKC29",
+      "OKC30",
+      "OKC31",
+      "OKC47",
+      "OKC48",
+      "OKC49",
+      "OKC50"
+    ],
+    "OKC36": [
+      "OKC36"
+    ],
+    "OKC17": [
+      "OKC17"
+    ],
+    "OKC20": [
+      "OKC20"
+    ],
+    "OKC38": [
+      "OKC38"
+    ],
+    "OKC39": [
+      "OKC39"
+    ],
+    "OKC43": [
+      "OKC43",
+      "OKC44",
+      "OKC45"
+    ],
+    "OKC24": [
+      "OKC24"
+    ],
+    "OKC51": [
+      "OKC51"
+    ]
+  },
+  "limitations": [
+    "Generic catalog contains task structure only; import a private workbook for project inputs.",
+    "API labels and dependency applicability require target-specific review before execution."
+  ],
+  "review_revision": "pc-v4",
+  "br100_steps": [
+    {
+      "step_id": "PC-1",
+      "title": "Responsibilities setup for Contract Terms Library / Contract Repository",
+      "br100_order": 1,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 3,
+        "range": "A3:F3"
+      }
+    },
+    {
+      "step_id": "PC-2",
+      "title": "Document sequences numbering for clause and contract number",
+      "br100_order": 2,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 4,
+        "range": "A4:F4"
+      }
+    },
+    {
+      "step_id": "PC-3",
+      "title": "Setup OKC profile options",
+      "br100_order": 3,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 5,
+        "range": "A5:F5"
+      }
+    },
+    {
+      "step_id": "PC-4",
+      "title": "Contract terms setup at operating unit level",
+      "br100_order": 4,
+      "br100_route": "Manual",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 6,
+        "range": "A6:F6"
+      }
+    },
+    {
+      "step_id": "PC-5",
+      "title": "DFF configuration for repository contracts additional information",
+      "br100_order": 5,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 7,
+        "range": "A7:F7"
+      }
+    },
+    {
+      "step_id": "PC-6",
+      "title": "Contract sections setup",
+      "br100_order": 6,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 8,
+        "range": "A8:F8"
+      }
+    },
+    {
+      "step_id": "PC-7",
+      "title": "Contract clauses setup",
+      "br100_order": 7,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 9,
+        "range": "A9:F9"
+      }
+    },
+    {
+      "step_id": "PC-8",
+      "title": "Numbering scheme setup for clause / section numbering",
+      "br100_order": 8,
+      "br100_route": "Manual",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 10,
+        "range": "A10:F10"
+      }
+    },
+    {
+      "step_id": "PC-9",
+      "title": "Contract templates setup",
+      "br100_order": 9,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 11,
+        "range": "A11:F11"
+      }
+    },
+    {
+      "step_id": "PC-10",
+      "title": "Contract types setup",
+      "br100_order": 10,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 12,
+        "range": "A12:F12"
+      }
+    },
+    {
+      "step_id": "PC-11",
+      "title": "Create contact role in Contracts Workbench Administrator",
+      "br100_order": 11,
+      "br100_route": "NA",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 13,
+        "range": "A13:F13"
+      }
+    },
+    {
+      "step_id": "PC-12",
+      "title": "Import CRM resources for contract control access",
+      "br100_order": 12,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 14,
+        "range": "A14:F14"
+      }
+    },
+    {
+      "step_id": "PC-13",
+      "title": "Create CRM resource group for contract controls",
+      "br100_order": 13,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 15,
+        "range": "A15:F15"
+      }
+    },
+    {
+      "step_id": "PC-14",
+      "title": "Contract approval AME - approval groups",
+      "br100_order": 14,
+      "br100_route": "Migration Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 16,
+        "range": "A16:F16"
+      }
+    },
+    {
+      "step_id": "PC-15",
+      "title": "Contract approval AME - conditions",
+      "br100_order": 15,
+      "br100_route": "Manual",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 17,
+        "range": "A17:F17"
+      }
+    },
+    {
+      "step_id": "PC-16",
+      "title": "Contract approval AME - rules",
+      "br100_order": 16,
+      "br100_route": "Manual",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 18,
+        "range": "A18:F18"
+      }
+    },
+    {
+      "step_id": "PC-17",
+      "title": "Add and schedule contract concurrent programs in table",
+      "br100_order": 17,
+      "br100_route": "Utility Skill",
+      "source": {
+        "sheet": "Contract Setups",
+        "row": 19,
+        "range": "A19:F19"
+      }
+    }
+  ],
+  "review_items": [
+    {
+      "task_ids": [
+        "OKC05"
+      ],
+      "kind": "scope_difference",
+      "br100_cell": "PC-3",
+      "configuration_cell": "Profile Options!D6:J51",
+      "note": "Keep V4 responsibility assignments distinct from SITE prerequisites and the legacy SITE-only reader."
+    },
+    {
+      "task_ids": [
+        "OKC21"
+      ],
+      "kind": "route_difference",
+      "br100_cell": "Contract Setups!F12",
+      "configuration_cell": "Setup Tracker!L18:N18",
+      "note": "Use the V4 manual route for Repository contract type setup."
+    },
+    {
+      "task_ids": [
+        "OKC39"
+      ],
+      "kind": "route_difference",
+      "br100_cell": "Contract Setups!F13",
+      "configuration_cell": "Setup Tracker!L26:N26",
+      "note": "BR100 labels the skill NA. V4 retains a manual contact-role task."
+    },
+    {
+      "task_ids": [
+        "OKC43"
+      ],
+      "kind": "design_difference",
+      "br100_cell": "PC-14!B5",
+      "configuration_cell": "Repository AME Attributes!D9",
+      "note": "The empty approval group setting differs. Confirm the intended target behavior before accepting the route."
+    },
+    {
+      "task_ids": [
+        "OKC23",
+        "OKC24"
+      ],
+      "kind": "design_difference",
+      "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+      "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+      "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+    },
+    {
+      "task_ids": [
+        "OKC25"
+      ],
+      "kind": "schedule_decision",
+      "br100_cell": "PC-17!C11:D17",
+      "configuration_cell": "Run and Schedule Requests!D28; D34; D64",
+      "note": "BR100 notes mark three optimize programs run once despite historical daily schedules. V4 proposes periodic optimize runs. Resolve the policy per program before scheduling."
+    },
+    {
+      "task_ids": [
+        "OKC38"
+      ],
+      "kind": "validation_boundary",
+      "br100_cell": "PC-7!A4:B18",
+      "configuration_cell": "Import Clause XML File!D6:J9",
+      "note": "A local XML schema check leaves server staging, OU eligibility and Oracle validate-only processing to verify."
+    }
+  ],
+  "functional_areas": {
+    "security-access": "Responsibilities and request access",
+    "numbering-profiles": "Document numbering and profiles",
+    "terms-library": "Operating unit and Contract Terms Library",
+    "repository-controls": "Repository definitions and CRM controls",
+    "repository-approval": "Repository Approvals Management",
+    "concurrent-processing": "Concurrent request readiness and scheduling"
+  },
+  "effective_task_ids": [
+    "OKC02",
+    "OKC03",
+    "OKC04",
+    "OKC40",
+    "OKC41",
+    "OKC46",
+    "OKC32",
+    "OKC05",
+    "OKC01",
+    "OKC14",
+    "OKC15",
+    "OKC16",
+    "OKC21",
+    "OKC22",
+    "OKC23",
+    "OKC25",
+    "OKC36",
+    "OKC17",
+    "OKC20",
+    "OKC38",
+    "OKC39",
+    "OKC43",
+    "OKC24",
+    "OKC51"
+  ]
+}

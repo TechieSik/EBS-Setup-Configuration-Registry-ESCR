@@ -1,0 +1,13 @@
+{
+  "task_id": "PROJECT_REVIEW_01",
+  "title": "Review the approved setup requirement",
+  "module_id": "pc",
+  "phase": "Design",
+  "owner": "",
+  "dependencies": [],
+  "external_prerequisites": [],
+  "records": [],
+  "applicability": "Requires project scope and source review",
+  "execution_mode": "assisted",
+  "source_refs": []
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ebs-setup-registry": {
+      "command": "python",
+      "args": ["REPLACE_WITH_ABSOLUTE_REPOSITORY_PATH/scripts/escr.py", "--project", "pc-poc", "mcp"]
+    }
+  }
+}

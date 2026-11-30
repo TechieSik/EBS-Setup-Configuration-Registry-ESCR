@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:project-metadata:1",
+  "title": "EBS Project Metadata",
+  "description": "Explicit local project metadata. Registered modules are scope, not proof of task or adapter completeness.",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "customer": {
+      "type": "string"
+    },
+    "module_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pc",
+          "po",
+          "icx",
+          "slm",
+          "isp",
+          "pon",
+          "inv",
+          "om",
+          "svcproc"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "module_id": {
+      "enum": [
+        "pc",
+        "po",
+        "icx",
+        "slm",
+        "isp",
+        "pon",
+        "inv",
+        "om",
+        "svcproc"
+      ]
+    },
+    "scope": {
+      "type": "object"
+    },
+    "environment_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "intake",
+        "planned",
+        "prevalidation_pending",
+        "ready",
+        "blocked",
+        "in_progress",
+        "ready_for_review",
+        "completed"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "project_id",
+    "name",
+    "objective",
+    "module_ids",
+    "scope",
+    "status",
+    "created_at",
+    "revision"
+  ],
+  "additionalProperties": true
+}

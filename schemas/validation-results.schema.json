@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Host SQLcl MCP results envelope",
+  "type": "object",
+  "required": ["packet_id", "collector", "collected_at", "results"],
+  "properties": {
+    "packet_id": {"type": "string"},
+    "collector": {"const": "sqlcl-mcp"},
+    "collected_at": {"type": "string", "format": "date-time"},
+    "results": {"type": "array", "items": {"type": "object", "required": ["query_id", "sha256"], "properties": {"query_id": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "rows": {"type": "array", "items": {"type": "object"}}, "error": {"type": "string"}}, "oneOf": [{"required": ["rows"], "not": {"required": ["error"]}}, {"required": ["error"], "not": {"required": ["rows"]}}]}}
+  }
+}

@@ -1,0 +1,2055 @@
+{
+  "schema_version": "1.0",
+  "module_id": "pc",
+  "module_name": "Procurement Contracts",
+  "capability_kind": "assisted_task_procedures",
+  "release_policy": "Oracle references here are Release 12.2 examples. The project target remains unspecified until verified; inspect actual release, metadata and package signatures before using release-dependent guidance.",
+  "execution_policy": "Plans and six partial/selected read packet builders are implemented. No live configuration writer is enabled. A task procedure or declared interface is not execution permission; future writes require a reviewed installed route/adapter plus exact target, operation and payload authorization.",
+  "persistence_policy": "Use the shared runtime state/artifact operations; do not edit SQLite or derived project JSON directly. Persist scope, expected/observed values, coverage gaps and source/query identity through the host workflow.",
+  "sources": {
+    "catalog": {
+      "title": "Reusable Procurement Contracts task catalog",
+      "path": "knowledge/setup-task-catalog/pc-tasks.json",
+      "scope": "Workbook-derived task and field identities; API declarations are not certification."
+    },
+    "adapters": {
+      "title": "Implemented read-only query builders",
+      "path": "core/runtime/ebs_registry/adapters.py",
+      "scope": "Current packet coverage; never executes an EBS connection."
+    },
+    "boundaries": {
+      "title": "Registry execution boundaries",
+      "path": "governance/execution-boundaries.md",
+      "scope": "All live configuration writers remain blocked."
+    },
+    "migration": {
+      "title": "Installed migration procedure",
+      "path": "$CODEX_HOME/skills/oracle-ebs-migration-assistance/SKILL.md",
+      "scope": "Optional host skill; verify installation and exact selected procedure before use."
+    },
+    "clauses": {
+      "title": "Installed clause and template procedure",
+      "path": "$CODEX_HOME/skills/oracle-ebs-clause-migrator/SKILL.md",
+      "scope": "Optional host skill; historical examples and customer IDs must not become generic payloads."
+    },
+    "expert": {
+      "title": "Installed EBS source and UI guidance",
+      "path": "$CODEX_HOME/skills/ebs-expert/SKILL.md",
+      "scope": "Optional host skill for target-specific Oracle source and manual setup guidance."
+    },
+    "validator": {
+      "title": "Installed BR100 evidence procedure",
+      "path": "$CODEX_HOME/skills/oracle-ebs-br100-setup-validator/SKILL.md",
+      "scope": "Optional host validation procedure, not a universal automated adapter."
+    },
+    "preview": {
+      "title": "Installed contract preview procedure",
+      "path": "$CODEX_HOME/skills/oracle-ebs-okc-contract-preview/SKILL.md",
+      "scope": "Fetching existing output differs from generating a PDF or submitting a request."
+    },
+    "oracle_pc": {
+      "title": "Oracle Procurement Contracts setup, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48946/T392333T392339.htm",
+      "scope": "Functional setup reference; does not certify workbook package calls or an unspecified target."
+    },
+    "oracle_repository": {
+      "title": "Oracle Contracts repository setup, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48929/T256665T419222.htm",
+      "scope": "Repository types, roles and setup reference."
+    },
+    "oracle_concurrent": {
+      "title": "EBS Developer Guide: concurrent processing APIs, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22961/T302934T458258.htm",
+      "scope": "FND_PROGRAM.ADD_TO_GROUP; FND_REQUEST.SUBMIT_REQUEST and SET_REPEAT_OPTIONS."
+    },
+    "oracle_profiles": {
+      "title": "EBS Developer Guide: user profiles, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22961/T302934T457084.htm",
+      "scope": "Profile hierarchy and scope; this page does not establish FND_PROFILE.SAVE support."
+    },
+    "oracle_resources": {
+      "title": "TCA Technical Implementation Guide: Resource Manager public APIs, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48943/T358453T120189.htm",
+      "scope": "Documents CREATE_RESOURCE and CREATE_RESOURCE_GROUP, not all selected role/usage/member calls."
+    },
+    "oracle_ame_groups": {
+      "title": "AME Implementation Guide: approver groups, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405164.htm",
+      "scope": "Functional group semantics, not certification of AME package signatures."
+    },
+    "oracle_ame_conditions": {
+      "title": "AME Implementation Guide: conditions, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405162.htm",
+      "scope": "Functional condition scope and shared-use semantics."
+    },
+    "oracle_ame_rules": {
+      "title": "AME Implementation Guide: rules, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405165.htm",
+      "scope": "Functional rule dependencies and types."
+    },
+    "oracle_ame_attributes": {
+      "title": "AME Implementation Guide: attributes, Release 12.2",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e59054/T405156T405161.htm",
+      "scope": "Functional attribute usage and policy reference."
+    }
+  },
+  "capabilities": [
+    {
+      "task_id": "OKC02",
+      "title": "Define automatic document sequences",
+      "skill_id": "escr.scm.procurement-contracts.okc02",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc02/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC02"
+      ],
+      "record_contract": "One document sequence per application/name/effective interval; six field rows form one definition.",
+      "required_inputs": [
+        "Sequence name and owning application",
+        "Automatic/manual type, start/end dates and initial value",
+        "Approved numbering policy and target release"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_SEQNUM.DEFINE_DOC_SEQ",
+          "qualification": "Internally annotated Product Team utility in the reviewed installed procedure; not a generally certified public customer API. A successful rehearsal does not remove the target-specific route approval requirement.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed sequence-definition query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the owning application by target logical key and inspect same-name sequence definitions before planning CREATE or REUSE.",
+        "Compare type, initial value and effective dates as a single definition; sequence existence alone does not prove numbering policy compliance.",
+        "For a future approved route, inspect the installed package specification and release-specific support position. Account for underlying sequence DDL: a rollback rehearsal requires an explicit residue/DDL cleanup check.",
+        "Produce a definition diff and recovery plan; do not invoke DEFINE_DOC_SEQ from this registry."
+      ],
+      "postconditions": [
+        "Exactly one intended definition has the approved application, type, dates and initial value.",
+        "Any generated database sequence and metadata agree; duplicate or DDL residue is reconciled."
+      ],
+      "stop_conditions": [
+        "Conflicting definition, unsupported routine annotation, or incomplete DDL recovery plan."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 6
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC03",
+      "title": "Define document sequence categories",
+      "skill_id": "escr.scm.procurement-contracts.okc03",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc03/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC03"
+      ],
+      "record_contract": "One document sequence category keyed by application and category code; table mapping is part of that same category.",
+      "required_inputs": [
+        "Application, category code and display name",
+        "Description and exact target table mapping",
+        "Approved document-type/category relationship"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_SEQ_CATEGORIES_PKG.INSERT_CAT",
+          "qualification": "Workbook-declared category setup routine; public customer API support remains unconfirmed. Package existence or an earlier rehearsal is insufficient.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed category query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the target application and category code; compare any existing row before deciding whether a new category is required.",
+        "Verify the table mapping against the actual document entity, rather than accepting a similar label or copying a source environment ID.",
+        "Keep INSERT_CAT as qualified interface metadata. Inspect the installed signature and approved support route before any future mutation.",
+        "Plan categories separately from sequence definitions and assignments so a category mismatch cannot be hidden by successful numbering."
+      ],
+      "postconditions": [
+        "Category code is unambiguous within its application and maps to the intended entity table.",
+        "Display name and description match the approved configuration; existing unrelated categories are preserved."
+      ],
+      "stop_conditions": [
+        "Ambiguous code, unverified table mapping or unapproved package support route."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 7
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC04",
+      "title": "Assign document sequences to categories",
+      "skill_id": "escr.scm.procurement-contracts.okc04",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc04/SKILL.md",
+      "dependencies": [
+        "OKC02",
+        "OKC03"
+      ],
+      "record_ids": [
+        "OKC04"
+      ],
+      "record_contract": "One sequence assignment for an application/category, optional ledger scope, method and effective interval.",
+      "required_inputs": [
+        "Resolved sequence definition and category",
+        "Ledger applicability, assignment method and effective dates",
+        "Approved overlap and numbering policy"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_SEQNUM.ASSIGN_DOC_SEQ",
+          "qualification": "Internally annotated Product Team utility in the reviewed installed procedure. Resolve target identifiers and obtain explicit route approval; do not label it a universal public API.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed sequence-assignment query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Require the approved OKC02 definition and OKC03 category to resolve in the same target.",
+        "Resolve the ledger only when required by the assignment; distinguish no ledger scope from an unresolved input.",
+        "Compare method, scope and effective intervals and identify duplicate or overlapping assignments before proposing a change.",
+        "Keep assignment creation independent of sequence creation and never copy a source ledger, sequence or assignment ID."
+      ],
+      "postconditions": [
+        "The intended category/method/scope resolves to the approved sequence for the effective interval.",
+        "No unintended overlapping or duplicate assignment was created."
+      ],
+      "stop_conditions": [
+        "Missing upstream definition/category, ambiguous ledger or conflicting effective assignment."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 8
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC05",
+      "title": "Set Procurement Contracts profile options",
+      "skill_id": "escr.scm.procurement-contracts.okc05",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc05/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC08",
+        "OKC10",
+        "OKC11",
+        "OKC12",
+        "OKC13",
+        "OKC05",
+        "OKC06",
+        "OKC07",
+        "OKC09",
+        "OKC34",
+        "OKC35",
+        "OKC18",
+        "OKC37"
+      ],
+      "record_contract": "Thirteen profile record prefixes belong to parent OKC05. Profile name, assignment scope/context and value form one assignment; field rows are not separate saves.",
+      "required_inputs": [
+        "Native profile definition and allowed assignment levels",
+        "Target level and applicable application/responsibility/user context",
+        "Approved raw assignment or explicit PRESERVE_ABSENCE decision"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_PROFILE.SAVE",
+          "qualification": "Workbook-declared save function, not executed by this runtime. Verify its installed signature and supported level/context. The linked profile documentation establishes hierarchy, not this function's support status.",
+          "source_refs": [
+            "catalog",
+            "oracle_profiles",
+            "migration",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "SELECTED_RECORD_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader compares selected mapped raw SITE definitions, assignment presence and values; it does not certify every profile or inherited effective value.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Use the record-to-task crosswalk for OKC06/07/08/10/11/12/13 and other profile prefixes; do not invent missing parent tasks.",
+        "Separate stored SITE rows from inherited effective values. Preserve a missing override when the field state is PRESERVE_ABSENCE; an empty cell never authorizes SAVE with NULL.",
+        "For the current reader, prepare only explicitly mapped native profiles with SITE scope and supplied values or preserved absence. Report unsupported scopes and omitted records.",
+        "Compare before/expected values and keep REUSE, SKIP and a proposed SAVE separate from workbook planned status."
+      ],
+      "postconditions": [
+        "Each selected assignment has the approved native option, scope and raw stored value or verified absence.",
+        "Effective-value behavior is checked separately if needed; SITE checks alone do not certify all contexts."
+      ],
+      "stop_conditions": [
+        "Unresolved native option/context, unsupported assignment level, or blank value without an explicit disposition."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 9
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_profiles",
+        "migration",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC40",
+      "title": "Import employees as CRM resources",
+      "skill_id": "escr.scm.procurement-contracts.okc40",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc40/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC40"
+      ],
+      "record_contract": "One selected target employee/resource plus its explicitly requested Contracts role relation; matching a display name alone is insufficient.",
+      "required_inputs": [
+        "Employee identity/business key and active dates",
+        "Resource category, organization and target resource mapping",
+        "Requested role type/role and authorized administrator context"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.JTF_RS_RESOURCE_PUB.CREATE_RESOURCE",
+          "qualification": "Documented Resource Manager public API for creation. Verify the actual installed signature and applicable employee category; the composite local route remains approval-gated.",
+          "source_refs": [
+            "catalog",
+            "oracle_resources",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.JTF_RS_ROLE_RELATE_PUB.CREATE_RESOURCE_ROLE_RELATE",
+          "qualification": "Selected local role-assignment route has additional internal/support qualifications; public documentation for CREATE_RESOURCE does not certify this companion routine.",
+          "source_refs": [
+            "catalog",
+            "oracle_resources",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed resource-and-role query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the active target employee uniquely and look for an existing resource before proposing import.",
+        "Treat resource creation and Contracts role assignment as distinct postconditions; a resource row does not establish role access.",
+        "Resolve target role/context and inspect both installed signatures. Preserve the restricted companion-route qualification instead of relying on the PUB suffix.",
+        "For any future approved composite action, define transaction boundaries and verify both outputs before declaring completion."
+      ],
+      "postconditions": [
+        "Exactly one intended employee resource exists with approved identity/category/dates.",
+        "The requested active role relation exists without duplicate or unrelated assignments."
+      ],
+      "stop_conditions": [
+        "Employee ambiguity, incompatible existing resource or unsupported role-assignment route."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 10
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_resources",
+        "oracle_repository",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC41",
+      "title": "Define Repository CRM groups and members",
+      "skill_id": "escr.scm.procurement-contracts.okc41",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc41/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC41",
+        "OKC42"
+      ],
+      "record_contract": "OKC41 describes a CRM group/usage; OKC42 describes membership of that group. Group, usage, member and optional group role are distinct objects.",
+      "required_inputs": [
+        "Group name, description and effective dates",
+        "Approved Contracts usage and selected resource member keys",
+        "Separate authorization and support review if a group role is requested"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.JTF_RS_GROUPS_PUB.CREATE_RESOURCE_GROUP",
+          "qualification": "Documented public Resource Manager group API; installed signature and target applicability still require inspection.",
+          "source_refs": [
+            "catalog",
+            "oracle_resources",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.JTF_RS_GROUP_USAGES_PUB.CREATE_GROUP_USAGE",
+          "qualification": "Selected usage routine carries internal/support qualifications; do not infer public customer support from package naming.",
+          "source_refs": [
+            "catalog",
+            "oracle_resources",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.JTF_RS_GROUP_MEMBERS_PUB.CREATE_RESOURCE_GROUP_MEMBERS",
+          "qualification": "Selected membership routine carries internal/support qualifications; no group-role writer is declared by this scope.",
+          "source_refs": [
+            "catalog",
+            "oracle_resources",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed CRM group/usage/member query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the target group and each resource by logical key; never copy generated group/member IDs.",
+        "Compare group definition, Contracts usage and exact membership separately, including dates and duplicate detection.",
+        "Keep the role field explicit: no requested role means no role mutation; a group/member rehearsal does not establish a separate role writer.",
+        "Plan only the reviewed group-plus-usage-plus-member scope and retain individual return statuses and before/after identity checks for any later approved route."
+      ],
+      "postconditions": [
+        "Approved group definition, intended usage and exact selected members are present.",
+        "No unrelated members/usages were changed; any requested group role has its own verified route and evidence."
+      ],
+      "stop_conditions": [
+        "Ambiguous group/resource, internally restricted route without approval, or an unimplemented requested role operation."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 11
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_resources",
+        "oracle_repository",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC46",
+      "title": "Maintain the Contract Terms request group",
+      "skill_id": "escr.scm.procurement-contracts.okc46",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc46/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC46"
+      ],
+      "record_contract": "One request-group definition and its selected program membership. Repeated Name/Application labels identify different objects and must retain their field IDs.",
+      "required_inputs": [
+        "Request-group name and owning application",
+        "Concurrent program short name and program application",
+        "Membership type and approved access list"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_PROGRAM.ADD_TO_GROUP",
+          "qualification": "Documented concurrent-processing API for program membership. It does not by itself create or validate the request-group definition.",
+          "source_refs": [
+            "catalog",
+            "oracle_concurrent",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed request-group membership adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Disambiguate the group's Name/Application from the program's Name/Application using field identity and setup area.",
+        "Resolve an existing group and enabled seeded program in the target; compare exact membership before proposing ADD_TO_GROUP.",
+        "Distinguish missing group creation from missing membership: the declared API covers only the latter.",
+        "Review the resulting responsibility/request access scope rather than granting every Contracts program for convenience."
+      ],
+      "postconditions": [
+        "The intended program is a member of the correct request group exactly once.",
+        "Request-group ownership and approved access scope are preserved."
+      ],
+      "stop_conditions": [
+        "Missing group definition, ambiguous program application, or membership type outside the reviewed API scope."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 12
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_concurrent",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC32",
+      "title": "Define Contracts responsibilities and exclusions",
+      "skill_id": "escr.scm.procurement-contracts.okc32",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc32/SKILL.md",
+      "dependencies": [
+        "OKC46"
+      ],
+      "record_ids": [
+        "OKC32",
+        "OKC33"
+      ],
+      "record_contract": "OKC32 describes a responsibility definition; OKC33 supplies menu exclusions. Exclusions are child records, not another responsibility.",
+      "required_inputs": [
+        "Responsibility application/key/name and active dates",
+        "Menu, data group and request-group logical keys",
+        "Explicit exclusion type/name pairs"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_RESPONSIBILITY_PKG.INSERT_ROW",
+          "qualification": "Workbook-declared table-handler route; an installed package is not evidence of a documented public customer API.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.FND_RESP_FUNCTIONS_PKG.INSERT_ROW",
+          "qualification": "Workbook-declared exclusion table-handler route; independently review support and alternative seeded UI/loader routes.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed responsibility-definition/exclusion adapter is implemented; OKC01 reads grants only.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve menu, data group and OKC46 request group before planning a responsibility definition.",
+        "Compare an existing responsibility by application/key, not just translated display name.",
+        "Bind each OKC33 exclusion to the intended responsibility and distinguish menu exclusions from function exclusions.",
+        "Keep the two table-handler names qualified. Evaluate only an Oracle-supported target route with exact object coverage; do not execute the row handlers from this scaffold."
+      ],
+      "postconditions": [
+        "Responsibility definition matches approved menu/data/request groups and dates.",
+        "Exact authorized exclusions exist without broadening access or removing unrelated exclusions."
+      ],
+      "stop_conditions": [
+        "Ambiguous responsibility key, unresolved seeded objects or unapproved table-handler route."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 13
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_repository",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC01",
+      "title": "Assign approved Procurement Contracts responsibilities",
+      "skill_id": "escr.scm.procurement-contracts.okc01",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc01/SKILL.md",
+      "dependencies": [
+        "OKC32"
+      ],
+      "record_ids": [
+        "OKC01"
+      ],
+      "record_contract": "One direct responsibility grant keyed by user, responsibility/application and security group, with grant dates.",
+      "required_inputs": [
+        "Active target username and responsibility",
+        "Security-group key and start/end dates",
+        "Explicit access approval and actor scope"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_USER_PKG.ADDRESP",
+          "qualification": "Workbook-declared assignment routine; inspect the installed signature and approved administrator context. It is reference metadata, not an enabled writer.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "migration",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "SELECTED_RECORD_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader compares a selected active direct responsibility grant and dates; it is not a complete access audit.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the active user, responsibility and security group in the named target; dependency OKC32 establishes the responsibility definition.",
+        "Compare only direct grants in the current reader. Inherited role-based access is a separate question and must not be reported absent from this query alone.",
+        "Evaluate grant start/end dates and distinguish an expired grant from no matching record.",
+        "For a later approved assignment, review the exact account/access diff and verify the persisted direct grant after the supported route completes."
+      ],
+      "postconditions": [
+        "One intended active direct grant has the approved security group and effective dates.",
+        "Any requested inherited-access assessment has separate role evidence."
+      ],
+      "stop_conditions": [
+        "Unresolved user/application/security group, inactive target or access approval missing."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 14
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_repository",
+        "migration",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC14",
+      "title": "Configure operating-unit Contract Terms",
+      "skill_id": "escr.scm.procurement-contracts.okc14",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc14/SKILL.md",
+      "dependencies": [
+        "OKC01",
+        "OKC05"
+      ],
+      "record_ids": [
+        "OKC14"
+      ],
+      "record_contract": "One Contract Terms setup record per operating unit; rows for Buy/Sell recipients, adoption, numbering and layouts belong to that OU.",
+      "required_inputs": [
+        "Unique target operating unit and scope",
+        "Approved adoption/local/global decisions and recipient identities",
+        "Applicable clause numbering category and Buy/Sell layout choices"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS organization Contract Terms setup UI",
+          "qualification": "Manual route in this registry. No reviewed writer or complete field-level read adapter is implemented.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "expert",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PREREQUISITE_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader only discovers OU identity/context presence; complete Contract Terms field verification remains manual.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve one operating unit per record. Do not reuse a source OU ID or turn blank target inputs into seeded defaults.",
+        "Crosswalk OKC06/07/10/13 prerequisite references to profile records under OKC05; evaluate numbering/global-library applicability separately.",
+        "Review Buy and Sell library administrator/approver recipients and required layout/adoption choices using the release-specific organization setup guidance.",
+        "The implemented query checks unique OU resolution and discovers context-row presence only. Obtain field-specific evidence for the remaining manual setup."
+      ],
+      "postconditions": [
+        "Every applicable OU field has approved expected and observed values with scope identified.",
+        "Workflow recipients and layout/numbering choices are verified individually; a context row is not full setup completion."
+      ],
+      "stop_conditions": [
+        "Unfilled OU inputs, ambiguous recipients or context existence offered as proof of all field values."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 15
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "expert",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC15",
+      "title": "Create reusable Terms Library sections",
+      "skill_id": "escr.scm.procurement-contracts.okc15",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc15/SKILL.md",
+      "dependencies": [
+        "OKC14"
+      ],
+      "record_ids": [
+        "OKC15"
+      ],
+      "record_contract": "One reusable library section lookup code, display meaning/description and effective dates; template section instances are separate objects.",
+      "required_inputs": [
+        "Approved reusable section code/name",
+        "Description and effective dates",
+        "Lookup application/security/language applicability"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_LOOKUP_VALUES_PKG.INSERT_ROW",
+          "qualification": "Workbook-declared lookup table-handler route; public customer API support is not established by the PKG name. Prefer verified seeded setup UI unless the exact alternative is approved.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "migration",
+            "expert",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "SELECTED_RECORD_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader compares selected section code, meaning, description, enabled flag and dates in its explicit lookup scope.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the intended reusable-section lookup type and target code; do not confuse it with an individual section attached to a template.",
+        "Compare meaning, description, enabled flag and effective dates, including relevant translation/scope assumptions.",
+        "Use the current selected-record reader only for its explicit lookup application/security scope; another scope needs a reviewed query.",
+        "Plan a change to the reusable definition separately from assigning or ordering sections on templates."
+      ],
+      "postconditions": [
+        "The intended reusable code is unique and enabled with approved meaning, description and dates.",
+        "Template bindings are assessed separately where required."
+      ],
+      "stop_conditions": [
+        "Duplicate code, incompatible lookup scope or a requested write lacking a reviewed supported route."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 16
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "migration",
+        "expert",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC16",
+      "title": "Create standard Buy clauses",
+      "skill_id": "escr.scm.procurement-contracts.okc16",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc16/SKILL.md",
+      "dependencies": [
+        "OKC14",
+        "OKC15"
+      ],
+      "record_ids": [
+        "OKC16"
+      ],
+      "record_contract": "One clause business identity per OU/number/title, with versioned text and controls. Migration status/message/manual flags are workflow metadata, not clause columns.",
+      "required_inputs": [
+        "OU, legal-approved clause number/title and intent/type",
+        "Approved text and any rich-text/Word payloads",
+        "Section, dates, protection/global controls and intended version operation"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "OKC_ART_INTERFACE_ALL",
+          "qualification": "Workbook-declared staging interface for eligible clause imports; interface insertion is a mutation, even in validation-first processing.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "oracle_concurrent",
+            "clauses",
+            "validator"
+          ]
+        },
+        {
+          "name": "OKC/OKCARTICLEIMPORT via APPS.FND_REQUEST.SUBMIT_REQUEST",
+          "qualification": "Concurrent clause-import route. Confirm installed parameters and validation/import modes; request completion alone does not prove row success.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "oracle_concurrent",
+            "clauses",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PARTIAL_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader covers selected latest identity, approval, dates and bounded exact text; other controls and rich-text integrity remain gaps.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the target business key and latest version before classifying CREATE, compatible draft update, approved-version revision or conflict.",
+        "Keep interface imports distinct from supported fresh-version procedures for existing Approved clauses. Do not update base text/version tables directly.",
+        "Use the installed clause procedure for payload preservation, version-specific recovery and validation-first handling; migration-control fields remain local workflow state.",
+        "Current reads compare selected latest identity, approval, dates and bounded exact text. Review all omitted clause controls and full rich-text/Word integrity separately."
+      ],
+      "postconditions": [
+        "Approved intended clause version has exact identity, content and required controls.",
+        "Import request result and every expected interface/error row reconcile; payload/version recovery evidence is retained."
+      ],
+      "stop_conditions": [
+        "Duplicate business key, ambiguous version, content mismatch or unknown import outcome; do not blindly resubmit."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "clauses",
+          "purpose": "Clause content/version and template stage procedure"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 17
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "oracle_concurrent",
+        "clauses",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC21",
+      "title": "Define Buy Repository contract types",
+      "skill_id": "escr.scm.procurement-contracts.okc21",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc21/SKILL.md",
+      "dependencies": [
+        "OKC01",
+        "OKC05"
+      ],
+      "record_ids": [
+        "OKC21"
+      ],
+      "record_contract": "One Repository contract type with intent, dates, workflows, layout, enabled subentities and edit/access controls.",
+      "required_inputs": [
+        "Approved type name/description and Buy intent",
+        "Numbering/workbench/date decisions",
+        "Workflow/layout keys and enabled-subentity policy"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS Repository contract-type setup UI",
+          "qualification": "Manual route; no reviewed generic API writer or task read adapter is implemented.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed Repository contract-type query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve an existing type by its target business identity before proposing another type.",
+        "Review approval workflow, signature workflow, layout, autonumbering and workbench visibility as independent policy decisions.",
+        "Confirm enabled subentities and whether approvers may edit document data; do not inherit a source demo's permissive settings.",
+        "Record manual before/expected/observed evidence for the full type; availability in a LOV alone is incomplete validation."
+      ],
+      "postconditions": [
+        "The intended type has approved intent, dates, workflow/layout bindings and controls.",
+        "A scoped functional test uses the correct type without changing unrelated types."
+      ],
+      "stop_conditions": [
+        "Missing policy decisions, unresolved workflow/layout or evidence limited to a matching display name."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 18
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_repository",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC22",
+      "title": "Define Repository AME approver groups",
+      "skill_id": "escr.scm.procurement-contracts.okc22",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc22/SKILL.md",
+      "dependencies": [
+        "OKC21"
+      ],
+      "record_ids": [
+        "OKC22"
+      ],
+      "record_contract": "One AME group plus transaction-type usage/configuration and ordered member records. Group order and member order are different fields.",
+      "required_inputs": [
+        "Exact Repository AME transaction type",
+        "Group name, description, voting/order/usage policy",
+        "Target approver types, business keys and member ordering"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.AME_APPROVER_GROUP_API.CREATE_AME_APPROVER_GROUP",
+          "qualification": "Workbook-declared creation routine; verify installed signature and target support.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_groups",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.AME_APPROVER_GROUP_API.CREATE_APPROVER_GROUP_ITEM",
+          "qualification": "Workbook-declared member routine; resolve target approver role keys rather than copying IDs.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_groups",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.AME_APPROVER_GROUP_API.CREATE_APPROVER_GROUP_CONFIG",
+          "qualification": "Workbook-declared group configuration/usage routine; group creation alone does not establish transaction-type availability.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_groups",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed AME group/configuration/member query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve transaction type and active approver identities first, preserving the difference between HR people, FND users and other allowed approver types.",
+        "Compare group definition, applicable usage/configuration and exact ordered membership; do not collapse the two Order Number fields.",
+        "Review sharing and existing references before changing an existing group; a similarly named group may serve another approval policy.",
+        "Plan only the selected group/member/configuration scope through the installed AME migration procedure, with target-key resolution and post-change reconciliation."
+      ],
+      "postconditions": [
+        "The correct group is available to the intended transaction type with approved voting/configuration.",
+        "Exact active members and their order match policy; other shared-group uses remain preserved."
+      ],
+      "stop_conditions": [
+        "Ambiguous approver keys, active pending UI edits or unsupported shared-group effects."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 19
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_ame_groups",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC23",
+      "title": "Define Repository AME conditions",
+      "skill_id": "escr.scm.procurement-contracts.okc23",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc23/SKILL.md",
+      "dependencies": [
+        "OKC21"
+      ],
+      "record_ids": [
+        "OKC23"
+      ],
+      "record_contract": "One condition defined by transaction-type applicability, condition type/item class, attribute and allowed values/range/currency.",
+      "required_inputs": [
+        "Approved transaction type, condition type and item class",
+        "Existing attribute and its datatype/usage",
+        "Exact range boundaries, inclusivity and currency policy"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.AME_CONDITION_API.CREATE_AME_CONDITION",
+          "qualification": "API is declared in the workbook, but the selected effective route remains MANUAL_UI. Do not promote APIYes into an enabled automated path.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_conditions",
+            "expert",
+            "migration"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": true,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "Manual route override is retained; no reviewed condition query adapter or writer is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the attribute's use for the chosen transaction type before defining a condition.",
+        "Translate policy into datatype-correct values/ranges, making boundary inclusion and currency handling explicit.",
+        "Review whether an equivalent condition is shared by other rules or transaction types before editing it.",
+        "Use the approved AME UI/manual workflow for this registry task. Treat the migration skill as supporting evidence/guidance unless a separately reviewed adapter and exact operation are authorized."
+      ],
+      "postconditions": [
+        "The condition's attribute, type, values/ranges and scope match the approved policy.",
+        "Boundary and representative cases demonstrate expected true/false behavior."
+      ],
+      "stop_conditions": [
+        "Undefined attribute usage, ambiguous range/currency or a request to infer automation from the API flag."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 20
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_ame_conditions",
+        "expert",
+        "migration"
+      ]
+    },
+    {
+      "task_id": "OKC25",
+      "title": "Run and schedule Contracts concurrent programs",
+      "skill_id": "escr.scm.procurement-contracts.okc25",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc25/SKILL.md",
+      "dependencies": [
+        "OKC14",
+        "OKC46",
+        "OKC21"
+      ],
+      "record_ids": [
+        "OKC25",
+        "OKC26",
+        "OKC27",
+        "OKC28",
+        "OKC29",
+        "OKC30",
+        "OKC31",
+        "OKC47",
+        "OKC48",
+        "OKC49",
+        "OKC50"
+      ],
+      "record_contract": "Eleven request record prefixes under one scheduling task; each program has its own parameters, one-time/repeating mode and schedule.",
+      "required_inputs": [
+        "Program application/short name and validated parameters per record",
+        "Authorized submitter/responsibility/request-group access",
+        "Runtime-evaluated start/end time, timezone and repeat policy"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_REQUEST.SUBMIT_REQUEST",
+          "qualification": "Documented submission API. Submission changes application state and can trigger indexing, notifications or imports.",
+          "source_refs": [
+            "catalog",
+            "oracle_concurrent",
+            "oracle_pc",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.FND_REQUEST.SET_REPEAT_OPTIONS",
+          "qualification": "Documented repeat-options API; verify its success before any later approved submission.",
+          "source_refs": [
+            "catalog",
+            "oracle_concurrent",
+            "oracle_pc",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed schedule/request-status adapter is implemented; current runtime cannot submit or reschedule requests.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Separate initial index builds from recurring synchronization/optimization and deliverable notification jobs; validate each record's installed program and parameters.",
+        "Compare existing pending/running/repeating requests before proposing a new schedule to prevent duplicate jobs.",
+        "Resolve start times at execution in the approved timezone; never replay a historical workbook timestamp as a new submission schedule.",
+        "Plan request IDs, expected terminal status, log checks and business postconditions separately. A timeout or unknown submission outcome requires investigation before retry."
+      ],
+      "postconditions": [
+        "Each selected job has exactly the approved program, parameters, actor context and schedule.",
+        "Request status/log and intended business result reconcile; notification dispatch is not inferred solely from a completed request."
+      ],
+      "stop_conditions": [
+        "Duplicate schedule, unavailable request access, invalid runtime time or unknown prior submission outcome."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 21
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_concurrent",
+        "oracle_pc",
+        "oracle_repository",
+        "migration",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC36",
+      "title": "Define section and clause numbering schemes",
+      "skill_id": "escr.scm.procurement-contracts.okc36",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc36/SKILL.md",
+      "dependencies": [
+        "OKC14"
+      ],
+      "record_ids": [
+        "OKC36"
+      ],
+      "record_contract": "One printed terms numbering scheme with ordered level definitions; it is distinct from document sequence setup.",
+      "required_inputs": [
+        "Scheme name, description and clause-numbering choice",
+        "Per-level sequence style and ending character",
+        "Parent/child concatenation rules and representative structure"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS Terms Library numbering-scheme UI",
+          "qualification": "Manual setup route; no API or writer is declared by this registry task.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed numbering-scheme query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Model the scheme header separately from its ordered level definitions, preserving level order rather than field-row order alone.",
+        "Distinguish printed section/clause numbering from the document/category sequences owned by OKC02-04.",
+        "Review sequence style, separator/end character and child concatenation on a representative multilevel structure.",
+        "Capture the approved rendered outcome and scheme configuration; a name match does not prove formatting."
+      ],
+      "postconditions": [
+        "Scheme header and every requested level match the approved numbering model.",
+        "A scoped preview displays the expected parent/child numbering without ambiguity."
+      ],
+      "stop_conditions": [
+        "Incomplete level definitions, conflicting scheme name or document-sequence settings mistaken for a printed numbering scheme."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 22
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC17",
+      "title": "Create Buy contract terms templates",
+      "skill_id": "escr.scm.procurement-contracts.okc17",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc17/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC17"
+      ],
+      "record_contract": "One versioned terms template header plus ordered sections, exact clause versions and document-type usages; multiline lists require explicit bindings.",
+      "required_inputs": [
+        "Target OU, name, intent/language/dates and global flag",
+        "Approved layout and numbering scheme",
+        "Ordered sections, exact approved clause versions and document-type/default usage"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.OKC_IMP_TERMS_TEMPLATES_PUB.CREATE_TEMPLATE",
+          "qualification": "Workbook-declared template header route; inspect installed signature/support and distinguish new creation from revision.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "clauses",
+            "preview",
+            "validator"
+          ]
+        },
+        {
+          "name": "APPS.OKC_IMP_TERMS_TEMPLATES_PUB.CREATE_SECTION",
+          "qualification": "Workbook-declared template section route; section instance/order differs from reusable section lookup.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "clauses",
+            "preview",
+            "validator"
+          ]
+        },
+        {
+          "name": "APPS.OKC_IMP_TERMS_TEMPLATES_PUB.CREATE_ARTICLE",
+          "qualification": "Workbook-declared clause assignment route; bind target version identity explicitly.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "clauses",
+            "preview",
+            "validator"
+          ]
+        },
+        {
+          "name": "APPS.OKC_IMP_TERMS_TEMPLATES_PUB.CREATE_TMPL_USAGE",
+          "qualification": "Workbook-declared document-usage route; usage/default attributes are independent of template header creation.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "clauses",
+            "preview",
+            "validator"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PARTIAL_READ",
+        "read_adapter": true,
+        "detail": "Implemented reader compares selected header/approval and structural counts; exact bindings, order, layout, numbering and usage mapping remain gaps.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve layout, numbering scheme, active reusable sections and exact approved target clause versions before proposing a template.",
+        "Translate multiline section/clause inputs into explicit ordered assignments, preserving duplicate checks and one-to-many relationships.",
+        "For existing Approved templates, use a separately reviewed revision path through the installed clause/template skill; QA, submission and notification responses are distinct authorized stages.",
+        "Current reads inspect approval/header fields and structural counts. Verify identity/order/version bindings, usage mapping and rendered content separately; equal counts cannot certify them."
+      ],
+      "postconditions": [
+        "Intended template/revision has exact ordered sections and clause-version bindings plus approved layout/numbering/usage.",
+        "Required QA, publication/approval and fresh preview evidence are complete for the requested stage."
+      ],
+      "stop_conditions": [
+        "Ambiguous clause version, unbound multiline list, QA failure or existing approval state requiring an unreviewed revision path."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "clauses",
+          "purpose": "Clause content/version and template stage procedure"
+        },
+        {
+          "source_id": "preview",
+          "purpose": "Existing-output retrieval or separately authorized generation"
+        },
+        {
+          "source_id": "validator",
+          "purpose": "Source-bound read evidence review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 23
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "clauses",
+        "preview",
+        "validator"
+      ]
+    },
+    {
+      "task_id": "OKC20",
+      "title": "Assign seeded PDF layouts to document types",
+      "skill_id": "escr.scm.procurement-contracts.okc20",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc20/SKILL.md",
+      "dependencies": [
+        "OKC17"
+      ],
+      "record_ids": [
+        "OKC20"
+      ],
+      "record_contract": "One operating-unit/document-type layout association with separate document layout and contract-terms layout choices.",
+      "required_inputs": [
+        "Target OU and intended business document type",
+        "Active compatible document layout",
+        "Active compatible terms layout and language/output requirements"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS document-type/layout setup UI",
+          "qualification": "Manual route; no reviewed API writer or field-level reader is implemented.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "expert",
+            "preview"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed document-type/layout association adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve the document type and OU before choosing layouts; do not substitute a similarly named template from another application or language.",
+        "Keep document body layout and contract-terms layout as separate associations.",
+        "Confirm selected layouts are active and support the intended document/output combination.",
+        "Use a fresh authorized document/preview to assess the resulting association. Fetching existing output and submitting a new generation request have different side effects."
+      ],
+      "postconditions": [
+        "Both layout associations match the approved document type and operating-unit scope.",
+        "A representative fresh output renders the expected terms and document structure."
+      ],
+      "stop_conditions": [
+        "Inactive/incompatible layout, unresolved OU/type or old output presented as proof of a changed association."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "preview",
+          "purpose": "Existing-output retrieval or separately authorized generation"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 24
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "expert",
+        "preview"
+      ]
+    },
+    {
+      "task_id": "OKC38",
+      "title": "Import approved clauses from an XML file",
+      "skill_id": "escr.scm.procurement-contracts.okc38",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc38/SKILL.md",
+      "dependencies": [
+        "OKC14",
+        "OKC15",
+        "OKC05"
+      ],
+      "record_ids": [
+        "OKC38"
+      ],
+      "record_contract": "One approved XML file/import request with explicit default OU, global flag, default status and Validate Only choice.",
+      "required_inputs": [
+        "Approved XML payload, format and checksum",
+        "Target OU and explicit default global/status settings",
+        "Validation-only/import mode and reconciliation scope"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "OKCCLAUSEIMPORTXML via APPS.FND_REQUEST.SUBMIT_REQUEST",
+          "qualification": "Workbook-declared XML-file clause-import program. Confirm installed file acquisition/parameter contract; it is not interchangeable with the OKCARTICLEIMPORT interface route.",
+          "source_refs": [
+            "catalog",
+            "oracle_pc",
+            "oracle_concurrent",
+            "clauses",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed XML import read adapter or executable loader is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Validate the XML structure and intended target scope before planning an application import.",
+        "Resolve how the installed program obtains the file; a local filename alone does not prove server-side accessibility or accepted upload format.",
+        "Keep default OU/global/status and Validate Only explicit. Validation programs may stage data or create requests, so they are not read-only SELECT checks.",
+        "Reconcile the request's terminal result and every expected clause/error. Do not retry an uncertain import until existing request and target state are established."
+      ],
+      "postconditions": [
+        "The exact approved file and defaults are associated with the intended request/mode.",
+        "Validation/import results reconcile expected rows, errors and final clause identities without duplicate creation."
+      ],
+      "stop_conditions": [
+        "Unverified file handoff/format, default scope ambiguity or unknown prior import outcome."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "clauses",
+          "purpose": "Clause content/version and template stage procedure"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 25
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_pc",
+        "oracle_concurrent",
+        "clauses",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC39",
+      "title": "Define Repository contact roles",
+      "skill_id": "escr.scm.procurement-contracts.okc39",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc39/SKILL.md",
+      "dependencies": [
+        "OKC21"
+      ],
+      "record_ids": [
+        "OKC39"
+      ],
+      "record_contract": "One Repository contact-role definition keyed by approved role name and effective interval.",
+      "required_inputs": [
+        "Approved role name and description",
+        "Start/end dates",
+        "Required Repository contact-role applicability"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS Repository contact-role setup UI",
+          "qualification": "Manual route; do not substitute CRM resource roles or a similarly named JTF routine.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed Repository contact-role query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Confirm the business object is a Repository contact role, distinct from CRM resource roles and AME approver identities.",
+        "Compare existing role name, meaning and effective dates before proposing a new definition.",
+        "Record the approved manual change and verify the role in the relevant Repository contact context.",
+        "Preserve unrelated seeded roles and avoid using display-name similarity as an identifier."
+      ],
+      "postconditions": [
+        "The intended contact role is unique, active for the approved dates and available in its required context.",
+        "Description and scope match policy without unintended seeded-role changes."
+      ],
+      "stop_conditions": [
+        "Role type ambiguity, conflicting existing name or incomplete effective-date policy."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 26
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_repository",
+        "expert"
+      ]
+    },
+    {
+      "task_id": "OKC43",
+      "title": "Set Repository AME attribute policies",
+      "skill_id": "escr.scm.procurement-contracts.okc43",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc43/SKILL.md",
+      "dependencies": [
+        "OKC21"
+      ],
+      "record_ids": [
+        "OKC43",
+        "OKC44",
+        "OKC45"
+      ],
+      "record_contract": "Three attribute-usage policy records (OKC43/44/45) belong to one parent task; attribute definitions and transaction-type usages are distinct.",
+      "required_inputs": [
+        "Exact AME transaction type",
+        "Seeded or separately approved attribute identity",
+        "Static/dynamic usage and approved value/expression"
+      ],
+      "declared_api_available": false,
+      "declared_interfaces": [
+        {
+          "name": "Oracle EBS AME attribute/usage UI",
+          "qualification": "Manual route. This task declares no generic attribute writer; do not infer one from the AME condition/rule APIs.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_attributes",
+            "expert",
+            "migration"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed AME attribute/usage query adapter is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve each attribute and its usage for the selected transaction type without treating OKC44/45 as missing parent tasks.",
+        "Distinguish a usage override from changing a shared attribute definition; identify downstream conditions/rules before editing.",
+        "Review policy effects such as empty-group handling with representative cases, rather than copying a prior project's defaults.",
+        "Keep dynamic expressions subject to a separate supported technical review; do not execute workbook text as SQL."
+      ],
+      "postconditions": [
+        "Each selected attribute usage has the approved type/value in the intended transaction scope.",
+        "Representative approval cases demonstrate the expected policy behavior and preserve other transaction types."
+      ],
+      "stop_conditions": [
+        "Unresolved shared-use impact, unreviewed dynamic expression or missing attribute policy approval."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 27
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_ame_attributes",
+        "expert",
+        "migration"
+      ]
+    },
+    {
+      "task_id": "OKC24",
+      "title": "Define Repository AME routing rules",
+      "skill_id": "escr.scm.procurement-contracts.okc24",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc24/SKILL.md",
+      "dependencies": [
+        "OKC21",
+        "OKC22",
+        "OKC23",
+        "OKC43"
+      ],
+      "record_ids": [
+        "OKC24"
+      ],
+      "record_contract": "One AME rule plus transaction-type use, selected conditions and action bindings; a header row is not the complete rule.",
+      "required_inputs": [
+        "Approved transaction type, rule type/name and effective dates",
+        "Item class/approver category where applicable",
+        "Exact conditions, action type/action and expected approval cases"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.AME_RULE_API.CREATE_AME_RULE",
+          "qualification": "API is declared in the workbook, but the selected current route remains MANUAL_UI. Header creation does not establish condition/action/use bindings or an enabled writer.",
+          "source_refs": [
+            "catalog",
+            "oracle_ame_rules",
+            "expert",
+            "migration"
+          ]
+        }
+      ],
+      "effective_route": "MANUAL_UI",
+      "manual_route_override": true,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "Manual route override is retained; no reviewed rule/binding query adapter or writer is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Resolve approved group, condition and attribute-policy prerequisites under OKC22/23/43 before proposing rule bindings.",
+        "Preserve exact condition and action identities; check effective dates, item class and rule type against approved policy.",
+        "Use the approved AME UI/manual route for this task despite APIYes metadata. A separate future API route needs its own reviewed binding and support contract.",
+        "Use AME Test Workbench or equivalent authorized functional evidence for representative and boundary cases; do not submit business approvals as an implicit test."
+      ],
+      "postconditions": [
+        "Rule definition, transaction-type use, condition set and action bindings match the approved design.",
+        "Expected approver order/outcomes are demonstrated for positive, negative and boundary cases."
+      ],
+      "stop_conditions": [
+        "Missing bindings, conflicting active rule use or treating API availability as approval to automate."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        },
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 28
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_ame_rules",
+        "expert",
+        "migration"
+      ]
+    },
+    {
+      "task_id": "OKC51",
+      "title": "Define a Repository Contract DFF segment",
+      "skill_id": "escr.scm.procurement-contracts.okc51",
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc51/SKILL.md",
+      "dependencies": [],
+      "record_ids": [
+        "OKC51"
+      ],
+      "record_contract": "One selected DFF segment in a resolved application/flexfield/context; preserve every existing segment and reserved application column.",
+      "required_inputs": [
+        "Application, flexfield, title and context logical keys",
+        "Segment sequence/name, unused application column and window prompt",
+        "Enabled/displayed/required flags, value set, display size and reviewed metadata backup"
+      ],
+      "declared_api_available": true,
+      "declared_interfaces": [
+        {
+          "name": "APPS.FND_FLEX_DSC_API.CREATE_SEGMENT",
+          "qualification": "Workbook-declared segment metadata route; inspect installed signature/support and context applicability.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        },
+        {
+          "name": "APPS.FND_FLEX_DSC_API.FREEZE",
+          "qualification": "Workbook-declared freeze operation with metadata side effects; it is not a read-only validation call. Resolve any required compilation separately for the installed release.",
+          "source_refs": [
+            "catalog",
+            "oracle_repository",
+            "migration",
+            "expert"
+          ]
+        }
+      ],
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "manual_route_override": false,
+      "runtime_capability": {
+        "planning": true,
+        "status": "PLAN_ONLY",
+        "read_adapter": false,
+        "detail": "No reviewed DFF metadata query adapter or executable segment writer is implemented.",
+        "write_execution": false
+      },
+      "procedure": [
+        "Capture complete target DFF metadata and resolve the intended context before choosing a segment/column.",
+        "Prove the application column is unused across relevant contexts, including disabled segments; resolve the approved value set by target logical key.",
+        "Generate a one-segment diff only. Do not execute the installed full multi-segment migration master or delete existing definitions to fit this task.",
+        "Treat unfreeze/create/freeze and any separately required compilation as mutating procedures requiring a reviewed target-specific route, recovery plan and exact authorization."
+      ],
+      "postconditions": [
+        "Exactly the selected segment has the approved context, column, prompt, flags and value-set binding.",
+        "Existing definitions/data remain intact and required compiled/runtime behavior is verified after the requested stage."
+      ],
+      "stop_conditions": [
+        "Column conflict, missing metadata backup, unreviewed compile effect or payload expanding beyond one segment."
+      ],
+      "installed_skill_routes": [
+        {
+          "source_id": "migration",
+          "purpose": "Target-specific migration/setup procedure review"
+        },
+        {
+          "source_id": "expert",
+          "purpose": "Release-specific functional/source guidance"
+        }
+      ],
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 29
+      },
+      "source_refs": [
+        "catalog",
+        "adapters",
+        "boundaries",
+        "oracle_repository",
+        "migration",
+        "expert"
+      ]
+    }
+  ]
+}
+

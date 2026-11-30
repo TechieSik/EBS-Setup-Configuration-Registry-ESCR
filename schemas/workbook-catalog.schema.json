@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ebs-setup-configuration-registry:workbook-catalog:1.0",
+  "title": "Procurement Contracts workbook catalog",
+  "type": "object",
+  "required": ["schema_version", "module_id", "module_name", "catalog_kind", "source", "tasks"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "module_id": {"const": "pc"},
+    "module_name": {"const": "Procurement Contracts"},
+    "catalog_kind": {"enum": ["project_private", "reusable_generic"]},
+    "source": {"type": "object"},
+    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}},
+    "task_record_index": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string", "pattern": "^OKC[0-9]+$"}}},
+    "record_task_index": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^OKC[0-9]+$"}},
+    "dependency_reference_index": {"type": "array", "items": {"type": "object"}},
+    "unresolved_dependencies": {"type": "array", "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"catalog_kind": {"const": "project_private"}}},
+      "then": {
+        "properties": {
+          "source": {"$ref": "#/$defs/privateSource"},
+          "tasks": {"items": {"$ref": "#/$defs/privateTask"}}
+        }
+      },
+      "else": {
+        "properties": {
+          "source": {"type": "object", "required": ["sheet"], "properties": {"sheet": {"const": "Setup Tracker"}}, "additionalProperties": false},
+          "tasks": {"items": {"$ref": "#/$defs/genericTask"}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "privateSource": {
+      "type": "object", "required": ["path", "sha256", "sheet"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "original_requested_path": {"type": "string", "minLength": 1}, "current_resolved_path": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "sheet": {"const": "Setup Tracker"}},
+      "additionalProperties": false
+    },
+    "cellSource": {
+      "type": "object", "required": ["sheet", "row"],
+      "properties": {"sheet": {"type": "string"}, "row": {"type": "integer", "minimum": 1}, "value_cell": {"type": "string", "pattern": "^D[0-9]+$"}},
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "required": ["task_id", "title", "phase", "detail_tab", "applicability", "dependencies", "api_available", "source", "records", "support_classification"],
+      "properties": {
+        "task_id": {"type": "string", "pattern": "^OKC[0-9]+$"},
+        "title": {"type": "string"}, "phase": {"type": "string"}, "detail_tab": {"type": "string"}, "applicability": {"type": "string"},
+        "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^OKC[0-9]+$"}},
+        "api_available": {"type": "boolean"},
+        "source": {"$ref": "#/$defs/cellSource"},
+        "records": {"type": "array", "items": {"type": "object", "required": ["record_id", "fields"], "properties": {"record_id": {"type": "string", "pattern": "^OKC[0-9]+$"}, "fields": {"type": "array"}}}},
+        "support_classification": {"enum": ["MANUAL_ROUTE", "INTERNAL_OR_RESTRICTED_ROUTE", "DECLARED_API_ROUTE_REQUIRES_REVIEW"]}
+      }
+    },
+    "privateTask": {
+      "type": "object",
+      "required": ["dependency_text", "external_prerequisites", "owner", "planned_status", "api_routines", "execution_route", "evidence_note"],
+      "properties": {
+        "dependency_text": {"type": "string"}, "external_prerequisites": {"type": "array", "items": {"type": "string"}}, "owner": {"type": "string"}, "planned_status": {"type": "string"},
+        "api_routines": {"type": "array", "items": {"type": "string"}}, "execution_route": {"type": "string"}, "evidence_note": {"type": "string"},
+        "records": {"items": {"type": "object", "required": ["title", "fields"], "properties": {"title": {"type": "string"}, "fields": {"items": {"$ref": "#/$defs/privateField"}}}}}
+      }
+    },
+    "privateField": {
+      "type": "object", "required": ["field_id", "name", "value", "value_state", "applicability", "evidence_note", "notes", "source"],
+      "properties": {
+        "field_id": {"type": "string", "pattern": "^OKC[0-9]+\\.[0-9]+(?:\\.[0-9]+)*$"},
+        "name": {"type": "string"}, "value": {"type": ["string", "null"]},
+        "value_state": {"enum": ["PROVIDED", "PRESERVE_ABSENCE", "NOT_APPLICABLE", "OUT_OF_SCOPE", "NEEDS_INPUT"]},
+        "applicability": {"type": "string"}, "planned_status": {"type": "string"}, "evidence_note": {"type": "string"}, "notes": {"type": "string"}, "source": {"$ref": "#/$defs/cellSource"}
+      },
+      "additionalProperties": false
+    },
+    "genericTask": {
+      "type": "object",
+      "properties": {
+        "task_id": true, "title": true, "phase": true, "detail_tab": true, "applicability": true, "dependencies": true, "api_available": true, "support_classification": true, "source": true,
+        "functional_area": {"type": "string"}, "sequence": {"type": "integer", "minimum": 1}, "tracker_order": {"type": "integer", "minimum": 1},
+        "br100": {"type": ["object", "null"]}, "review_anchor": {"type": ["string", "null"]}, "mapping_relationship": {"type": "string"}, "mapping_basis": {"type": "string"},
+        "prerequisite_sources": {"type": "array", "items": {"type": "object"}}, "review_notes": {"type": "array", "items": {"type": "object"}},
+        "skill_path": {"type": "string"}, "effective_route": {"type": "string"}, "manual_route_override": {"type": "boolean"},
+        "field_groups": {"type": "array", "items": {"type": "object"}}, "operational_baseline": {"type": "object"}, "host_skill_routes": {"type": "array", "items": {"type": "string"}},
+        "records": {"type": "array", "items": {"type": "object", "required": ["record_id", "fields"], "properties": {"record_id": true, "fields": {"type": "array", "items": {"type": "object", "required": ["field_id", "source"], "properties": {"field_id": {"type": "string", "pattern": "^OKC[0-9]+\\.[0-9]+(?:\\.[0-9]+)*$"}, "source": {"$ref": "#/$defs/cellSource"}}, "additionalProperties": false}}}, "additionalProperties": false}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

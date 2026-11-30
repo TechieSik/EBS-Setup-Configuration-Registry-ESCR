@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "modules": [
+    {
+      "module_id": "pc",
+      "name": "Procurement Contracts",
+      "source_folder": "OKC Procurement Contract",
+      "primary": true,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/OKC Procurement Contract",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "po",
+      "name": "Purchasing",
+      "source_folder": "Order EBS Puchasing",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/Order EBS Puchasing",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "icx",
+      "name": "iProcurement",
+      "source_folder": "ICX iProcurement",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/ICX iProcurement",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "slm",
+      "name": "Supplier Lifecycle Management",
+      "source_folder": "SLM and iSupplier",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/SLM and iSupplier",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "isp",
+      "name": "iSupplier Portal",
+      "source_folder": "SLM and iSupplier",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/SLM and iSupplier",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "pon",
+      "name": "Sourcing",
+      "source_folder": "Sourcing",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/Sourcing",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "inv",
+      "name": "Inventory",
+      "source_folder": "Order EBS Inventory Management",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/Order EBS Inventory Management",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "om",
+      "name": "Order Management",
+      "source_folder": "Order EBS Order Management",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/Order EBS Order Management",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    },
+    {
+      "module_id": "svcproc",
+      "name": "Services Procurement",
+      "source_folder": "Oracle Service Procurement",
+      "primary": false,
+      "source_root": "$CODEX_HOME/skills/ebs-expert/Source/Oracle Service Procurement",
+      "source_scope": "Folder existence and owning skill routing verified; resolve exact source document/release/page for each project assertion before execution."
+    }
+  ],
+  "methodology_sources": [
+    {
+      "id": "fscr-shared",
+      "path": "shared/",
+      "source_repository": "oracle/Fusion-Setup-Configuration-Registry",
+      "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+      "use": "Architectural inspiration; per-file full/partial coverage is recorded in review-shared.json. No claim that all upstream executable code is portable."
+    },
+    {
+      "id": "ebs-expert",
+      "path": "$CODEX_HOME/skills/ebs-expert/SKILL.md",
+      "lines_reviewed": [
+        [
+          10,
+          71
+        ],
+        [
+          294,
+          320
+        ],
+        [
+          333,
+          357
+        ],
+        [
+          382,
+          417
+        ],
+        [
+          447,
+          457
+        ]
+      ],
+      "use": "Source/module routing, requirement evidence, exact navigation and read-only baseline discipline."
+    },
+    {
+      "id": "migration",
+      "path": "$CODEX_HOME/skills/oracle-ebs-migration-assistance/SKILL.md",
+      "lines_reviewed": [
+        [
+          24,
+          59
+        ],
+        [
+          212,
+          258
+        ],
+        [
+          311,
+          345
+        ]
+      ],
+      "use": "Fresh source/target proof, target logical keys, stage separation and specific FNDLOAD/AME limitations. Customer examples/defaults were not copied."
+    },
+    {
+      "id": "utilities",
+      "path": "$CODEX_HOME/skills/ebs-utilities/SKILL.md",
+      "lines_reviewed": [
+        [
+          8,
+          13
+        ],
+        [
+          90,
+          117
+        ],
+        [
+          126,
+          150
+        ],
+        [
+          251,
+          265
+        ]
+      ],
+      "use": "Request identity/scheduling, supported utility routing, separate RBAC/data context and guarded operational effects."
+    },
+    {
+      "id": "otaa",
+      "path": "$CODEX_HOME/skills/oracle-transaction-assistant-agent OTAA/SKILL.md",
+      "lines_reviewed": [
+        [
+          14,
+          21
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          131,
+          149
+        ],
+        [
+          183,
+          246
+        ],
+        [
+          293,
+          313
+        ]
+      ],
+      "use": "Evidence-qualified diagnosis, bounded debug with exact restore, cross-module transaction trails and source-artifact DML exclusions."
+    },
+    {
+      "id": "docfactory",
+      "path": "$CODEX_HOME/skills/oracle-ebs-document-factory/SKILL.md",
+      "lines_reviewed": [
+        [
+          1,
+          31
+        ],
+        [
+          71,
+          95
+        ],
+        [
+          184,
+          235
+        ],
+        [
+          272,
+          282
+        ]
+      ],
+      "use": "BR100/FDD/TDD/TE050/training deliverable contracts and source/standard/custom separation. Discovery/template presence is not proof of complete live extraction."
+    }
+  ],
+  "authoritative_references": [
+    {
+      "id": "oracle-fndload",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22953/T174296T575361.htm",
+      "checked_at": "2026-11-30",
+      "claim": "Object-specific Oracle-provided control files; merge semantics and owner/date rules. No custom/modified loader control files or universal coverage claim."
+    },
+    {
+      "id": "oracle-isetup",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e22958/T352902T371645.htm",
+      "checked_at": "2026-11-30",
+      "claim": "Selection set, extract, optional transform and load; support, filters and load sequence vary by object/release."
+    },
+    {
+      "id": "oracle-isg",
+      "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e20923/T291171T329891.htm",
+      "checked_at": "2026-11-30",
+      "claim": "Integration Repository interface discovery; service enablement/deployment/grants are target-specific. An interface listing is not deployment or execution authorization."
+    }
+  ],
+  "excluded_platform_assumptions": [
+    {
+      "fusion": "FSM offering/feature opt-in APIs and BOSS task IDs",
+      "ebs": "Installed product/release/features and module-specific setup applicability. No universal EBS opt-in endpoint."
+    },
+    {
+      "fusion": "FSM task/functional-area/offering CSV ZIP import/export",
+      "ebs": "Object-specific FNDLOAD, iSetup, documented interfaces/APIs or supported UI; metadata snapshots are not executable loader files."
+    },
+    {
+      "fusion": "HDL/HSDL and FBDI payloads",
+      "ebs": "EBS-specific conversion interfaces and concurrent imports selected per object; no format renaming or universal loader."
+    },
+    {
+      "fusion": "Fusion Security Console job/duty/data roles and HCM provisioning rules",
+      "ebs": "EBS responsibilities, menus/functions, UMX/RBAC, grants/security profiles and module data scope; directory/OAM integration is separate."
+    },
+    {
+      "fusion": "VB Studio Express, Redwood, Page Composer, Groovy and SaaS sandboxes",
+      "ebs": "Documented EBS extension/personalization technology selected by actual component and release; supported deployment and online-patching review where applicable."
+    },
+    {
+      "fusion": "OTBI subject areas",
+      "ebs": "EBS reporting data definitions and supported BI Publisher/concurrent/discoverable reporting route; no OTBI subject-area parity claim."
+    }
+  ]
+}
+

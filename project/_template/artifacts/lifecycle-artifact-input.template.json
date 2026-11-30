@@ -1,0 +1,21 @@
+{
+  "kind": "requirements",
+  "content": {
+    "requirement_version": "DRAFT-1",
+    "approval_status": "proposed",
+    "requirements": [
+      {
+        "requirement_id": "REQ-EXAMPLE-01",
+        "description": "Replace with the source-backed business requirement",
+        "expected_value": null,
+        "organization": null,
+        "task_ids": [],
+        "check_ids": [],
+        "owner": "",
+        "source_refs": [],
+        "unresolved": true
+      }
+    ]
+  },
+  "source_refs": []
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "modules": [
+    {
+      "module_id": "pc",
+      "name": "Procurement Contracts",
+      "pillar": "scm",
+      "lifecycle": "pilot",
+      "entry_skill": "pillars/scm/procurement-contracts/SKILL.md",
+      "task_catalog": "knowledge/setup-task-catalog/pc-tasks.json",
+      "task_hierarchy": "knowledge/setup-task-catalog/effective/pc-hierarchy.json",
+      "setup_task_sequence": "knowledge/setup-task-catalog/effective/pc-task-sequence.json",
+      "source_mapping": "knowledge/setup-task-catalog/pc-source-mapping.json",
+      "baseline_review": "pillars/scm/procurement-contracts/references/baseline-review.md",
+      "product_guidance": "pillars/scm/procurement-contracts/references/product-guidance.md",
+      "script_routing": "pillars/scm/procurement-contracts/references/script-routing.md",
+      "capabilities": "knowledge/capabilities/pc-capabilities.json",
+      "read_adapter_module": "ebs_registry.adapters",
+      "implemented_read_task_ids": ["OKC01", "OKC05", "OKC14", "OKC15", "OKC16", "OKC17"],
+      "configuration_writes_enabled": false,
+      "extension_guide": "governance/module-registration.md"
+    }
+  ]
+}

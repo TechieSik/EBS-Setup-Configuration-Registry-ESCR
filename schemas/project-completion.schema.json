@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:project-completion:1",
+  "title": "EBS Explicit Project Completion",
+  "description": "Current handover plus declared project acceptance; runtime separately enforces task, approval, scope and execution gates. Reviewer is a declaration, not authentication.",
+  "type": "object",
+  "required": [
+    "reviewer",
+    "reason",
+    "handover_id"
+  ],
+  "properties": {
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handover_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": true
+}

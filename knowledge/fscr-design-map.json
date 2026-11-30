@@ -1,0 +1,20 @@
+{
+  "upstream": {
+    "repository": "https://github.com/oracle/Fusion-Setup-Configuration-Registry",
+    "commit": "cab75890fcb954a553fa0e6fc3c8d3239d867c3a",
+    "license": "UPL-1.0",
+    "notice": "THIRD_PARTY_NOTICES.txt"
+  },
+  "layers": [
+    {"layer": "router", "adaptation": "Implementation objective and project/task routing", "entry": "router/implementation-router/SKILL.md"},
+    {"layer": "core", "adaptation": "EBS runtime, host-mediated SQLcl MCP, local console and project evidence", "entry": "core/runtime/ebs_registry/engine.py"},
+    {"layer": "shared", "adaptation": "Planning and read validation across future modules", "entry": "shared/implementation-planning/SKILL.md"},
+    {"layer": "pillars", "adaptation": "SCM Procurement Contracts with 24 task procedures", "entry": "pillars/scm/procurement-contracts/SKILL.md"},
+    {"layer": "knowledge", "adaptation": "Reusable task/record identities, capability and module catalogs", "entry": "knowledge/modules.json"},
+    {"layer": "schemas", "adaptation": "EBS workbook and validation packet/result contracts", "entry": "schemas/workbook-catalog.schema.json"},
+    {"layer": "governance", "adaptation": "Support boundaries, module expansion and source provenance", "entry": "governance/architecture.md"},
+    {"layer": "project", "adaptation": "Private implementation state and artifacts with portable templates", "entry": "project/_template/state/project-state.template.json"}
+  ],
+  "transport_difference": "Fusion REST/authentication clients are replaced by EBS-specific reviewed SQL packets and a host SQLcl MCP agent. The browser and registry MCP facade do not open database connections.",
+  "parity_boundary": "This pilot is not a complete port of Fusion Run Book, Data Loader, validation catalogs or every FSCR execution workflow. Current capability is defined by the EBS module and capability catalogs."
+}

@@ -1,0 +1,9 @@
+[project]
+name = "ebs-setup-configuration-registry"
+version = "0.2.0"
+description = "FSCR-inspired Oracle EBS setup registry with a host-mediated SQLcl MCP adapter"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"

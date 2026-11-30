@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:prevalidation:1",
+  "title": "EBS Local Prevalidation",
+  "description": "Local workflow completeness only. Pinned expected identity does not establish a live session, privileges or business correctness. Explicit scoped skip remains unverified.",
+  "type": "object",
+  "properties": {
+    "assessment_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "choice": {
+      "enum": [
+        "run",
+        "skip"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "blocked",
+        "skipped"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "check_id",
+          "status",
+          "message",
+          "evidence_refs"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "does_not_waive": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "assessment_id",
+    "choice",
+    "reason",
+    "status",
+    "checks",
+    "scope_hash",
+    "catalog_sha256",
+    "created_at",
+    "does_not_waive"
+  ],
+  "additionalProperties": true
+}

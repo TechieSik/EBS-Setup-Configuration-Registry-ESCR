@@ -1,0 +1,447 @@
+{
+  "schema_version": "1.0",
+  "contract_kind": "ebs_methodology_design_contract",
+  "runtime_binding": "These are agent/work-product contracts. A JSON entry does not register an executable adapter or imply a runtime command.",
+  "module_ids": [
+    "pc",
+    "po",
+    "icx",
+    "slm",
+    "isp",
+    "pon",
+    "inv",
+    "om",
+    "svcproc"
+  ],
+  "primary_module_id": "pc",
+  "module_aliases": {
+    "iprocurement": "icx",
+    "isupplier": "isp",
+    "sourcing": "pon",
+    "inventory": "inv",
+    "order_management": "om",
+    "services_procurement": "svcproc"
+  },
+  "lifecycle": [
+    {
+      "phase": "intake",
+      "requires": [
+        "implementation_objective",
+        "selected_module_ids",
+        "source_references"
+      ],
+      "produces": [
+        "project_charter",
+        "source_register",
+        "scope_draft"
+      ],
+      "exit": "Project identity and input ownership are unambiguous; lack of a workbook is not a blocker for plain-language intake."
+    },
+    {
+      "phase": "requirements",
+      "requires": [
+        "scope_draft"
+      ],
+      "produces": [
+        "requirement_register",
+        "process_map",
+        "scope_baseline"
+      ],
+      "exit": "Each selected requirement has a source, business owner, expected outcome, applicability and explicit open decisions."
+    },
+    {
+      "phase": "baseline",
+      "requires": [
+        "scope_baseline",
+        "target_context"
+      ],
+      "produces": [
+        "baseline_manifest",
+        "observations",
+        "coverage_gaps"
+      ],
+      "exit": "Snapshot identity/scope/completeness are known, or missing observations are explicitly unverified; a baseline request never authorizes remediation."
+    },
+    {
+      "phase": "fit_gap",
+      "requires": [
+        "requirement_register",
+        "baseline_manifest"
+      ],
+      "produces": [
+        "fit_gap_register",
+        "requirement_task_map"
+      ],
+      "exit": "Fit/gap categories distinguish standard setup, extension, integration, conversion, report, manual process and unresolved evidence."
+    },
+    {
+      "phase": "design",
+      "requires": [
+        "fit_gap_register"
+      ],
+      "produces": [
+        "design_decisions",
+        "configuration_blueprint",
+        "acceptance_assertions"
+      ],
+      "exit": "Expected values and business decisions are sourced independently of observed target values."
+    },
+    {
+      "phase": "plan",
+      "requires": [
+        "configuration_blueprint",
+        "requirement_task_map"
+      ],
+      "produces": [
+        "ordered_task_plan",
+        "route_assessments",
+        "change_units"
+      ],
+      "exit": "Stable occurrence identities, dependency provenance, manual tasks, unresolved nodes and required owners remain visible."
+    },
+    {
+      "phase": "preflight",
+      "requires": [
+        "ordered_task_plan",
+        "target_context"
+      ],
+      "produces": [
+        "readiness_assessment",
+        "readiness_decision"
+      ],
+      "exit": "Named checks have outcomes; a scoped skip/accepted finding remains unverified and cannot waive mandatory execution identity, authorization, support or payload checks."
+    },
+    {
+      "phase": "approved_handoff",
+      "requires": [
+        "change_units",
+        "readiness_decision"
+      ],
+      "produces": [
+        "approval_reference",
+        "execution_handoff",
+        "attempt_record"
+      ],
+      "exit": "Only an implemented reviewed host route can execute. Authorization is bound to exact source/scope/target/plan/payload hashes; changed inputs invalidate it."
+    },
+    {
+      "phase": "validate",
+      "requires": [
+        "attempt_record",
+        "acceptance_assertions"
+      ],
+      "produces": [
+        "assertion_results",
+        "reconciliation",
+        "manual_evidence",
+        "cleanup_record"
+      ],
+      "exit": "Expected/observed assertions, process/row outcomes and cleanup are separate. Unknown outcomes remain indeterminate until reconciled."
+    },
+    {
+      "phase": "handover",
+      "requires": [
+        "assertion_results",
+        "reconciliation"
+      ],
+      "produces": [
+        "implementation_review",
+        "delivery_index",
+        "open_actions",
+        "support_handoff"
+      ],
+      "exit": "Scope, source versions, actual observations, unresolved coverage, owners and residual effects remain explicit; an index is not release certification."
+    }
+  ],
+  "artifact_envelope": {
+    "required": [
+      "artifact_id",
+      "kind",
+      "project_id",
+      "module_ids",
+      "created_at",
+      "scope_hash",
+      "source_refs",
+      "status",
+      "owner",
+      "limitations"
+    ],
+    "scope_fields": [
+      "source_environment_ref",
+      "target_environment_ref",
+      "ebs_release",
+      "patch_scope",
+      "application_context",
+      "operating_unit",
+      "ledger",
+      "inventory_organization",
+      "security_group",
+      "actor_responsibility"
+    ],
+    "source_reference_fields": [
+      "source_id",
+      "artifact_ref_or_document",
+      "sha256_if_local",
+      "document_release",
+      "section_or_sheet",
+      "page_or_row",
+      "review_method",
+      "coverage"
+    ],
+    "optional": [
+      "target_hash",
+      "requirement_ids",
+      "task_occurrence_ids",
+      "expected",
+      "observed",
+      "evidence_refs",
+      "decision_refs",
+      "approval_ref",
+      "run_ref",
+      "supersedes_ref"
+    ],
+    "privacy": "Customer inputs and observations stay in the private project. Library examples are synthetic. Credentials, tokens, cookies, private keys and password material never enter artifacts.",
+    "persistence": "Use the public project/state/artifact service. Treat generated JSON indexes as projections; do not hand-edit SQLite or bypass state history."
+  },
+  "requirement": {
+    "required": [
+      "requirement_id",
+      "module_ids",
+      "business_process",
+      "requirement_type",
+      "source_refs",
+      "business_owner",
+      "priority",
+      "applicability",
+      "expected_outcome",
+      "acceptance_assertion_ids",
+      "status"
+    ],
+    "requirement_types": [
+      "business_rule",
+      "setup",
+      "security",
+      "integration",
+      "conversion",
+      "reporting",
+      "extension",
+      "operational",
+      "training"
+    ],
+    "mapping": "One requirement can need multiple task occurrences; one task can serve multiple requirements. Preserve unmatched requirements and unmapped selected tasks as explicit gaps."
+  },
+  "task_occurrence": {
+    "identity": "occurrence_id is distinct from task_id: combine stable module/task/scope/record identity. The same catalog task may be required for several operating units or records.",
+    "required": [
+      "occurrence_id",
+      "module_id",
+      "task_id",
+      "record_ids",
+      "scope_ref",
+      "source_refs",
+      "required",
+      "execution_mode",
+      "dependencies"
+    ],
+    "dependency_edge_fields": [
+      "from_occurrence_id",
+      "to_occurrence_id",
+      "condition",
+      "condition_result",
+      "source_ref",
+      "required"
+    ],
+    "policy": "An unresolved business prerequisite can block dependent execution. An absent optional graph overlay alone does not block planning. Do not infer prerequisites from arbitrary foreign keys or sorted file names."
+  },
+  "route_assessment": {
+    "required": [
+      "route_id",
+      "object_scope",
+      "effect_class",
+      "support_state",
+      "implementation_state",
+      "release_applicability",
+      "source_refs",
+      "privileges",
+      "input_contract",
+      "postconditions",
+      "recovery_contract"
+    ],
+    "effect_classes": [
+      "local_analysis",
+      "read_only",
+      "rollback_rehearsal",
+      "configuration_write",
+      "transaction_write",
+      "job_submission",
+      "notification",
+      "administration"
+    ],
+    "support_states": [
+      "public_documented",
+      "restricted_internal",
+      "table_handler",
+      "support_unconfirmed",
+      "manual_reviewed",
+      "unavailable"
+    ],
+    "implementation_states": [
+      "reference_only",
+      "assisted_handoff",
+      "implemented_read",
+      "implemented_write",
+      "blocked"
+    ],
+    "policy": "Documented capability, installed package availability, reviewed support, implemented adapter, authorization and successful business outcome are six different claims. Neither PUB nor a successful rollback proves customer support."
+  },
+  "readiness": {
+    "choice": [
+      "run",
+      "scoped_skip"
+    ],
+    "outcomes": [
+      "PASS",
+      "REVIEW_NEEDED",
+      "NOT_APPLICABLE",
+      "SKIPPED",
+      "NOT_RUN"
+    ],
+    "categories": [
+      {
+        "check_id": "scope_source",
+        "intent": "Current scope, source identity and selected task/record mappings are unambiguous."
+      },
+      {
+        "check_id": "target_identity",
+        "intent": "Current DB/instance/service/schema/EBS release match the selected target; saved connection labels alone are insufficient."
+      },
+      {
+        "check_id": "actor_data_scope",
+        "intent": "Required actor, responsibility, security group, OU/ledger/inventory-org scope and effective access are independently established."
+      },
+      {
+        "check_id": "object_route",
+        "intent": "The exact object/interface route is supported for the target and actually implemented or assigned to a manual owner."
+      },
+      {
+        "check_id": "metadata_contract",
+        "intent": "Required tables/columns or routine signatures are verified through the selected approved route."
+      },
+      {
+        "check_id": "business_prerequisites",
+        "intent": "Required referenced business keys, applicability decisions and conflicts are resolved."
+      },
+      {
+        "check_id": "evidence_destination",
+        "intent": "Private project persistence and traceable immutable run/artifact destinations are available."
+      }
+    ],
+    "decision_fields": [
+      "decision_id",
+      "choice",
+      "check_ids",
+      "reason",
+      "user_instruction_ref",
+      "scope_hash",
+      "source_hashes",
+      "target_hash",
+      "assessment_ref",
+      "recorded_at"
+    ],
+    "skip_policy": "No response is not a skip. A skip preserves unverified checks and never becomes PASS. Reuse an existing explicit choice only for the same bound context.",
+    "override_policy": "Acceptance of a finding is a risk decision and preserves the original finding; it cannot create an absent executor or bypass exact action authorization."
+  },
+  "approval_binding": {
+    "required": [
+      "approval_id",
+      "project_id",
+      "actor_ref",
+      "task_occurrence_ids",
+      "route_id",
+      "operation",
+      "effect_class",
+      "scope_hash",
+      "target_hash",
+      "source_hashes",
+      "plan_hash",
+      "payload_hash",
+      "approved_at",
+      "instruction_ref"
+    ],
+    "invalidated_by": [
+      "scope_change",
+      "target_change",
+      "source_change",
+      "payload_change",
+      "route_change",
+      "unreconciled_unknown_outcome"
+    ],
+    "policy": "A local review/acceptance decision is not a reusable live execution credential."
+  },
+  "execution": {
+    "attempt_states": [
+      "NOT_RUN",
+      "BLOCKED",
+      "DISPATCHED",
+      "SUCCEEDED",
+      "FAILED",
+      "PARTIAL",
+      "INDETERMINATE"
+    ],
+    "completion_modes": [
+      "automated_verified",
+      "manual_evidence_verified",
+      "attested_only",
+      "not_verified"
+    ],
+    "transaction_policy": "Declare API-internal commits, worker transactions, DDL, mail and workflow effects. Rollback-only rehearsal is a mutation; it is not a read-only query and may advance sequences or produce other non-rollback effects.",
+    "retry_policy": "Reconcile record/request state after timeout or unknown outcome before any approved retry. Never use repeat-until-pass for writes.",
+    "recovery_fields": [
+      "before_state_ref",
+      "transaction_unit",
+      "nontransactional_effects",
+      "rollback_route",
+      "compensation_route",
+      "manual_owner",
+      "after_assertions",
+      "unknown_outcome_reconciliation"
+    ]
+  },
+  "assertion_result": {
+    "required": [
+      "assertion_id",
+      "requirement_ids",
+      "task_occurrence_ids",
+      "expected",
+      "observed",
+      "comparison",
+      "status",
+      "evidence_refs",
+      "observed_at",
+      "scope_hash",
+      "target_hash",
+      "coverage"
+    ],
+    "statuses": [
+      "PASS",
+      "DIFFERENT",
+      "MISSING",
+      "AMBIGUOUS",
+      "ERROR",
+      "NOT_RUN",
+      "INDETERMINATE",
+      "NOT_APPLICABLE"
+    ],
+    "policy": "Source input validity, task state, submitted request, terminal job status, row reconciliation, setup correctness, effective access and transactional behavior are separate evidence layers."
+  },
+  "review_summary": {
+    "readiness": [
+      "BLOCKED",
+      "NEEDS_REVIEW",
+      "READY_WITHIN_VERIFIED_SCOPE",
+      "NOT_ASSESSED"
+    ],
+    "policy": "Show required/optional check coverage and missing evidence separately from planned task counts. Do not publish an arbitrary readiness percentage or convert historical report counts into current project certification."
+  }
+}
+

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:setup-task:1",
+  "title": "EBS Project Setup Task",
+  "description": "Local task definition; project-authored task IDs are not Oracle canonical catalog IDs. Source route metadata does not grant execution.",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "module_id": {
+      "enum": [
+        "pc",
+        "po",
+        "icx",
+        "slm",
+        "isp",
+        "pon",
+        "inv",
+        "om",
+        "svcproc"
+      ]
+    },
+    "phase": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+      },
+      "uniqueItems": true
+    },
+    "external_prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "applicability": {
+      "type": "string"
+    },
+    "execution_mode": {
+      "type": "string"
+    },
+    "api_available": {
+      "type": "boolean"
+    },
+    "support_classification": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "task_id",
+    "title",
+    "module_id",
+    "dependencies",
+    "records"
+  ],
+  "additionalProperties": true
+}

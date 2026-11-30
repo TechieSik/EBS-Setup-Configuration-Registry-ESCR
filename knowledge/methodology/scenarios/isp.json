@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "module_id": "isp",
+  "module_name": "iSupplier Portal",
+  "primary": false,
+  "scenarios": [
+    {
+      "scenario_id": "isp-external-access",
+      "title": "Supplier portal effective-access review",
+      "module_ids": [
+        "isp"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Supplier/contact/account identity",
+        "External responsibility and site/data restrictions",
+        "Approved login and SSO applicability"
+      ],
+      "procedure": [
+        "Prove supplier/contact/user linkage and active target identities.",
+        "Review responsibility grants, profile/configuration and supplier/site restrictions independently.",
+        "Use authorized manual evidence for actual visible scope; retain directory/OAM checks separately from EBS grants."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "Responsibility presence alone does not prove effective supplier-site access.",
+        "Never retrieve passwords or treat private browser/session data as reusable evidence."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/SLM and iSupplier",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    },
+    {
+      "scenario_id": "isp-invitation-handoff",
+      "title": "One or bounded approved supplier-user invitation handoff",
+      "module_ids": [
+        "isp"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Exact existing supplier/contact recipients",
+        "Applications/access flags and duplicate registration history",
+        "Explicit outbound-message authorization"
+      ],
+      "procedure": [
+        "Check existing account, prior invitations/registrations and the reviewed invitation route.",
+        "Prepare exact recipients and requested access; no implicit resend or duplicate creation.",
+        "After an authorized route, distinguish persisted invitation state, dispatch, receipt and completed registration."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "A migration request alone does not authorize supplier emails.",
+        "Earlier committed invitations cannot be rolled back by a later row failure."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/SLM and iSupplier",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    }
+  ],
+  "cross_module_policy": "Link required shared prerequisites by stable task occurrence and approved logical key. Do not silently create upstream records or broaden the selected transaction boundary."
+}
+

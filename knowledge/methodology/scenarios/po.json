@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "module_id": "po",
+  "module_name": "Purchasing",
+  "primary": false,
+  "scenarios": [
+    {
+      "scenario_id": "po-document-approval-design",
+      "title": "Purchasing document control and approval design",
+      "module_ids": [
+        "po"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "OU/ledger and Purchasing responsibility context",
+        "Document type/subtype and numbering policy",
+        "Approval limits/hierarchy or selected AME design, buyer and supplier scope"
+      ],
+      "procedure": [
+        "Trace policy into source-backed setup objects without assuming one approval mechanism across document types.",
+        "Extract selected definitions and active assignments through reviewed read routes.",
+        "Prepare configuration delta, boundary cases and documented manual steps; distinguish approval from funds reservation."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "Do not infer a configured approval route from a responsibility name.",
+        "A diagnostic funds check does not authorize reserve, approve or budget posting."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/Order EBS Puchasing",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    },
+    {
+      "scenario_id": "po-receiving-flow-evidence",
+      "title": "Selected requisition-to-PO-to-receipt acceptance evidence",
+      "module_ids": [
+        "po"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Approved synthetic test and existing supplier/item/ship-to references",
+        "Document and receiving controls",
+        "Explicit authorization for any new transaction"
+      ],
+      "procedure": [
+        "Define one narrow transaction/lifecycle boundary and expected downstream references.",
+        "Reuse current reference data and preserve request/row/transaction trail identities.",
+        "Compare expected document, shipment/distribution and receipt state; keep accounting/invoice steps outside scope unless separately selected."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "Do not automatically create independent prerequisite transactions.",
+        "Do not treat a terminal concurrent request as proof of all receiving assertions."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/Order EBS Puchasing",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    }
+  ],
+  "cross_module_policy": "Link required shared prerequisites by stable task occurrence and approved logical key. Do not silently create upstream records or broaden the selected transaction boundary."
+}
+

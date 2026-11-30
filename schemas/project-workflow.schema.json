@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:project-workflow:1",
+  "title": "EBS Workflow State",
+  "description": "Durable local workflow inside SQLite and projected project-state JSON. task status executing denotes an issued host handoff until receipt; it is not proof of external dispatch.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "project_status": {
+      "enum": [
+        "draft",
+        "intake",
+        "planned",
+        "prevalidation_pending",
+        "ready",
+        "blocked",
+        "in_progress",
+        "ready_for_review",
+        "completed"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "not_started",
+              "ready",
+              "in_progress",
+              "awaiting_approval",
+              "executing",
+              "validation_pending",
+              "completed",
+              "blocked",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "execution_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+          },
+          "postvalidation": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "prevalidation": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "prevalidation.schema.json"
+        }
+      ]
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "dependency-plan.schema.json"
+        }
+      ]
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "approval.schema.json"
+      }
+    },
+    "executions": {
+      "type": "array",
+      "items": {
+        "$ref": "execution.schema.json"
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completion": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_status",
+    "revision",
+    "tasks",
+    "artifacts",
+    "prevalidation",
+    "plan",
+    "approvals",
+    "executions",
+    "next_actions"
+  ],
+  "additionalProperties": true
+}

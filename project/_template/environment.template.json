@@ -1,0 +1,17 @@
+{
+  "environment_id": "replace-environment-id",
+  "label": "Replace environment label",
+  "connection_name": "Replace SQLcl saved connection alias",
+  "expected_identity": {
+    "db_name": "REQUIRED",
+    "instance_name": "REQUIRED",
+    "service_name": "REQUIRED",
+    "session_user": "REQUIRED",
+    "current_schema": "REQUIRED",
+    "ebs_release": "REQUIRED"
+  },
+  "scope": {"operating_unit_name": "REQUIRED"},
+  "verification": {"status": "REFERENCE_ONLY", "checked_at": null},
+  "transport": "host-mediated-sqlcl-mcp",
+  "execution_enabled": false
+}

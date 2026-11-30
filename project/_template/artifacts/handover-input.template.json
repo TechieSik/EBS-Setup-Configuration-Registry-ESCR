@@ -1,0 +1,14 @@
+{
+  "kind": "handover",
+  "content": {
+    "summary": "Replace with the reviewed implementation handover",
+    "verified_scope": [],
+    "manual_acceptance": [],
+    "exclusions": [],
+    "residual_risks": [],
+    "evidence_refs": [],
+    "support_owner": "",
+    "acceptance_status": "proposed"
+  },
+  "source_refs": []
+}

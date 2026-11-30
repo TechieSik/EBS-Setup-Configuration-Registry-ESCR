@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "module_id": "pc",
+  "module_name": "Procurement Contracts",
+  "primary": true,
+  "scenarios": [
+    {
+      "scenario_id": "pc-terms-setup-baseline",
+      "title": "Requirement to approved terms-library design",
+      "module_ids": [
+        "pc"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "OU Contract Terms recipients/adoption/layouts",
+        "Raw profile assignments and numbering applicability",
+        "Reusable section and clause/template business keys"
+      ],
+      "procedure": [
+        "Map requirement to configuration task/record IDs and exact source pages.",
+        "Compare approved values with a scoped baseline; preserve missing overrides and manual verification gaps.",
+        "Plan only demonstrated deltas; validate exact clause versions, section order and usage, separately from counts."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "Context-row presence alone cannot verify every OU field.",
+        "Template/clause counts alone cannot verify identities, order, content or approvals."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/OKC Procurement Contract",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    },
+    {
+      "scenario_id": "pc-template-change-acceptance",
+      "title": "Controlled template revision and evidence handover",
+      "module_ids": [
+        "pc"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Approved clause payload/version plan",
+        "Exact template family and document usage",
+        "Reviewed revision/QA/approval route and synthetic acceptance scope"
+      ],
+      "procedure": [
+        "Inspect current status and distinguish CREATE, draft edit and approved revision.",
+        "Prepare exact before/after bindings and separately authorized submission/notification stages.",
+        "After an authorized route, validate current bindings and fresh preview; retain earlier document version pins."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "No direct base-table text/version updates.",
+        "Fetching an existing PDF differs from generating a new request; old output is not change evidence."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/OKC Procurement Contract",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    }
+  ],
+  "cross_module_policy": "Link required shared prerequisites by stable task occurrence and approved logical key. Do not silently create upstream records or broaden the selected transaction boundary."
+}
+

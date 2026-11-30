@@ -1,0 +1,1438 @@
+{
+  "schema_version": "1.0",
+  "module_id": "pc",
+  "review_revision": "pc-v4",
+  "catalog_sha256": "e09cd7e518df614de68c3a8659ab9c890aae9c33930343c4ca7362ceee170bb6",
+  "sequence_method": "V4 task dependencies with V4 tracker row order for ties. BR100 step order is retained for design traceability.",
+  "tasks": [
+    {
+      "sequence": 1,
+      "task_id": "OKC02",
+      "title": "Define automatic document sequences",
+      "functional_area": "numbering-profiles",
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "tracker_order": 1,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "split",
+      "mapping_basis": "First of three separate document numbering setup activities.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 6
+      },
+      "detail_tab": "Document Sequence Definition",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc02/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L6:N6",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 2,
+      "task_id": "OKC03",
+      "title": "Define document sequence categories",
+      "functional_area": "numbering-profiles",
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "tracker_order": 2,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "split",
+      "mapping_basis": "Category definition has its own setup record and precedes assignment.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 7
+      },
+      "detail_tab": "Document Sequence Categories",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc03/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L7:N7",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 3,
+      "task_id": "OKC04",
+      "title": "Assign document sequences to categories",
+      "functional_area": "numbering-profiles",
+      "br100": {
+        "step_id": "PC-2",
+        "title": "Document sequences numbering for clause and contract number",
+        "br100_order": 2,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 4,
+          "range": "A4:F4"
+        },
+        "detail_reference": "PC-2"
+      },
+      "tracker_order": 3,
+      "dependencies": [
+        "OKC02",
+        "OKC03"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC02",
+          "reference": "OKC02",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F8"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F8"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "split",
+      "mapping_basis": "Assignment links the sequence and category in the intended ledger context.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 8
+      },
+      "detail_tab": "Document Sequence Assignment",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc04/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L8:N8",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 4,
+      "task_id": "OKC40",
+      "title": "Import employees as CRM resources",
+      "functional_area": "repository-controls",
+      "br100": {
+        "step_id": "PC-12",
+        "title": "Import CRM resources for contract control access",
+        "br100_order": 12,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 14,
+          "range": "A14:F14"
+        },
+        "detail_reference": "PC-12"
+      },
+      "tracker_order": 5,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Resource import and role relationship precede use of that resource in V4 group membership.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 10
+      },
+      "detail_tab": "Repository CRM Resources",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc40/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L10:N10",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 5,
+      "task_id": "OKC41",
+      "title": "Define Repository CRM groups and members",
+      "functional_area": "repository-controls",
+      "br100": {
+        "step_id": "PC-13",
+        "title": "Create CRM resource group for contract controls",
+        "br100_order": 13,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 15,
+          "range": "A15:F15"
+        },
+        "detail_reference": "PC-13"
+      },
+      "tracker_order": 6,
+      "dependencies": [
+        "OKC40"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC40",
+          "reference": "OKC40",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F11"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Group, usage and membership are related records for managing Repository contract controls.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 11
+      },
+      "detail_tab": "Repository CRM Groups",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc41/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L11:N11",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 6,
+      "task_id": "OKC46",
+      "title": "Maintain the Contract Terms request group",
+      "functional_area": "security-access",
+      "br100": {
+        "step_id": "PC-17",
+        "title": "Add and schedule contract concurrent programs in table",
+        "br100_order": 17,
+        "br100_route": "Utility Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 19,
+          "range": "A19:F19"
+        },
+        "detail_reference": "A4:B7; A9:B21"
+      },
+      "tracker_order": 7,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "split",
+      "mapping_basis": "Request group header and program membership are distinct from submitting or scheduling requests.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 12
+      },
+      "detail_tab": "Contract Terms Request Group",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc46/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance",
+        "ebs-utilities"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L12:N12",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 7,
+      "task_id": "OKC32",
+      "title": "Define Contracts responsibilities and exclusions",
+      "functional_area": "security-access",
+      "br100": {
+        "step_id": "PC-1",
+        "title": "Responsibilities setup for Contract Terms Library / Contract Repository",
+        "br100_order": 1,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 3,
+          "range": "A3:F3"
+        },
+        "detail_reference": "B6:F8; B12:B14"
+      },
+      "tracker_order": 8,
+      "dependencies": [
+        "OKC46"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F13"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "direct",
+      "mapping_basis": "BR100 defines responsibilities and menu exclusions.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 13
+      },
+      "detail_tab": "Contracts Responsibilities",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc32/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L13:N13",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 8,
+      "task_id": "OKC05",
+      "title": "Set Procurement Contracts profile options",
+      "functional_area": "numbering-profiles",
+      "br100": {
+        "step_id": "PC-3",
+        "title": "Setup OKC profile options",
+        "br100_order": 3,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 5,
+          "range": "A5:F5"
+        },
+        "detail_reference": "PC-3"
+      },
+      "tracker_order": 4,
+      "dependencies": [
+        "OKC32",
+        "OKC02",
+        "OKC03",
+        "OKC04"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC32",
+          "reference": "OKC32",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC02",
+          "reference": "OKC02",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC04",
+          "reference": "OKC04",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F9"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "V4 separates proposed responsibility assignments from existing SITE prerequisites. Preserve each record's scope.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 9
+      },
+      "detail_tab": "Profile Options",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC05"
+          ],
+          "kind": "scope_difference",
+          "br100_cell": "PC-3",
+          "configuration_cell": "Profile Options!D6:J51",
+          "note": "Keep V4 responsibility assignments distinct from SITE prerequisites and the legacy SITE-only reader."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc05/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L9:N9",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 9,
+      "task_id": "OKC01",
+      "title": "Assign approved Procurement Contracts responsibilities",
+      "functional_area": "security-access",
+      "br100": {
+        "step_id": "PC-1",
+        "title": "Responsibilities setup for Contract Terms Library / Contract Repository",
+        "br100_order": 1,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 3,
+          "range": "A3:F3"
+        },
+        "detail_reference": "B6:F8"
+      },
+      "tracker_order": 9,
+      "dependencies": [
+        "OKC32"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC32",
+          "reference": "OKC32",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F14"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "supplementary",
+      "mapping_basis": "V4 adds the user grant for the responsibility defined by PC-1. The BR100 detail does not define that grant.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 14
+      },
+      "detail_tab": "Contract Responsibility Grants",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc01/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L14:N14",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 10,
+      "task_id": "OKC14",
+      "title": "Configure operating-unit Contract Terms",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-4",
+        "title": "Contract terms setup at operating unit level",
+        "br100_order": 4,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 6,
+          "range": "A6:F6"
+        },
+        "detail_reference": "PC-4"
+      },
+      "tracker_order": 10,
+      "dependencies": [
+        "OKC01",
+        "OKC05",
+        "OKC03"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC01",
+          "reference": "OKC01",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC05",
+          "reference": "OKC05",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC03",
+          "reference": "OKC03",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F15"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Contract Terms fields belong to the implementing operating unit.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 15
+      },
+      "detail_tab": "OU Contract Terms Setup",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc14/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L15:N15",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 11,
+      "task_id": "OKC15",
+      "title": "Create reusable Terms Library sections",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-6",
+        "title": "Contract sections setup",
+        "br100_order": 6,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 8,
+          "range": "A8:F8"
+        },
+        "detail_reference": "PC-6"
+      },
+      "tracker_order": 11,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Reusable library section definitions are distinct from sections placed on a template.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 16
+      },
+      "detail_tab": "Reusable Library Sections",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc15/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L16:N16",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 12,
+      "task_id": "OKC16",
+      "title": "Create standard Buy clauses",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-7",
+        "title": "Contract clauses setup",
+        "br100_order": 7,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 9,
+          "range": "A9:F9"
+        },
+        "detail_reference": "A4:B18"
+      },
+      "tracker_order": 12,
+      "dependencies": [
+        "OKC14",
+        "OKC15"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F17"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F17"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Standard Buy clause definition and version; the V4 clause content is a separate target input.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 17
+      },
+      "detail_tab": "Standard Buy Clauses",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc16/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator",
+        "ebs-utilities"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L17:N17",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 13,
+      "task_id": "OKC21",
+      "title": "Define Buy Repository contract types",
+      "functional_area": "repository-controls",
+      "br100": {
+        "step_id": "PC-10",
+        "title": "Contract types setup",
+        "br100_order": 10,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 12,
+          "range": "A12:F12"
+        },
+        "detail_reference": "PC-10"
+      },
+      "tracker_order": 13,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Repository contract type setup. V4 retains the manual screen route.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 18
+      },
+      "detail_tab": "Repository Contract Types",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC21"
+          ],
+          "kind": "route_difference",
+          "br100_cell": "Contract Setups!F12",
+          "configuration_cell": "Setup Tracker!L18:N18",
+          "note": "Use the V4 manual route for Repository contract type setup."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc21/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L18:N18",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 14,
+      "task_id": "OKC22",
+      "title": "Define Repository AME approver groups",
+      "functional_area": "repository-approval",
+      "br100": {
+        "step_id": "PC-14",
+        "title": "Contract approval AME - approval groups",
+        "br100_order": 14,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 16,
+          "range": "A16:F16"
+        },
+        "detail_reference": "A12:E17; A19:D20"
+      },
+      "tracker_order": 14,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "split",
+      "mapping_basis": "Approver group definition, membership and configuration are separate from transaction attributes.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 19
+      },
+      "detail_tab": "Repository Approver Groups",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc22/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L19:N19",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 15,
+      "task_id": "OKC23",
+      "title": "Define Repository AME conditions",
+      "functional_area": "repository-approval",
+      "br100": {
+        "step_id": "PC-15",
+        "title": "Contract approval AME - conditions",
+        "br100_order": 15,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 17,
+          "range": "A17:F17"
+        },
+        "detail_reference": "A5:C6"
+      },
+      "tracker_order": 15,
+      "dependencies": [
+        "OKC21"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F20"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "BR100 records no active conditions. V4 proposes a new contract-type condition and keeps the manual route.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 20
+      },
+      "detail_tab": "Repository AME Conditions",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC23",
+            "OKC24"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+          "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+          "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc23/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert",
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L20:N20",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 16,
+      "task_id": "OKC25",
+      "title": "Run and schedule Contracts concurrent programs",
+      "functional_area": "concurrent-processing",
+      "br100": {
+        "step_id": "PC-17",
+        "title": "Add and schedule contract concurrent programs in table",
+        "br100_order": 17,
+        "br100_route": "Utility Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 19,
+          "range": "A19:F19"
+        },
+        "detail_reference": "A9:D21"
+      },
+      "tracker_order": 16,
+      "dependencies": [
+        "OKC14",
+        "OKC46",
+        "OKC21"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F21"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "split",
+      "mapping_basis": "Submission and scheduling work follows request access and the target readiness checks.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 21
+      },
+      "detail_tab": "Run and Schedule Requests",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC25"
+          ],
+          "kind": "schedule_decision",
+          "br100_cell": "PC-17!C11:D17",
+          "configuration_cell": "Run and Schedule Requests!D28; D34; D64",
+          "note": "BR100 notes mark three optimize programs run once despite historical daily schedules. V4 proposes periodic optimize runs. Resolve the policy per program before scheduling."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc25/SKILL.md",
+      "host_skill_routes": [
+        "ebs-utilities",
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L21:N21",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 17,
+      "task_id": "OKC36",
+      "title": "Define section and clause numbering schemes",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-8",
+        "title": "Numbering scheme setup for clause / section numbering",
+        "br100_order": 8,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 10,
+          "range": "A10:F10"
+        },
+        "detail_reference": "PC-8"
+      },
+      "tracker_order": 17,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Manual clause and section numbering scheme setup.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 22
+      },
+      "detail_tab": "Terms Numbering Schemes",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc36/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L22:N22",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 18,
+      "task_id": "OKC17",
+      "title": "Create Buy contract terms templates",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-9",
+        "title": "Contract templates setup",
+        "br100_order": 9,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 11,
+          "range": "A11:F11"
+        },
+        "detail_reference": "PC-9"
+      },
+      "tracker_order": 18,
+      "dependencies": [
+        "OKC14",
+        "OKC15",
+        "OKC16",
+        "OKC36",
+        "OKC21"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC16",
+          "reference": "OKC16",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC36",
+          "reference": "OKC36",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F23"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "direct",
+      "mapping_basis": "Template definition, section/approved-clause relationships, numbering and document usage.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 23
+      },
+      "detail_tab": "Buy Terms Templates",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc17/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L23:N23",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 19,
+      "task_id": "OKC20",
+      "title": "Assign seeded PDF layouts to document types",
+      "functional_area": "terms-library",
+      "br100": null,
+      "tracker_order": 19,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "tracker_only",
+      "mapping_basis": "V4 adds seeded layout assignment to a Purchasing document type. PC-9 is a related template discussion, not a binding BR100 mapping.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 24
+      },
+      "detail_tab": "Seeded Document Layouts",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc20/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L24:N24",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 20,
+      "task_id": "OKC38",
+      "title": "Import approved clauses from an XML file",
+      "functional_area": "terms-library",
+      "br100": {
+        "step_id": "PC-7",
+        "title": "Contract clauses setup",
+        "br100_order": 7,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 9,
+          "range": "A9:F9"
+        },
+        "detail_reference": "A4:B18"
+      },
+      "tracker_order": 20,
+      "dependencies": [
+        "OKC14",
+        "OKC15",
+        "OKC05",
+        "OKC46"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC14",
+          "reference": "OKC14",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC15",
+          "reference": "OKC15",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC05",
+          "reference": "OKC05",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC46",
+          "reference": "OKC46",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F25"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "supplementary",
+      "mapping_basis": "V4 adds a separate XML clause-import activity related to PC-7. The BR100 clause definition does not specify that import.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 25
+      },
+      "detail_tab": "Import Clause XML File",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC38"
+          ],
+          "kind": "validation_boundary",
+          "br100_cell": "PC-7!A4:B18",
+          "configuration_cell": "Import Clause XML File!D6:J9",
+          "note": "A local XML schema check leaves server staging, OU eligibility and Oracle validate-only processing to verify."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc38/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-clause-migrator",
+        "ebs-utilities"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L25:N25",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 21,
+      "task_id": "OKC39",
+      "title": "Define Repository contact roles",
+      "functional_area": "repository-controls",
+      "br100": {
+        "step_id": "PC-11",
+        "title": "Create contact role in Contracts Workbench Administrator",
+        "br100_order": 11,
+        "br100_route": "NA",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 13,
+          "range": "A13:F13"
+        },
+        "detail_reference": "PC-11"
+      },
+      "tracker_order": 21,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "direct",
+      "mapping_basis": "The BR100 lists the setup activity with route NA. V4 explicitly includes the manual contact-role task.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 26
+      },
+      "detail_tab": "Repository Contact Roles",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC39"
+          ],
+          "kind": "route_difference",
+          "br100_cell": "Contract Setups!F13",
+          "configuration_cell": "Setup Tracker!L26:N26",
+          "note": "BR100 labels the skill NA. V4 retains a manual contact-role task."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc39/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L26:N26",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 22,
+      "task_id": "OKC43",
+      "title": "Set Repository AME attribute policies",
+      "functional_area": "repository-approval",
+      "br100": {
+        "step_id": "PC-14",
+        "title": "Contract approval AME - approval groups",
+        "br100_order": 14,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 16,
+          "range": "A16:F16"
+        },
+        "detail_reference": "A5:B7"
+      },
+      "tracker_order": 22,
+      "dependencies": [
+        "OKC21"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC21",
+          "reference": "OKC21",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F27"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "split",
+      "mapping_basis": "BR100 lists three attribute policies. V4 calls for verification of existing seeded references.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 27
+      },
+      "detail_tab": "Repository AME Attributes",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC43"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-14!B5",
+          "configuration_cell": "Repository AME Attributes!D9",
+          "note": "The empty approval group setting differs. Confirm the intended target behavior before accepting the route."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc43/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L27:N27",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 23,
+      "task_id": "OKC24",
+      "title": "Define Repository AME routing rules",
+      "functional_area": "repository-approval",
+      "br100": {
+        "step_id": "PC-16",
+        "title": "Contract approval AME - rules",
+        "br100_order": 16,
+        "br100_route": "Manual",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 18,
+          "range": "A18:F18"
+        },
+        "detail_reference": "A5:F7"
+      },
+      "tracker_order": 23,
+      "dependencies": [
+        "OKC22",
+        "OKC23"
+      ],
+      "prerequisite_sources": [
+        {
+          "requires_task_id": "OKC22",
+          "reference": "OKC22",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F28"
+          },
+          "applicability_requires_review": true
+        },
+        {
+          "requires_task_id": "OKC23",
+          "reference": "OKC23",
+          "source": {
+            "sheet": "Setup Tracker",
+            "cell": "F28"
+          },
+          "applicability_requires_review": true
+        }
+      ],
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "BR100 records Auto Approval. V4 proposes a group-based rule with a contract-type condition. Keep manual routing.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 28
+      },
+      "detail_tab": "Repository AME Rules",
+      "effective_route": "MANUAL_UI",
+      "review_notes": [
+        {
+          "task_ids": [
+            "OKC23",
+            "OKC24"
+          ],
+          "kind": "design_difference",
+          "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+          "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+          "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+        }
+      ],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc24/SKILL.md",
+      "host_skill_routes": [
+        "ebs-expert",
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L28:N28",
+        "input_column": "D"
+      }
+    },
+    {
+      "sequence": 24,
+      "task_id": "OKC51",
+      "title": "Define a Repository Contract DFF segment",
+      "functional_area": "repository-controls",
+      "br100": {
+        "step_id": "PC-5",
+        "title": "DFF configuration for repository contracts additional information",
+        "br100_order": 5,
+        "br100_route": "Migration Skill",
+        "source": {
+          "sheet": "Contract Setups",
+          "row": 7,
+          "range": "A7:F7"
+        },
+        "detail_reference": "PC-5"
+      },
+      "tracker_order": 24,
+      "dependencies": [],
+      "prerequisite_sources": [],
+      "mapping_relationship": "adapted_design",
+      "mapping_basis": "V4 selects one DFF segment. The BR100 design does not authorize migrating the entire flexfield.",
+      "source": {
+        "sheet": "Setup Tracker",
+        "row": 29
+      },
+      "detail_tab": "Repository Contract DFF",
+      "effective_route": "REVIEWED_INSTALLED_SKILL_IF_AUTHORIZED",
+      "review_notes": [],
+      "skill_path": "pillars/scm/procurement-contracts/tasks/okc51/SKILL.md",
+      "host_skill_routes": [
+        "oracle-ebs-migration-assistance"
+      ],
+      "operational_baseline": {
+        "role": "configuration_v4",
+        "dependency_column": "F",
+        "api_columns": "Setup Tracker!L29:N29",
+        "input_column": "D"
+      }
+    }
+  ],
+  "review_items": [
+    {
+      "task_ids": [
+        "OKC05"
+      ],
+      "kind": "scope_difference",
+      "br100_cell": "PC-3",
+      "configuration_cell": "Profile Options!D6:J51",
+      "note": "Keep V4 responsibility assignments distinct from SITE prerequisites and the legacy SITE-only reader."
+    },
+    {
+      "task_ids": [
+        "OKC21"
+      ],
+      "kind": "route_difference",
+      "br100_cell": "Contract Setups!F12",
+      "configuration_cell": "Setup Tracker!L18:N18",
+      "note": "Use the V4 manual route for Repository contract type setup."
+    },
+    {
+      "task_ids": [
+        "OKC39"
+      ],
+      "kind": "route_difference",
+      "br100_cell": "Contract Setups!F13",
+      "configuration_cell": "Setup Tracker!L26:N26",
+      "note": "BR100 labels the skill NA. V4 retains a manual contact-role task."
+    },
+    {
+      "task_ids": [
+        "OKC43"
+      ],
+      "kind": "design_difference",
+      "br100_cell": "PC-14!B5",
+      "configuration_cell": "Repository AME Attributes!D9",
+      "note": "The empty approval group setting differs. Confirm the intended target behavior before accepting the route."
+    },
+    {
+      "task_ids": [
+        "OKC23",
+        "OKC24"
+      ],
+      "kind": "design_difference",
+      "br100_cell": "PC-15!A5:C6; PC-16!A5:F7",
+      "configuration_cell": "Repository AME Conditions!D8:D10; Repository AME Rules!D8:D14",
+      "note": "Review V4 condition-based group approval as new target design. Both tasks retain manual routing despite the API flags."
+    },
+    {
+      "task_ids": [
+        "OKC25"
+      ],
+      "kind": "schedule_decision",
+      "br100_cell": "PC-17!C11:D17",
+      "configuration_cell": "Run and Schedule Requests!D28; D34; D64",
+      "note": "BR100 notes mark three optimize programs run once despite historical daily schedules. V4 proposes periodic optimize runs. Resolve the policy per program before scheduling."
+    },
+    {
+      "task_ids": [
+        "OKC38"
+      ],
+      "kind": "validation_boundary",
+      "br100_cell": "PC-7!A4:B18",
+      "configuration_cell": "Import Clause XML File!D6:J9",
+      "note": "A local XML schema check leaves server staging, OU eligibility and Oracle validate-only processing to verify."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "module_id": "svcproc",
+  "module_name": "Services Procurement",
+  "primary": false,
+  "scenarios": [
+    {
+      "scenario_id": "svcproc-service-buying-design",
+      "title": "Services procurement control and approval design",
+      "module_ids": [
+        "svcproc"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Service purchasing business model and OU scope",
+        "Applicable document/line styles, purchase/matching basis and approval policy",
+        "Deliverable/work-confirmation applicability resolved from the actual module guide"
+      ],
+      "procedure": [
+        "Confirm the exact services procurement feature and target release rather than assuming all services features are installed.",
+        "Map design decisions to source-backed Purchasing/Services Procurement setup and integration boundaries.",
+        "Identify manual setup and missing reviewed adapters explicitly; produce acceptance criteria for the selected business model."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "Do not assume complex-services/work-confirmation applicability from the module folder name.",
+        "Purchasing prerequisites do not prove every services control is configured."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/Oracle Service Procurement",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    },
+    {
+      "scenario_id": "svcproc-service-acceptance",
+      "title": "One selected service-delivery acceptance scenario",
+      "module_ids": [
+        "svcproc"
+      ],
+      "kind": "assisted_scenario_design",
+      "required_inputs": [
+        "Source-verified selected service process and approved test boundary",
+        "Existing supplier/document/project references as applicable",
+        "Explicit authorization for confirmation/receipt/approval effects"
+      ],
+      "procedure": [
+        "Select the actual supported service acceptance path from the applicable guide and project design.",
+        "Define expected quantities/amounts, approval and document linkage without inventing interface names.",
+        "Collect read-back/manual evidence and separate downstream receipt/invoice/payment effects."
+      ],
+      "required_evidence": [
+        "approved requirement/design source",
+        "current scoped baseline or explicit unverified gap",
+        "exact expected/observed assertion evidence for the selected stage",
+        "owner/next action for every incomplete check"
+      ],
+      "limits": [
+        "No generic service transaction executor is supplied by the shared methodology.",
+        "A service acceptance test does not authorize invoice creation, payment or independent prerequisite setup."
+      ],
+      "execution_policy": "No action is dispatched by this scenario pack. Resolve a reviewed installed/module route and exact authorization; absent routes remain blocked.",
+      "source_refs": [
+        "$CODEX_HOME/skills/ebs-expert/Source/Oracle Service Procurement",
+        "$CODEX_HOME/skills/ebs-expert/SKILL.md"
+      ],
+      "source_verification": "Owning source folder and guidance route are verified; exact document/page/release and runtime adapter must be resolved for the selected project. These are authored acceptance designs, not live-verified scenarios."
+    }
+  ],
+  "cross_module_policy": "Link required shared prerequisites by stable task occurrence and approved logical key. Do not silently create upstream records or broaden the selected transaction boundary."
+}
+

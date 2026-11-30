@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:escr:schema:lifecycle-artifact:1",
+  "title": "EBS Lifecycle Artifact",
+  "description": "Immutable local evidence envelope. sha256 hashes the envelope before sha256/path are attached; source references and supplied content do not independently prove truth.",
+  "type": "object",
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "kind": {
+      "enum": [
+        "intake",
+        "requirements",
+        "baseline",
+        "fit_gap",
+        "blueprint",
+        "test_plan",
+        "handover",
+        "task_mapping",
+        "execution_script"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "content": {
+      "type": "object"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "kind",
+    "project_id",
+    "created_at",
+    "scope_hash",
+    "content",
+    "source_refs",
+    "sha256",
+    "path",
+    "catalog_sha256"
+  ],
+  "additionalProperties": true
+}
